@@ -6,13 +6,10 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { db } from "./firebase";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
-<<<<<<< HEAD
 import {
   MOISTURE_START, HEALTH_START, tickMoisture, waterMoisture,
   getMoistureGrowthMult, tickHealth, isWithered, getQualityTier, getMarketMultiplier,
 } from "./farmRealism";
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
 const DEFAULT_PLOT_COUNT = 3; // Bắt đầu với 3 ô
 const MAX_PLOT_COUNT = 30;     // Tối đa 30 ô
@@ -117,7 +114,6 @@ const daysLeftInSeason = (dayOfYear) => {
 };
 
 // ===== LỊCH NÔNG TRẠI =====
-<<<<<<< HEAD
 // 1 ngày  = 3 phút thực       = 180 giây
 // 1 tháng = 30 ngày            = 90 phút  = 5.400 giây (~1.5 tiếng thực)
 // 1 mùa   = 3 tháng            = 90 ngày  = 16.200 giây (~4.5 tiếng thực)
@@ -128,18 +124,6 @@ const FARM_MONTHS_PER_SEASON = 3;                                   // 3 tháng 
 const FARM_DAYS_PER_SEASON  = FARM_DAYS_PER_MONTH * FARM_MONTHS_PER_SEASON; // 90 ngày / mùa
 const SEASON_DURATION_SEC   = FARM_DAY_SEC * FARM_DAYS_PER_SEASON; // 16.200 giây / mùa
 // Thời tiết đổi mỗi ngày, để nhất quán với 1 ngày = 1 thời tiết
-=======
-// 1 ngày  = 5 phút thực       = 300 giây
-// 1 tháng = 30 ngày            = 150 phút = 9.000 giây (~2.5 tiếng thực)
-// 1 mùa   = 3 tháng            = 90 ngày  = 27.000 giây (~7.5 tiếng thực)
-// 1 năm   = 4 mùa              = 12 tháng = 360 ngày
-const FARM_DAY_SEC          = 300;                                  // 5 phút / ngày
-const FARM_DAYS_PER_MONTH   = 30;                                   // 30 ngày / tháng
-const FARM_MONTHS_PER_SEASON = 3;                                   // 3 tháng / mùa
-const FARM_DAYS_PER_SEASON  = FARM_DAYS_PER_MONTH * FARM_MONTHS_PER_SEASON; // 90 ngày / mùa
-const SEASON_DURATION_SEC   = FARM_DAY_SEC * FARM_DAYS_PER_SEASON; // 27.000 giây / mùa
-// Thời tiết đổi mỗi ngày (600s), để nhất quán với 1 ngày = 1 thời tiết
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 const WEATHER_DURATION_SEC  = FARM_DAY_SEC;
 
 // ===== THỜI TIẾT =====
@@ -189,14 +173,11 @@ const CROP_TYPES = [
   { id: "corn",       name: "Ngô",       emoji: "🌽", growTime: 75,  reward: 30, expReward: 15, color: "#eab308", seasons: ["summer"],                   maxSeeds: 2, produce: { id: "corn_item",      name: "Bắp ngô",   emoji: "🌽", qty: 2 } },
   { id: "watermelon", name: "Dưa hấu",   emoji: "🍉", growTime: 120, reward: 50, expReward: 25, color: "#22c55e", seasons: ["summer"],                   maxSeeds: 1, produce: { id: "watermelon_item",name: "Dưa hấu",   emoji: "🍉", qty: 1 } },
   { id: "mushroom",   name: "Nấm tuyết", emoji: "🍄", growTime: 90,  reward: 40, expReward: 20, color: "#94a3b8", seasons: ["winter","autumn"],          maxSeeds: 2, produce: { id: "mushroom_item",  name: "Nấm tươi",  emoji: "🍄", qty: 3 } },
-<<<<<<< HEAD
   { id: "cabbage",    name: "Bắp cải",   emoji: "🥬", growTime: 55,  reward: 24, expReward: 12, color: "#4ade80", seasons: ["winter","spring"],          maxSeeds: 3, produce: { id: "cabbage_item",   name: "Bắp cải",   emoji: "🥬", qty: 2 } },
   { id: "cauliflower",name: "Súp lơ",    emoji: "🥦", growTime: 70,  reward: 32, expReward: 16, color: "#a3e635", seasons: ["winter"],                   maxSeeds: 2, produce: { id: "cauliflower_item",name: "Súp lơ",   emoji: "🥦", qty: 2 } },
   { id: "potato",     name: "Khoai tây", emoji: "🥔", growTime: 65,  reward: 26, expReward: 13, color: "#b45309", seasons: ["winter","autumn"],          maxSeeds: 3, produce: { id: "potato_item",    name: "Khoai tây", emoji: "🥔", qty: 3 } },
   { id: "sweetpotato",name: "Khoai lang",emoji: "🍠", growTime: 75,  reward: 30, expReward: 15, color: "#ea580c", seasons: ["winter","autumn"],          maxSeeds: 2, produce: { id: "sweetpotato_item",name: "Khoai lang",emoji: "🍠", qty: 2 } },
   { id: "ginger",     name: "Gừng",      emoji: "🫚", growTime: 95,  reward: 42, expReward: 21, color: "#eab308", seasons: ["winter"],                   maxSeeds: 2, produce: { id: "ginger_item",    name: "Củ gừng",   emoji: "🫚", qty: 2 } },
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   { id: "pumpkin",    name: "Bí ngô",    emoji: "🎃", growTime: 100, reward: 45, expReward: 22, color: "#ea580c", seasons: ["autumn"],                   maxSeeds: 2, produce: { id: "pumpkin_item",   name: "Quả bí",    emoji: "🎃", qty: 2 } },
   { id: "cherry",     name: "Anh đào",   emoji: "🍒", growTime: 80,  reward: 35, expReward: 18, color: "#be123c", seasons: ["spring"],                   maxSeeds: 3, produce: { id: "cherry_item",    name: "Quả anh đào",emoji: "🍒", qty: 5 } },
 ];
@@ -211,7 +192,6 @@ const PRODUCE_SELL_PRICE = {
   mushroom_item:  { coins: 28 },
   pumpkin_item:   { coins: 32 },
   cherry_item:    { coins: 25 },
-<<<<<<< HEAD
   egg_item:       { coins: 15 },
   rabbit_meat_item:{ coins: 35 },
   pork_item:      { coins: 30 },
@@ -222,8 +202,6 @@ const PRODUCE_SELL_PRICE = {
   potato_item:    { coins: 14 },
   sweetpotato_item:{ coins: 20 },
   ginger_item:    { coins: 30 },
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 };
 
 // ===== CÂY GEM ĐẶC BIỆT THEO NGÀY =====
@@ -239,24 +217,15 @@ const getDailyGemCropId = (farmYear, dayOfYear) => {
   return eligible[seed % eligible.length].id;
 };
 
-<<<<<<< HEAD
 // Giá thực tế: cây gem hôm nay → bán được 💎, còn lại → 🪙 nhân hệ số giá chợ theo ngày
 const getProduceSellPrice = (produceId, dailyGemCropId, marketMult = 1) => {
-=======
-// Giá thực tế: cây gem hôm nay → bán được 💎, còn lại → 🪙
-const getProduceSellPrice = (produceId, dailyGemCropId) => {
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const crop = CROP_TYPES.find(c => c.produce?.id === produceId);
   const baseCoins = PRODUCE_SELL_PRICE[produceId]?.coins || 10;
   if (crop && crop.id === dailyGemCropId) {
     // Giá kim cương: 1💎 mỗi 8 xu (tối thiểu 1💎)
     return { coins: 0, gems: Math.max(1, Math.floor(baseCoins / 8)) };
   }
-<<<<<<< HEAD
   return { coins: Math.max(1, Math.round(baseCoins * marketMult)), gems: 0 };
-=======
-  return { coins: baseCoins, gems: 0 };
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 };
 
 // ===== HỆ THỐNG VẬT NUÔI =====
@@ -275,10 +244,7 @@ const LIVESTOCK_TYPES = [
     color: "#f59e0b",
     maxCount: 3,
     desc: "Cho ăn lúa mì hoặc ngô để lớn",
-<<<<<<< HEAD
     produce: { id: "egg_item", name: "Trứng gà", emoji: "🥚", qty: 3 },
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   },
   {
     id: "rabbit", name: "Thỏ", emoji: "🐰", adultEmoji: "🐇",
@@ -292,10 +258,7 @@ const LIVESTOCK_TYPES = [
     color: "#f9a8d4",
     maxCount: 2,
     desc: "Cho ăn cà rốt để lớn",
-<<<<<<< HEAD
     produce: { id: "rabbit_meat_item", name: "Thịt thỏ", emoji: "🍖", qty: 1 },
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   },
   {
     id: "pig", name: "Heo", emoji: "🐷", adultEmoji: "🐖",
@@ -309,10 +272,7 @@ const LIVESTOCK_TYPES = [
     color: "#f97316",
     maxCount: 2,
     desc: "Cho ăn ngô hoặc bí ngô để lớn",
-<<<<<<< HEAD
     produce: { id: "pork_item", name: "Thịt heo", emoji: "🥩", qty: 2 },
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   },
   {
     id: "cow", name: "Bò", emoji: "🐮", adultEmoji: "🐄",
@@ -326,10 +286,7 @@ const LIVESTOCK_TYPES = [
     color: "#78716c",
     maxCount: 1,
     desc: "Cho ăn lúa mì hoặc nấm để lớn",
-<<<<<<< HEAD
     produce: { id: "milk_item", name: "Sữa tươi", emoji: "🥛", qty: 2 },
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   },
   {
     id: "fox", name: "Cáo", emoji: "🦊", adultEmoji: "🦊",
@@ -343,7 +300,6 @@ const LIVESTOCK_TYPES = [
     color: "#ea580c",
     maxCount: 1,
     desc: "Cho ăn dâu tây hoặc anh đào để lớn",
-<<<<<<< HEAD
     produce: { id: "fox_fur_item", name: "Da cáo", emoji: "🐾", qty: 1 },
   },
 ];
@@ -351,11 +307,6 @@ const LIVESTOCK_TYPES = [
 // San pham tu vat nuoi (tab "Thit & vat nuoi" o cua hang)
 const ANIMAL_PRODUCES = LIVESTOCK_TYPES.map(t => t.produce).filter(Boolean);
 
-=======
-  },
-];
-
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 const SHOP_ITEMS = [
   { id: "fertilizer_single", name: "Phân bón (1 ô)", emoji: "💊", price: 20, priceGem: 0, desc: "Cây mọc tức thì trên 1 ô", type: "single" },
   { id: "fertilizer_all",    name: "Phân bón (all)", emoji: "💊✨", price: 80, priceGem: 2, desc: "Cây mọc tức thì toàn bộ", type: "all" },
@@ -445,10 +396,7 @@ function applyOfflineTime(farmState, offlineSecs) {
   const CROP_GROW_TIMES = {
     wheat: 30, carrot: 45, strawberry: 60, corn: 75,
     watermelon: 120, mushroom: 90, pumpkin: 100, cherry: 80,
-<<<<<<< HEAD
     cabbage: 55, cauliflower: 70, potato: 65, sweetpotato: 75, ginger: 95,
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   };
   const updatedPlots = (farmState.plots || []).map(plot => {
     // Bỏ qua ô trống, đã trưởng thành, hoặc đang bị sâu
@@ -471,11 +419,7 @@ function applyOfflineTime(farmState, offlineSecs) {
   });
 
   // --- Bù lịch nông trại (mùa từ dayOfYear, ngày/tháng/năm) ---
-<<<<<<< HEAD
   const _FARM_DAY_SEC = FARM_DAY_SEC;
-=======
-  const _FARM_DAY_SEC = 300;
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
   let weatherTimer = farmState.weatherTimer ?? _FARM_DAY_SEC;
   let farmDay = farmState.farmDay ?? 1;
@@ -544,11 +488,8 @@ export default function FarmGame({ onBack, vocabData = [], updateGlobal, onSaveW
   // Giờ trong ngày: 0–23 (tua nhanh, 1 ngày thực = 24 giờ nông trại → cứ 300/24 ≈ 12.5s thực = +1 giờ)
   const [farmHour, setFarmHour] = useState(6);  // bắt đầu từ 6 giờ sáng
   const [farmMinute, setFarmMinute] = useState(0);
-<<<<<<< HEAD
   // Co hien thi co dinh cho trang nong trai: 150% de nhin ro o zoom trinh duyet 100%
   const farmScale = 1.5;
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const [dailyGemCrop, setDailyGemCrop] = useState(() =>
     getDailyGemCropId(1, toDayOfYear(1, 1)) // khởi tạo ban đầu: năm 1, tháng 1, ngày 1
   );
@@ -579,7 +520,6 @@ export default function FarmGame({ onBack, vocabData = [], updateGlobal, onSaveW
   // ===== STATE UI =====
   const [selectedCrop, setSelectedCrop] = useState(CROP_TYPES[0]);
   const [activePanel, setActivePanel] = useState("farm");
-<<<<<<< HEAD
   // Tab cua hang: "items" (vat pham) | "crops" (rau cu) | "meat" (thit & vat nuoi)
   const shopTabStorageKey = `farm_shop_tab_${currentUser?.uid || "guest"}`;
   const [shopTab, setShopTab] = useState(() => {
@@ -591,8 +531,6 @@ export default function FarmGame({ onBack, vocabData = [], updateGlobal, onSaveW
   useEffect(() => {
     try { localStorage.setItem(shopTabStorageKey, shopTab); } catch { /* bo qua */ }
   }, [shopTab, shopTabStorageKey]);
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const [showCropPicker, setShowCropPicker] = useState(false);
   const [pendingPlotId, setPendingPlotId] = useState(null);
   const [showHarvest, setShowHarvest] = useState(null);
@@ -1076,13 +1014,8 @@ const tradeSeedsForCoins = (option) => {
   }, []);
 
   // ===== LỊCH NÔNG TRẠI & THỜI TIẾT =====
-<<<<<<< HEAD
   // weatherTimer đếm ngược 1 ngày (180s) → sang ngày mới, đổi thời tiết, tính cây gem
   // seasonTimer  đếm ngược 1 mùa (16.200s = 90 ngày × 180s) → đổi mùa
-=======
-  // weatherTimer đếm ngược 1 ngày (300s) → sang ngày mới, đổi thời tiết, tính cây gem
-  // seasonTimer  đếm ngược 1 mùa (27.000s = 90 ngày × 300s) → đổi mùa
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   // farmHour/farmMinute: đồng hồ 24h tua nhanh — 300 giây thực = 24 giờ nông trại
   //   → mỗi giây thực = 24/300 * 60 phút = 4.8 phút nông trại
   //   → mỗi giây thực = 4 phút + 48 giây nông trại ≈ tăng +4 phút 48s mỗi tick
@@ -1207,7 +1140,6 @@ useEffect(() => {
     const wMult = WEATHER_TYPES[weatherRef.current]?.growMult ?? 1.0;
     setPlots(prev => prev.map(plot => {
       if (plot.stage === 0 || plot.stage === 3) return plot;
-<<<<<<< HEAD
 
       // Độ ẩm đất theo thời tiết + sức khoe cay (sâu / khô hạn làm yếu cây)
       const moisture = tickMoisture(plot.moisture, weatherRef.current);
@@ -1219,26 +1151,14 @@ useEffect(() => {
       // Toc do lon: he so thoi tiet x he so do am (dat kho cong thi dung lon)
       const effMult = wMult * getMoistureGrowthMult(moisture);
       const decrease = effMult >= 1 ? Math.ceil(effMult) : (Math.random() < effMult ? 1 : 0);
-=======
-      if (plot.hasPest) return plot;
-      
-      // Giảm timeLeft theo growMult: >1 giảm nhiều hơn, <1 ít hơn
-      const decrease = wMult >= 1 ? Math.ceil(wMult) : (Math.random() < wMult ? 1 : 0);
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       const newTimeLeft = Math.max(0, (plot.timeLeft || 0) - decrease);
       const crop = CROP_TYPES.find(c => c.id === plot.crop);
       if (newTimeLeft <= 0 && plot.stage < 3) {
         const newStage = plot.stage + 1;
         const newTimeLeftForNext = newStage === 3 ? 0 : (crop ? crop.growTime : 10);
-<<<<<<< HEAD
         return { ...plot, stage: newStage, timeLeft: newTimeLeftForNext, moisture, health };
       }
       return { ...plot, timeLeft: newTimeLeft, moisture, health };
-=======
-        return { ...plot, stage: newStage, timeLeft: newTimeLeftForNext };
-      }
-      return { ...plot, timeLeft: newTimeLeft };
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     }));
   }, 1000);
   return () => clearInterval(interval);
@@ -1511,11 +1431,8 @@ const plantAncientTree = async (wordObj) => {
         linkedWord: wordObj.word,
         wordData: wordObj,
         timeLeft: crop.growTime,
-<<<<<<< HEAD
         moisture: MOISTURE_START,
         health: HEALTH_START,
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         isAncientSapling: true, // Đánh dấu là mầm cây cổ thụ
       };
     }
@@ -2167,17 +2084,10 @@ const startLearningForTree = (tree) => {
     const crop2 = crop;
     setPlots((prev) =>
       prev.map((p) =>
-<<<<<<< HEAD
         p.id === plotId ? {
           ...p, crop: crop2.id, stage: 1, hasPest: false,
           linkedWord: randomWord.word, wordData: randomWord, timeLeft: crop2.growTime,
           wordSource: wordSource, moisture: MOISTURE_START, health: HEALTH_START,
-=======
-        p.id === plotId ? { 
-          ...p, crop: crop2.id, stage: 1, hasPest: false, 
-          linkedWord: randomWord.word, wordData: randomWord, timeLeft: crop2.growTime,
-          wordSource: wordSource,
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         } : p
       )
     );
@@ -2186,7 +2096,6 @@ const startLearningForTree = (tree) => {
     notify(`🌱 Đã gieo "${randomWord.word}" (${sourceLabel}) vào ruộng! [${currentSeedCount+1}/${dynamicMax} ${crop2.emoji}]`, "#22c55e");
   };
 
-<<<<<<< HEAD
   // ===== TUOI NUOC & NHO CAY HEO =====
   const waterPlot = (plotId) => {
     let watered = false;
@@ -2232,8 +2141,6 @@ const startLearningForTree = (tree) => {
     notify("🥀 Cây đã héo chết vì thiếu nước/bị sâu lâu ngày. Ô đất đã được dọn sạch để trồng lại.", "#ef4444");
   };
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const harvestPlot = (plotId) => {
   const plot = plots.find((p) => p.id === plotId);
   if (!plot || plot.stage !== 3) return;
@@ -2282,18 +2189,12 @@ const startLearningForTree = (tree) => {
     const baseReward = crop ? crop.reward : 10;
     const expReward = crop ? crop.expReward : 5;
     const wMult = WEATHER_TYPES[weather]?.rewardMult ?? 1.0;
-<<<<<<< HEAD
     // Chat luong nong san theo suc khoe cay (cham soc tot = thuong Vang/Bac)
     const tier = getQualityTier(plot.health);
     const total = Math.max(1, Math.floor(baseReward * wMult * tier.coinMult));
     const bonus = wMult > 1 ? Math.floor(baseReward * (wMult - 1)) : 0;
     const expTotal = Math.max(1, Math.round(expReward * tier.expMult));
 
-=======
-    const bonus = wMult > 1 ? Math.floor(baseReward * (wMult - 1)) : 0;
-    const total = Math.floor(baseReward * wMult);
-    
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     setCoins((c) => c + total);
     setSeeds((s) => s + 1);
     setScore((sc) => sc + 1);
@@ -2305,7 +2206,6 @@ const startLearningForTree = (tree) => {
     if (crop && crop.produce) {
       const { id: produceId, name: produceName, emoji: produceEmoji, qty } = crop.produce;
       const weatherQtyBonus = wMult >= 1.3 ? 1 : 0; // mưa bonus thêm 1 nông sản
-<<<<<<< HEAD
       const totalQty = qty + weatherQtyBonus + tier.qtyBonus;
       setProduceInventory(prev => ({ ...prev, [produceId]: (prev[produceId] || 0) + totalQty }));
       notify(`🎉 Thu hoạch ${tier.emoji} ${tier.label}! +${total}🪙 +${expTotal}EXP +${totalQty}${produceEmoji} ${produceName}${weatherQtyBonus ? " (🌧️ bonus!)" : ""}${tier.qtyBonus ? ` (${tier.emoji} +1 do chăm tốt!)` : ""}`, "#f59e0b");
@@ -2320,22 +2220,6 @@ const startLearningForTree = (tree) => {
     setPlots((prev) =>
       prev.map((p) =>
         p.id === plotId ? { ...p, crop: null, stage: 0, hasPest: false, linkedWord: null, wordData: null, timeLeft: 0, wordSource: null, moisture: MOISTURE_START, health: HEALTH_START } : p
-=======
-      const totalQty = qty + weatherQtyBonus;
-      setProduceInventory(prev => ({ ...prev, [produceId]: (prev[produceId] || 0) + totalQty }));
-      notify(`🎉 Thu hoạch! +${total}🪙 +${expReward}EXP +${totalQty}${produceEmoji} ${produceName}${weatherQtyBonus ? " (🌧️ bonus!)" : ""}`, "#f59e0b");
-    } else {
-      const moveNote = isFromGreen ? "(ôn lại từ ô xanh)" : `Từ "${wordData.word}" đã chuyển vào Ô xanh!`;
-      notify(`🎉 Thu hoạch thành công! +${total}🪙 +${expReward} EXP. ${moveNote}`, "#f59e0b");
-    }
-    
-    // NHẬN EXP
-    addExp(expReward);
-    
-    setPlots((prev) =>
-      prev.map((p) =>
-        p.id === plotId ? { ...p, crop: null, stage: 0, hasPest: false, linkedWord: null, wordData: null, timeLeft: 0, wordSource: null } : p
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       )
     );
     
@@ -2349,11 +2233,7 @@ const startLearningForTree = (tree) => {
       });
     }
     
-<<<<<<< HEAD
     setShowHarvest({ plotId, reward: total, bonus, exp: expTotal });
-=======
-    setShowHarvest({ plotId, reward: total, bonus, exp: expReward });
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     setTimeout(() => setShowHarvest(null), 1800);
     checkAchievements({ score: score + 1, wordsMastered: wordsMastered + 1, coins: coins + total });
   };
@@ -2711,10 +2591,7 @@ const killPest = (plotId) => {
   const cropEmoji = (plot) => {
     if (plot.hasPest) return "🐛";
     if (plot.stage === 0) return null;
-<<<<<<< HEAD
     if (isWithered(plot.health)) return "🥀";
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     const crop = CROP_TYPES.find((c) => c.id === plot.crop);
     if (!crop) {
       if (plot.stage === 3) return "🌾";
@@ -2728,10 +2605,7 @@ const killPest = (plotId) => {
   const totalPlanted    = plots.filter((p) => p.stage >= 1).length;
   const readyToHarvest  = plots.filter((p) => p.stage === 3).length;
   const pestCount       = plots.filter((p) => p.hasPest).length;
-<<<<<<< HEAD
   const dryPlotCount    = plots.filter((p) => (p.stage === 1 || p.stage === 2) && (p.moisture ?? MOISTURE_START) < 40 && !isWithered(p.health)).length;
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const expProgress = nextLevelExp > 0 ? Math.min(100, (exp / nextLevelExp) * 100) : 100;
 
   const formatTime = (seconds) => {
@@ -2799,7 +2673,6 @@ const killPest = (plotId) => {
     );
   }
 
-<<<<<<< HEAD
   // Nen troi xanh ruc kieu Hay Day: nang am goc phai tren, hai doi co o day, troi xanh theo mua
   const skyBg =
     season === "winter"
@@ -2824,34 +2697,15 @@ const killPest = (plotId) => {
       padding: "8px 20px", display: "flex", alignItems: "center",
       justifyContent: "space-between", boxShadow: "inset 0 2px 0 rgba(255,255,255,0.35), 0 4px 0 #6f4520, 0 10px 20px rgba(90,60,30,0.35)",
       borderBottom: "3px solid #6f4520",
-=======
-  const S = {
-    wrap: {
-      height: "calc(100vh / 0.85)", width: "calc(100vw / 0.85)", display: "flex", flexDirection: "column",
-      fontFamily: "'Nunito', 'Segoe UI', system-ui, sans-serif",
-      background: s.bg, transition: "background 2s ease", boxSizing: "border-box",
-      overflow: "hidden", position: "fixed", top: 0, left: 0,
-      zoom: "0.85",
-    },
-    topbar: {
-      background: "rgba(255,255,255,0.88)", backdropFilter: "blur(14px)",
-      padding: "8px 20px", display: "flex", alignItems: "center",
-      justifyContent: "space-between", boxShadow: "0 2px 14px rgba(0,0,0,0.07)",
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       flexShrink: 0,
     },
     backBtn: {
       background: "transparent", border: "none", cursor: "pointer",
-<<<<<<< HEAD
       fontWeight: "700", fontSize: "15px", color: "#fff7e6", textShadow: "0 2px 0 rgba(0,0,0,0.3)",
-=======
-      fontWeight: "700", fontSize: "14px", color: "#64748b",
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       fontFamily: "inherit", padding: "6px 10px", borderRadius: "8px",
       display: "flex", alignItems: "center", gap: "4px",
     },
     resetBtn: {
-<<<<<<< HEAD
       background: "linear-gradient(180deg,#f87171,#dc2626)", color: "white", border: "2px solid #7f1d1d", borderRadius: "999px",
       padding: "5px 14px", fontWeight: "800", fontSize: "12px", cursor: "pointer",
       fontFamily: "inherit", boxShadow: "inset 0 2px 0 rgba(255,255,255,0.45), 0 4px 0 #7f1d1d",
@@ -2871,24 +2725,6 @@ const killPest = (plotId) => {
       padding: "6px 20px", display: "flex", alignItems: "center",
       justifyContent: "space-between", fontSize: "13px", color: "#374151",
       borderBottom: "3px solid #7fb8e8", boxShadow: "inset 0 2px 0 rgba(255,255,255,0.8), 0 4px 10px rgba(80,150,210,0.2)", flexShrink: 0,
-=======
-      background: "#ef4444", color: "white", border: "none", borderRadius: "8px",
-      padding: "4px 12px", fontWeight: "700", fontSize: "12px", cursor: "pointer",
-      fontFamily: "inherit",
-    },
-    title: { display: "flex", alignItems: "center", gap: "6px", fontWeight: "900", fontSize: "17px", color: "#166534" },
-    statsRow: { display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap" },
-    statChip: (color, bg = "transparent") => ({ 
-      fontWeight: "800", fontSize: "14px", color, 
-      display: "flex", alignItems: "center", gap: "3px",
-      background: bg, padding: "2px 8px", borderRadius: "20px"
-    }),
-    weatherBar: {
-      background: "rgba(255,255,255,0.55)", backdropFilter: "blur(8px)",
-      padding: "5px 20px", display: "flex", alignItems: "center",
-      justifyContent: "space-between", fontSize: "13px", color: "#374151",
-      borderBottom: "1px solid rgba(0,0,0,0.06)", flexShrink: 0,
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     },
     expandBtn: {
       background: "linear-gradient(135deg,#8b5cf6,#7c3aed)", color: "white",
@@ -2921,28 +2757,17 @@ const killPest = (plotId) => {
       gap: "14px",
       alignItems: "flex-end",
       padding: "14px 20px",
-<<<<<<< HEAD
       background: "linear-gradient(180deg,#a9743f,#8a5a2e)",
       border: "2px solid #6f4520",
       borderRadius: "30px",
       boxShadow: "inset 0 2px 0 rgba(255,255,255,0.4), 0 6px 0 #6f4520, 0 18px 30px rgba(90,60,30,0.4)",
-=======
-      background: "rgba(255,255,255,0.25)",
-      backdropFilter: "blur(16px)",
-      borderRadius: "30px",
-      boxShadow: "0 8px 32px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.4)",
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     },
     iconBtn: (bg, color) => ({
       width: "68px", height: "68px",
       borderRadius: "50%",
       background: bg,
-<<<<<<< HEAD
       border: "3px solid rgba(255,255,255,0.95)",
       boxShadow: `inset 0 3px 0 rgba(255,255,255,0.55), inset 0 -7px 0 rgba(0,0,0,0.18), 0 8px 18px ${color}66`,
-=======
-      boxShadow: `0 6px 20px ${color}55`,
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       cursor: "pointer",
       display: "flex", flexDirection: "column",
       alignItems: "center", justifyContent: "center",
@@ -2983,7 +2808,6 @@ const killPest = (plotId) => {
       maxWidth: "650px",
       margin: "16px auto 0",
     },
-<<<<<<< HEAD
     plotCell: (plot) => {
       const m = plot.moisture ?? MOISTURE_START;
       // Luong dat noi kieu 2.5D: mat dat nau co ran, mat truoc dam o duoi day
@@ -3012,20 +2836,6 @@ const killPest = (plotId) => {
     plotLabel: (color) => ({ fontSize: "10px", fontWeight: "700", color }),
     timerText: { fontSize: "10px", color: "#f59e0b", fontWeight: "600", marginTop: "2px" },
     emptyPlotIcon: { width: "56px", height: "56px", borderRadius: "14px", background: "rgba(255,255,255,0.22)", border: "2px dashed rgba(255,255,255,0.75)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "30px", filter: "drop-shadow(0 4px 4px rgba(0,0,0,0.3))" },
-=======
-    plotCell: (plot) => ({
-      background: plot.stage === 3 ? "linear-gradient(135deg,#d1fae5,#a7f3d0)" : plot.hasPest ? "linear-gradient(135deg,#fee2e2,#fecaca)" : plot.stage === 0 ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.88)",
-      border: plot.stage === 3 ? "2px solid #34d399" : plot.hasPest ? "2px solid #f87171" : "2px solid rgba(255,255,255,0.8)",
-      borderRadius: "20px", padding: "12px 8px", textAlign: "center",
-      boxShadow: plot.stage === 3 ? "0 4px 18px rgba(34,197,94,0.25)" : plot.hasPest ? "0 4px 14px rgba(239,68,68,0.2)" : "0 2px 10px rgba(0,0,0,0.07)",
-      minHeight: "130px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "4px",
-      position: "relative", cursor: "pointer", transition: "transform 0.13s",
-    }),
-    plotIcon: { fontSize: "36px", lineHeight: 1 },
-    plotLabel: (color) => ({ fontSize: "10px", fontWeight: "700", color }),
-    timerText: { fontSize: "10px", color: "#f59e0b", fontWeight: "600", marginTop: "2px" },
-    emptyPlotIcon: { width: "50px", height: "50px", borderRadius: "12px", background: "linear-gradient(135deg,#6b4226,#8b5a2b)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px" },
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     linkedWordTag: { fontSize: "9px", background: "#dbeafe", color: "#1d4ed8", padding: "2px 6px", borderRadius: "6px", fontWeight: "800" },
     itemMenuOverlay: {
       position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
@@ -3093,11 +2903,7 @@ const killPest = (plotId) => {
         if (timeH >= 0 && timeH < sunRise) {
           // Đêm → bình minh: tối dần từ 0.55 → 0
           const t = timeH / sunRise;
-<<<<<<< HEAD
           nightOpacity = 0.30 * (1 - Math.pow(t, 1.5));
-=======
-          nightOpacity = 0.55 * (1 - Math.pow(t, 1.5));
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         } else if (timeH >= sunRise && timeH < 7) {
           // Bình minh: 0 → trong sáng
           nightOpacity = 0.05 * (1 - (timeH - sunRise) / 1.5);
@@ -3110,11 +2916,7 @@ const killPest = (plotId) => {
         } else if (timeH > sunSet + 1) {
           // Tối dần sau hoàng hôn
           const t = Math.min(1, (timeH - sunSet - 1) / 4);
-<<<<<<< HEAD
           nightOpacity = 0.08 + t * 0.22;
-=======
-          nightOpacity = 0.15 + t * 0.40;
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         }
 
         // Màu hoàng hôn/bình minh
@@ -3578,7 +3380,6 @@ const killPest = (plotId) => {
           92%  { opacity: 0.5; }
           100% { transform: translateY(110vh) translateX(6px); opacity: 0; }
         }
-<<<<<<< HEAD
         .plot-cell:hover { transform: translateY(-5px); }
         .plot-ready { animation: bounce 1.3s infinite; }
         .farm-crop-sway { display: inline-block; animation: leafSway 2.6s ease-in-out infinite; transform-origin: bottom center; filter: drop-shadow(0 7px 5px rgba(0,0,0,0.35)); }
@@ -3587,10 +3388,6 @@ const killPest = (plotId) => {
         .farm-cloud { animation-name: cloudDrift; animation-timing-function: linear; animation-iteration-count: infinite; }
         .farm-shop-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
         .farm-shop-card:hover { transform: translateY(-4px); }
-=======
-        .plot-cell:hover { transform: scale(1.02); }
-        .plot-ready { animation: bounce 1.3s infinite; }
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         .plot-pest { animation: shake 0.45s infinite; }
         .achievement-toast {
           position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
@@ -3824,11 +3621,7 @@ const killPest = (plotId) => {
         <div style={S.title}><span>🌾</span><span>Nông Trại Cao Cấp</span></div>
         <div style={S.statsRow}>
           <span style={S.statChip("#f59e0b")}>🪙 {coins}</span>
-<<<<<<< HEAD
           <span style={S.statChip("#bae6fd")}>💎 {gems}</span>
-=======
-          <span style={S.statChip("#eab308", "#fef3c7")}>💎 {gems}</span>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           <span style={S.statChip("#16a34a")}>🌱 {seeds}</span>
           <span style={S.statChip("#ef4444")}>🔥 {streak}</span>
         </div>
@@ -4018,7 +3811,6 @@ const killPest = (plotId) => {
               )}
             </div>
 
-<<<<<<< HEAD
             {/* ===== SAN RUONG 2.5D: hang rao go + nen co theo mua + phong canh trang tri ===== */}
             <div style={{ position: "relative", maxWidth: "700px", margin: "22px auto 0" }}>
               {(weather === "sunny" || weather === "cloudy") && (
@@ -4045,10 +3837,6 @@ const killPest = (plotId) => {
               <span aria-hidden="true" style={{ position: "absolute", bottom: "-10px", left: "18px", fontSize: "22px", pointerEvents: "none", zIndex: 2, animation: "bounce 2.4s ease-in-out infinite" }}>🦋</span>
               <div aria-hidden="true" style={{ height: "26px", borderRadius: "8px 8px 0 0", backgroundColor: "transparent", backgroundImage: "repeating-linear-gradient(90deg, #9a6a38 0 13px, transparent 13px 56px), linear-gradient(180deg, transparent 0 5px, #b07a45 5px 11px, transparent 11px 17px, #8a5a2e 17px 23px, transparent 23px)", borderBottom: "3px solid #6f4520", boxShadow: "inset 0 2px 0 rgba(255,255,255,0.3)" }} />
               <div style={{ ...S.grid, margin: 0, maxWidth: "none", background: season === "winter" ? "linear-gradient(180deg,#f2f8ff,#d3e6f7)" : season === "autumn" ? "linear-gradient(180deg,#eec25f,#cf9a38)" : season === "summer" ? "linear-gradient(180deg,#7cc24a,#4f9c2e)" : "linear-gradient(180deg,#93d65f,#67ab3e)", backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0 26px, transparent 26px 52px)", padding: "16px", gap: "9px", borderRadius: "0 0 26px 26px", boxShadow: "0 12px 0 -2px rgba(93,64,36,0.55), 0 26px 38px rgba(0,0,0,0.28), inset 0 2px 0 rgba(255,255,255,0.35)" }}>
-=======
-            <div style={S.grid}>
-            {/* Các ô đất hiện có */}
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
             {plots.map((plot) => {
               const crop = CROP_TYPES.find((c) => c.id === plot.crop);
               const isReady = plot.stage === 3;
@@ -4056,7 +3844,6 @@ const killPest = (plotId) => {
               const isEmpty = plot.stage === 0;
               const emojiChar = cropEmoji(plot);
               const timeRemaining = plot.timeLeft;
-<<<<<<< HEAD
               const moisture = plot.moisture ?? MOISTURE_START;
               const health = plot.health ?? HEALTH_START;
               const withered = !isEmpty && isWithered(health);
@@ -4065,11 +3852,6 @@ const killPest = (plotId) => {
               return (
                 <div key={plot.id} className={`plot-cell${isReady ? " plot-ready" : ""}${hasPest ? " plot-pest" : ""}`} style={S.plotCell(plot)} onClick={() => {
                   if (withered) { clearWitheredPlot(plot.id); return; }
-=======
-
-              return (
-                <div key={plot.id} className={`plot-cell${isReady ? " plot-ready" : ""}${hasPest ? " plot-pest" : ""}`} style={S.plotCell(plot)} onClick={() => {
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
                   if (hasPest) { killPest(plot.id); return; }
                   if (isReady) { harvestPlot(plot.id); return; }
                   if (isEmpty) { if (availableWords.length === 0) { notify("📖 Không có từ trong Ô vàng!", "#ef4444"); return; } if (seeds <= 0) { startQuiz(plot.id); return; } setPendingPlotId(plot.id); setShowCropPicker(true); return; }
@@ -4078,7 +3860,6 @@ const killPest = (plotId) => {
                   {showHarvest?.plotId === plot.id && (
                     <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", fontSize: "16px", fontWeight: "900", color: "#f59e0b", animation: "harvestPop 1.8s forwards", zIndex: 10, whiteSpace: "nowrap" }}>+{showHarvest.reward}🪙 +{showHarvest.exp}EXP</div>
                   )}
-<<<<<<< HEAD
                   {isEmpty ? <div style={S.emptyPlotIcon}>🌱</div> : (
                     <>
                       <span className={isReady ? "farm-crop-ready" : "farm-crop-sway"} style={{ ...S.plotIcon, fontSize: plot.stage === 3 ? "29px" : plot.stage === 2 ? "23px" : "19px", letterSpacing: "2px" }}>
@@ -4105,29 +3886,16 @@ const killPest = (plotId) => {
                     >💧</button>
                   )}
                   {withered && <div style={S.plotLabel("#dc2626")}>🥀 Cây héo — bấm để nhổ bỏ</div>}
-=======
-                  {isEmpty ? <div style={S.emptyPlotIcon}>🌱</div> : <span style={S.plotIcon}>{emojiChar}</span>}
-                  {!isEmpty && !hasPest && crop && plot.stage > 0 && plot.stage < 3 && (
-                    <div style={S.timerText}>⏳ {formatTime(timeRemaining)}</div>
-                  )}
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
                   {plot.linkedWord && !hasPest && !isEmpty && (
                     <div style={S.linkedWordTag}>
                       📖 {plot.linkedWord}
                       {plot.isAncientSapling && <span style={{ marginLeft: "4px", fontSize: "8px", color: "#8b5cf6" }}>👑</span>}
                     </div>
                   )}
-<<<<<<< HEAD
                   {isEmpty && <div style={{ fontSize: "10px", color: "#ffffff", fontWeight: "800", textShadow: "0 1px 3px rgba(0,0,0,0.5)", marginTop: "4px" }}>{seeds > 0 && availableWords.length > 0 ? "Bấm để trồng" : "Quiz để nhận hạt"}</div>}
                   {isReady && (
                     <>
                       <div style={S.plotLabel("#16a34a")}>🎉 Thu hoạch{qualityTier.id !== "normal" ? ` ${qualityTier.emoji}${qualityTier.label}` : ""}!</div>
-=======
-                  {isEmpty && <div style={{ fontSize: "9px", color: "#9ca3af", marginTop: "4px" }}>{seeds > 0 && availableWords.length > 0 ? "Bấm để trồng" : "Quiz để nhận hạt"}</div>}
-                  {isReady && (
-                    <>
-                      <div style={S.plotLabel("#16a34a")}>🎉 Thu hoạch!</div>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
                       <div style={{ fontSize: "9px", color: "#f59e0b", marginTop: "2px" }}>🔓 Cần Streak x4 | +{crop?.expReward}EXP</div>
                     </>
                   )}
@@ -4178,7 +3946,6 @@ const killPest = (plotId) => {
             )}
           </div>
 
-<<<<<<< HEAD
             </div>
 
             {dryPlotCount > 0 && (
@@ -4190,23 +3957,6 @@ const killPest = (plotId) => {
                 💧 Tưới tất cả — {dryPlotCount} ô đang khô (độ ẩm &lt; 40%)
               </button>
             )}
-=======
-            <div style={{ display: "flex", gap: "12px", marginTop: "18px", flexWrap: "wrap", justifyContent: "center" }}>
-              {[
-                { label: "Đã trồng", value: totalPlanted, icon: "🌿", color: "#16a34a" },
-                { label: "Sẵn thu",  value: readyToHarvest, icon: "🎉", color: "#f59e0b" },
-                { label: "Có sâu",   value: pestCount, icon: "🐛", color: "#ef4444" },
-                { label: "Điểm",     value: score, icon: "⭐", color: "#7c3aed" },
-                { label: "Thành tựu", value: achievements.length, icon: "🏆", color: "#8b5cf6" },
-              ].map((s) => (
-                <div key={s.label} style={{ background: "rgba(255,255,255,0.85)", borderRadius: "16px", padding: "8px 14px", textAlign: "center", flex: "1 1 70px", boxShadow: "0 1px 6px rgba(0,0,0,0.07)" }}>
-                  <div style={{ fontSize: "16px" }}>{s.icon}</div>
-                  <div style={{ fontSize: "20px", fontWeight: "900", color: s.color, lineHeight: 1.1 }}>{s.value}</div>
-                  <div style={{ fontSize: "10px", color: "#9ca3af", fontWeight: "600" }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           </div>
         )}
 
@@ -4688,7 +4438,6 @@ const killPest = (plotId) => {
           </div>
         )}
 
-<<<<<<< HEAD
                         {activePanel === "shop" && (
           <div style={{ maxWidth: "680px", margin: "0 auto", width: "100%" }}>
             {/* ===== BANG HIEU CUA HANG (gon) ===== */}
@@ -4793,214 +4542,10 @@ const killPest = (plotId) => {
                           <button onClick={() => USABLE_ITEMS.includes(item.id) ? openItemMenu(item.id) : useItemOnAll(item.id)} style={{
                             background: "linear-gradient(180deg,#60a5fa,#2563eb)", color: "white", border: "none", borderRadius: "999px", padding: "8px 14px", fontWeight: "900", cursor: "pointer", fontSize: "12px", boxShadow: "0 4px 0 #1e40af, 0 8px 14px rgba(37,99,235,0.3)",
                           }}>✨ {USABLE_ITEMS.includes(item.id) ? "Chọn ô" : "Xài tất cả"}</button>
-=======
-        {activePanel === "shop" && (
-          <div style={{ maxWidth: "550px", margin: "0 auto", width: "100%" }}>
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: "18px", padding: "18px", marginBottom: "14px", textAlign: "center" }}>
-              <div style={{ fontSize: "24px" }}>🏪 Cửa Hàng</div>
-              <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginBottom: "12px" }}>
-                <span style={{ color: "#f59e0b", fontWeight: "bold" }}>🪙 {coins} xu</span>
-                <span style={{ color: "#eab308", fontWeight: "bold", background: "#fef3c7", padding: "2px 12px", borderRadius: "20px" }}>💎 {gems}</span>
-              </div>
-              
-              <div style={{ fontSize: "14px", fontWeight: "bold", marginBottom: "10px", color: "#7c3aed" }}>✨ Vật phẩm phổ thông (mua bằng xu)</div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "20px" }}>
-                {SHOP_ITEMS.filter(i => i.priceGem === 0).map((item) => (
-                  <div key={item.id} style={{ display: "flex", alignItems: "center", gap: "12px", background: "#f8f9fa", borderRadius: "12px", padding: "10px 12px" }}>
-                    <div style={{ fontSize: "28px" }}>{item.emoji}</div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: "bold", fontSize: "14px" }}>{item.name}</div>
-                      <div style={{ fontSize: "11px", color: "#666" }}>{item.desc}</div>
-                    </div>
-                    <button onClick={() => buyItem(item.id)} disabled={coins < item.price} style={{
-                      background: coins >= item.price ? "linear-gradient(135deg,#f59e0b,#fbbf24)" : "#ccc",
-                      color: "white", border: "none", borderRadius: "20px", padding: "6px 16px",
-                      fontWeight: "bold", cursor: coins >= item.price ? "pointer" : "not-allowed"
-                    }}>🪙 {item.price}</button>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ fontSize: "14px", fontWeight: "bold", marginBottom: "10px", color: "#eab308" }}>💎 Vật phẩm cao cấp (mua bằng kim cương)</div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                {SHOP_ITEMS.filter(i => i.priceGem > 0).map((item) => (
-                  <div key={item.id} style={{ display: "flex", alignItems: "center", gap: "12px", background: "linear-gradient(135deg,#fff3e0,#fff8f0)", borderRadius: "12px", padding: "10px 12px", border: "1px solid #ffe0b2" }}>
-                    <div style={{ fontSize: "28px" }}>{item.emoji}</div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: "bold", fontSize: "14px" }}>{item.name}</div>
-                      <div style={{ fontSize: "11px", color: "#666" }}>{item.desc}</div>
-                    </div>
-                    <button onClick={() => buyItem(item.id)} disabled={gems < item.priceGem} style={{
-                      background: gems >= item.priceGem ? "linear-gradient(135deg,#eab308,#f59e0b)" : "#ccc",
-                      color: "white", border: "none", borderRadius: "20px", padding: "6px 16px",
-                      fontWeight: "bold", cursor: gems >= item.priceGem ? "pointer" : "not-allowed"
-                    }}>💎 {item.priceGem}</button>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: "18px", padding: "18px", marginBottom: "14px" }}>
-              <div style={{ fontSize: "20px", textAlign: "center", marginBottom: "12px" }}>📦 Kho Đồ Của Bạn</div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                {SHOP_ITEMS.filter(item => inventory[item.id] > 0).map((item) => {
-                  const count = inventory[item.id] || 0;
-                  return (
-                    <div key={item.id} style={{ display: "flex", alignItems: "center", gap: "12px", background: "#f8f9fa", borderRadius: "12px", padding: "10px 12px" }}>
-                      <div style={{ fontSize: "28px" }}>{item.emoji}</div>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: "bold", fontSize: "14px" }}>{item.name}</div>
-                        <div style={{ fontSize: "12px", color: "#4CAF50" }}>Số lượng: {count}</div>
-                      </div>
-                      <button onClick={() => USABLE_ITEMS.includes(item.id) ? openItemMenu(item.id) : useItemOnAll(item.id)} style={{
-                        background: "linear-gradient(135deg,#2196F3,#42a5f5)", color: "white", border: "none", borderRadius: "20px", padding: "6px 16px", fontWeight: "bold", cursor: "pointer"
-                      }}>✨ {USABLE_ITEMS.includes(item.id) ? "Chọn ô" : "Xài tất cả"}</button>
-                    </div>
-                  );
-                })}
-              </div>
-              {Object.keys(inventory).filter(k => inventory[k] > 0).length === 0 && (
-                <p style={{ textAlign: "center", color: "#999", fontSize: "12px" }}>🛒 Chưa có gì. Mua đồ ở cửa hàng nhé!</p>
-              )}
-            </div>
-
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: "16px", padding: "16px", textAlign: "center", marginBottom: "14px" }}>
-              <div style={{ fontSize: "20px", marginBottom: "6px" }}>🌱 Hạt Giống</div>
-              <div style={{ fontSize: "14px", fontWeight: "800", marginBottom: "4px" }}>Bạn có: <span style={{ color: "#16a34a" }}>{seeds} hạt</span></div>
-              <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "12px" }}>Trả lời đúng để nhận thêm hạt — hoặc đổi hạt lấy xu!</div>
-              <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
-                <button style={{ background: "linear-gradient(135deg,#16a34a,#22c55e)", color: "white", border: "none", borderRadius: "12px", padding: "10px 20px", fontWeight: "800", cursor: "pointer", fontSize: "13px" }} onClick={() => startQuiz(null)}>📝 Học từ nhận hạt</button>
-                <button style={{ background: "linear-gradient(135deg,#f59e0b,#fbbf24)", color: "white", border: "none", borderRadius: "12px", padding: "10px 20px", fontWeight: "800", cursor: "pointer", fontSize: "13px" }} onClick={() => setShowSeedTradeModal(true)}>🌱→🪙 Đổi hạt lấy xu</button>
-              </div>
-            </div>
-
-            {/* ===== CHỢ NÔNG SẢN ===== */}
-            <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: "18px", padding: "18px", marginBottom: "14px" }}>
-              <div style={{ fontSize: "20px", textAlign: "center", marginBottom: "6px" }}>🏪 Chợ Nông Sản</div>
-
-              {/* Banner cây gem hôm nay */}
-              {dailyGemCrop && (() => {
-                const gc = CROP_TYPES.find(c => c.id === dailyGemCrop);
-                if (!gc) return null;
-                return (
-                  <div style={{
-                    display: "flex", alignItems: "center", gap: "10px",
-                    background: "linear-gradient(135deg,#fef3c7,#fde68a)",
-                    border: "1.5px solid #f59e0b", borderRadius: "12px",
-                    padding: "8px 14px", marginBottom: "12px",
-                  }}>
-                    <span style={{ fontSize: "24px" }}>{gc.emoji}</span>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: "800", fontSize: "12px", color: "#92400e" }}>
-                        ⭐ Cây đặc biệt — {String(farmDay).padStart(2,"0")}/{String(farmMonth).padStart(2,"0")}/{farmYear}
-                      </div>
-                      <div style={{ fontSize: "11px", color: "#b45309", fontWeight: "700" }}>
-                        {gc.name} → nông sản bán được 💎 thay vì 🪙 hôm nay!
-                      </div>
-                    </div>
-                    <span style={{ fontSize: "22px" }}>💎</span>
-                  </div>
-                );
-              })()}
-
-              <div style={{ fontSize: "10px", color: "#9ca3af", textAlign: "center", marginBottom: "12px" }}>
-                Cây gem đổi mỗi ngày (5 phút thực) • Giữ nông sản để bán đúng ngày cây đặc biệt!
-              </div>
-
-              {(() => {
-                const produceItems = CROP_TYPES.map(c => c.produce).filter(Boolean);
-                const hasAny = produceItems.some(p => (produceInventory[p.id] || 0) > 0);
-                if (!hasAny) {
-                  return <p style={{ textAlign: "center", color: "#aaa", fontSize: "12px" }}>🌾 Kho nông sản trống. Hãy thu hoạch cây để có hàng bán!</p>;
-                }
-                return (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                    {produceItems.map(p => {
-                      const qty = produceInventory[p.id] || 0;
-                      if (qty === 0) return null;
-                      const price = getProduceSellPrice(p.id, dailyGemCrop);
-                      const isGemDay = price.gems > 0;
-                      return (
-                        <div key={p.id} style={{
-                          display: "flex", alignItems: "center", gap: "12px",
-                          background: isGemDay
-                            ? "linear-gradient(135deg,#fefce8,#fef9c3)"
-                            : "linear-gradient(135deg,#f0fdf4,#dcfce7)",
-                          borderRadius: "14px", padding: "10px 14px",
-                          border: isGemDay ? "1.5px solid #eab308" : "1px solid #bbf7d0",
-                          boxShadow: isGemDay ? "0 0 10px rgba(234,179,8,0.25)" : "none",
-                        }}>
-                          <div style={{ fontSize: "26px", position: "relative" }}>
-                            {p.emoji}
-                            {isGemDay && (
-                              <span style={{ position: "absolute", top: -6, right: -8, fontSize: "13px" }}>💎</span>
-                            )}
-                          </div>
-                          <div style={{ flex: 1 }}>
-                            <div style={{ fontWeight: "800", fontSize: "13px", display: "flex", alignItems: "center", gap: "5px" }}>
-                              {p.name}
-                              {isGemDay && (
-                                <span style={{ fontSize: "9px", background: "#fef08a", color: "#92400e", borderRadius: "20px", padding: "1px 7px", fontWeight: "800" }}>
-                                  💎 HÔM NAY
-                                </span>
-                              )}
-                            </div>
-                            <div style={{ fontSize: "11px", color: isGemDay ? "#b45309" : "#16a34a", fontWeight: "700" }}>
-                              Kho: {qty} cái
-                            </div>
-                            <div style={{ fontSize: "10px", color: "#6b7280" }}>
-                              Giá: {isGemDay ? `${price.gems}💎` : `${price.coins}🪙`} / cái
-                            </div>
-                          </div>
-                          <div style={{ display: "flex", flexDirection: "column", gap: "5px", alignItems: "flex-end" }}>
-                            <button
-                              onClick={() => {
-                                if ((produceInventory[p.id] || 0) <= 0) return;
-                                setProduceInventory(prev => ({ ...prev, [p.id]: (prev[p.id] || 0) - 1 }));
-                                if (isGemDay) {
-                                  setGems(prev => prev + price.gems);
-                                  notify(`💎 Bán 1 ${p.emoji} ${p.name}: +${price.gems}💎`, "#eab308");
-                                } else {
-                                  setCoins(prev => prev + price.coins);
-                                  notify(`🪙 Bán 1 ${p.emoji} ${p.name}: +${price.coins}🪙`, "#22c55e");
-                                }
-                              }}
-                              style={{
-                                background: isGemDay
-                                  ? "linear-gradient(135deg,#eab308,#ca8a04)"
-                                  : "linear-gradient(135deg,#16a34a,#22c55e)",
-                                color: "white", border: "none", borderRadius: "10px",
-                                padding: "5px 12px", fontWeight: "800", cursor: "pointer", fontSize: "11px",
-                              }}
-                            >Bán 1</button>
-                            <button
-                              onClick={() => {
-                                const sellQty = produceInventory[p.id] || 0;
-                                if (sellQty <= 0) return;
-                                setProduceInventory(prev => ({ ...prev, [p.id]: 0 }));
-                                if (isGemDay) {
-                                  setGems(prev => prev + price.gems * sellQty);
-                                  notify(`💎 Bán hết ${sellQty} ${p.emoji}: +${price.gems * sellQty}💎`, "#eab308");
-                                } else {
-                                  setCoins(prev => prev + price.coins * sellQty);
-                                  notify(`🪙 Bán hết ${sellQty} ${p.emoji}: +${price.coins * sellQty}🪙`, "#f59e0b");
-                                }
-                              }}
-                              style={{
-                                background: isGemDay
-                                  ? "linear-gradient(135deg,#f59e0b,#d97706)"
-                                  : "linear-gradient(135deg,#f59e0b,#d97706)",
-                                color: "white", border: "none", borderRadius: "10px",
-                                padding: "5px 12px", fontWeight: "800", cursor: "pointer", fontSize: "11px",
-                              }}
-                            >Bán hết</button>
-                          </div>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
                         </div>
                       );
                     })}
                   </div>
-<<<<<<< HEAD
                   {Object.keys(inventory).filter(k => inventory[k] > 0).length === 0 && (
                     <p style={{ textAlign: "center", color: "#94a3b8", fontSize: "12px", margin: "4px 0 0" }}>🛒 Chưa có gì. Mua đồ ở cửa hàng nhé!</p>
                   )}
@@ -5233,15 +4778,6 @@ const killPest = (plotId) => {
 {/* ===== KHO NÔNG SẢN mini (tóm tắt) ===== */}
             {(() => {
               const produceItems = [...CROP_TYPES.map(c => c.produce).filter(Boolean), ...ANIMAL_PRODUCES];
-=======
-                );
-              })()}
-            </div>
-
-            {/* ===== KHO NÔNG SẢN mini (tóm tắt) ===== */}
-            {(() => {
-              const produceItems = CROP_TYPES.map(c => c.produce).filter(Boolean);
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
               const hasAny = produceItems.some(p => (produceInventory[p.id] || 0) > 0);
               if (!hasAny) return null;
               return (

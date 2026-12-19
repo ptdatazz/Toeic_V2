@@ -4,18 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-<<<<<<< HEAD
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node tests/studyPlan.test.js && node tests/toeicTopics.test.js && node tests/farmRealism.test.js",
-=======
-    "dev": "concurrently \"vite\" \"npm run watch-excel\"",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview",
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     "watch-excel": "node convert.js"
   },
   "dependencies": {

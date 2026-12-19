@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { useState, useEffect, useRef, useMemo, lazy, Suspense } from "react";
 import confetti from "canvas-confetti";
 // Nông Trại (~6.000 dòng) chỉ tải khi người dùng thật sự mở màn hình này,
@@ -6,11 +5,6 @@ import confetti from "canvas-confetti";
 const FarmGame = lazy(() => import("./FarmGame"));
 const SmartReview = lazy(() => import("./SmartReview"));
 const TopicLearning = lazy(() => import("./TopicLearning"));
-=======
-import { useState, useEffect, useRef, useMemo } from "react";
-import confetti from "canvas-confetti";
-import FarmGame from "./FarmGame";
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 import "./App.css";
 
 // Import Firebase
@@ -22,20 +16,14 @@ import {
   onAuthStateChanged,
   updateProfile,
   sendEmailVerification,
-<<<<<<< HEAD
   sendPasswordResetEmail,
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   RecaptchaVerifier,
   signInWithPhoneNumber
 } from "firebase/auth";
 import { doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
-<<<<<<< HEAD
 import { getDueStudyItems, scheduleStudyAnswer, scheduleStudyGrade, getStudyItemKey, getStudyStats } from "./studyPlan";
 import { TOEIC_TOPICS, TOPIC_GENERAL_ID, classifyWordTopic, normalizeTopicWord, buildTopicStats, isTopicCompleted, resolveTopicLabel } from "./toeicTopics";
 import { TOPIC_WORD_BANK } from "./toeicTopicBank";
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
 // --- HỆ THỐNG TRẠM ĐIỆN TỔNG QUẢN LÝ API KEY CHỐNG SẬP QUOTA ---
 // --- HỆ THỐNG TRẠM ĐIỆN TỔNG QUẢN LÝ API KEY CHỐNG SẬP QUOTA (FIX) ---
@@ -378,7 +366,6 @@ function WelcomeTutorial({ onDismiss }) {
   );
 }
 
-<<<<<<< HEAD
 // --- CHUYỂN MÃ LỖI FIREBASE SANG THÔNG BÁO TIẾNG VIỆT DỄ HIỂU ---
 const getAuthErrorMessage = (err) => {
   switch (err?.code) {
@@ -413,8 +400,6 @@ const getAuthErrorMessage = (err) => {
   }
 };
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 // --- COMPONENT: ĐĂNG NHẬP / ĐĂNG KÝ ---
 function AuthScreen() {
   const [isLoginMode, setIsLoginMode] = useState(true);
@@ -429,7 +414,6 @@ function AuthScreen() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
-<<<<<<< HEAD
   const [notice, setNotice] = useState(""); // thông báo thành công (xanh), tách riêng với lỗi (đỏ)
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -446,12 +430,6 @@ function AuthScreen() {
     return () => clearTimeout(t);
   }, [resetCooldown]);
 
-=======
-  const [loading, setLoading] = useState(false);
-  const confirmationResultRef = useRef(null);
-  const recaptchaRef = useRef(null);
-
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const normalizeGmail = (value) => {
     const input = value.trim().toLowerCase();
     if (/^\d{9,15}$/.test(input)) return `${input}@gmail.com`;
@@ -502,7 +480,6 @@ function AuthScreen() {
     return snap.data().email;
   };
 
-<<<<<<< HEAD
   // --- QUÊN MẬT KHẨU: gửi email đặt lại mật khẩu qua Firebase ---
   // Trả lời chung chung ("nếu tài khoản tồn tại...") để không lộ email nào đã đăng ký hay chưa.
   const handleSendPasswordReset = async () => {
@@ -544,16 +521,11 @@ function AuthScreen() {
     }
   };
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     const handleSubmit = async (e) => {
     e.preventDefault();
     playSound("click");
     setError("");
-<<<<<<< HEAD
     setNotice("");
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     setLoading(true);
 
     try {
@@ -592,13 +564,7 @@ function AuthScreen() {
       }
     } catch (err) {
       console.error(err);
-<<<<<<< HEAD
       setError(getAuthErrorMessage(err));
-=======
-      if (err.code === 'auth/email-already-in-use') setError("Email này đã được sử dụng!");
-      else if (err.code === 'auth/invalid-credential') setError("Sai thông tin đăng nhập!");
-      else setError(err.message || "Có lỗi xảy ra, vui lòng thử lại!");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     } finally {
       setLoading(false);
     }
@@ -621,11 +587,7 @@ function AuthScreen() {
           setIsLoginMode(true);
           setPassword("");
           await signOut(auth);
-<<<<<<< HEAD
           setError(""); setNotice("✅ Email đã xác thực thành công! Hãy đăng nhập lại.");
-=======
-          setError("✅ Email đã xác thực thành công! Hãy đăng nhập lại.");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         } else {
           setStep("username");
         }
@@ -666,11 +628,7 @@ function AuthScreen() {
             setIsLoginMode(true);
             setPassword("");
             await signOut(auth);
-<<<<<<< HEAD
             setError(""); setNotice("✅ Email đã xác thực thành công! Hãy đăng nhập lại.");
-=======
-            setError("✅ Email đã xác thực thành công! Hãy đăng nhập lại.");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           } else {
             setStep("username");
           }
@@ -688,7 +646,6 @@ function AuthScreen() {
   };
 
     const handleSendOtp = async () => {
-<<<<<<< HEAD
     setError(""); setNotice("");
     const digits = phone.replace(/\D/g, "");
     if (digits.length < 9 || digits.length > 11) {
@@ -705,29 +662,13 @@ function AuthScreen() {
     } catch (err) {
       console.error("OTP ERROR:", err.code, err.message);
       setError(getAuthErrorMessage(err));
-=======
-    setError(""); setLoading(true);
-    try {
-      const phoneE164 = phone.startsWith("+") ? phone.trim() : `+84${phone.replace(/^0/, "").trim()}`;
-      const verifier = setupRecaptcha();
-      await verifier.render(); // 👈 đảm bảo recaptcha render xong trước khi gửi OTP
-      confirmationResultRef.current = await signInWithPhoneNumber(auth, phoneE164, verifier);
-      setStep("otp");
-    } catch (err) {
-      console.error("OTP ERROR:", err.code, err.message);
-      setError(`Lỗi: ${err.code || err.message}`); // 👈 hiện mã lỗi thật lên UI luôn
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     } finally { setLoading(false); }
   };
 
   const handleVerifyOtp = async () => {
-<<<<<<< HEAD
     setError(""); setNotice("");
     if (!/^\d{6}$/.test(otp.trim())) return setError("Mã OTP gồm 6 chữ số. Hãy nhập lại mã trong tin nhắn nhé.");
     setLoading(true);
-=======
-    setError(""); setLoading(true);
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     try {
       const result = await confirmationResultRef.current.confirm(otp);
       setPendingUser(result.user);
@@ -754,7 +695,6 @@ function AuthScreen() {
 
       window.__skipAuthGuard = false;
       if (authMethod === "email") {
-<<<<<<< HEAD
         // Tới được bước này nghĩa là email ĐÃ xác thực xong, chỉ cần đăng nhập lại là vào học được.
         await signOut(auth);
         setNotice("✅ Tài khoản đã được tạo và xác thực thành công! Hãy đăng nhập lại để vào học ngay.");
@@ -762,22 +702,12 @@ function AuthScreen() {
         setStep("form");
         setPassword("");
         setConfirmPassword("");
-=======
-        await signOut(auth);
-        setError("Đã tạo tài khoản. Hãy mở Gmail và bấm link xác thực trước khi đăng nhập.");
-        setIsLoginMode(true);
-        setStep("form");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       }
       // Với SĐT: đã signInWithPhoneNumber xác thực xong nên user đã đăng nhập luôn, không cần làm gì thêm.
     }catch (err) {
       window.__skipAuthGuard = false;
       console.error("USERNAME SAVE ERROR:", err.code, err.message);
-<<<<<<< HEAD
       setError(getAuthErrorMessage(err));
-=======
-      setError(`Lỗi: ${err.code || err.message}`);
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     } finally { setLoading(false); }
   };
 
@@ -800,16 +730,10 @@ function AuthScreen() {
                 <section className="auth-form-wrap">
           <div className="auth-form-heading">
             <div className="auth-eyebrow">WELCOME BACK</div>
-<<<<<<< HEAD
             <h2>{step === "reset" ? "Đặt lại mật khẩu" : isLoginMode ? "Chào mừng bạn trở lại" : "Bắt đầu hành trình mới"}</h2>
           </div>
           {error && <div className="auth-error" role="alert">{error}</div>}
           {notice && <div className="auth-notice" role="status">{notice}</div>}
-=======
-            <h2>{isLoginMode ? "Chào mừng bạn trở lại" : "Bắt đầu hành trình mới"}</h2>
-          </div>
-          {error && <div className="auth-error" role="alert">{error}</div>}
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
           {!isLoginMode && step === "form" && (
             <div className="auth-method-tabs">
@@ -821,7 +745,6 @@ function AuthScreen() {
           {step === "form" && (isLoginMode || authMethod === "email") && (
             <form onSubmit={handleSubmit} className="auth-form">
               <label>{isLoginMode ? "Email / Username" : "Gmail"}
-<<<<<<< HEAD
                 <input type="text" required autoFocus autoComplete={isLoginMode ? "username" : "email"} inputMode={isLoginMode ? undefined : "email"} value={isLoginMode ? loginId : email}
                   onChange={(e) => isLoginMode ? setLoginId(e.target.value) : setEmail(e.target.value)} />
               </label>
@@ -838,14 +761,6 @@ function AuthScreen() {
                 </span>
               </label>
               {capsLockOn && password && <div className="caps-warning">⌨️ Phím Caps Lock đang bật — mật khẩu có thể đang nhập sai chữ hoa/thường.</div>}
-=======
-                <input type="text" value={isLoginMode ? loginId : email}
-                  onChange={(e) => isLoginMode ? setLoginId(e.target.value) : setEmail(e.target.value)} />
-              </label>
-                            <label>Mật khẩu
-                <input type="password" placeholder={isLoginMode ? "Mật khẩu của bạn" : "8 ký tự, gồm hoa, thường, số và ký tự đặc biệt"} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={isLoginMode ? "current-password" : "new-password"} key={isLoginMode ? "login-pass" : "register-pass"} />
-              </label>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
               {!isLoginMode && password && (() => {
                 const checks = getPasswordChecks(password);
                 const strength = getPasswordStrength(password);
@@ -866,16 +781,11 @@ function AuthScreen() {
                 );
               })()}
               {!isLoginMode && <label>Nhập lại mật khẩu
-<<<<<<< HEAD
                 <input type={showPassword ? "text" : "password"} required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} autoComplete="new-password" />
-=======
-                <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
               </label>}
               <button type="submit" disabled={loading} className="auth-submit">
                 {loading ? "⏳ Đang xử lý..." : (isLoginMode ? "🚀 Vào học ngay" : "✅ Tạo tài khoản")}
               </button>
-<<<<<<< HEAD
               {isLoginMode && (
                 <div className="auth-forgot-row">
                   <button type="button" className="auth-resend" onClick={() => { playSound("click"); setError(""); setNotice(""); setResetId(loginId); setStep("reset"); }}>
@@ -905,15 +815,6 @@ function AuthScreen() {
             <div className="auth-form">
               <label>Số điện thoại
                 <input type="tel" required autoFocus autoComplete="tel" inputMode="tel" placeholder="0987654321" value={phone} onChange={(e) => setPhone(e.target.value)} />
-=======
-            </form>
-          )}
-
-          {!isLoginMode && step === "form" && authMethod === "phone" && (
-            <div className="auth-form">
-              <label>Số điện thoại
-                <input type="tel" placeholder="0987654321" value={phone} onChange={(e) => setPhone(e.target.value)} />
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
               </label>
               <div ref={recaptchaRef} />
               <button type="button" disabled={loading} className="auth-submit" onClick={handleSendOtp}>
@@ -925,11 +826,7 @@ function AuthScreen() {
           {step === "otp" && (
             <div className="auth-form">
               <label>Nhập mã OTP
-<<<<<<< HEAD
                 <input type="text" required autoFocus autoComplete="one-time-code" inputMode="numeric" maxLength={6} placeholder="6 chữ số trong SMS" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} />
-=======
-                <input type="text" value={otp} onChange={(e) => setOtp(e.target.value)} />
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
               </label>
               <button type="button" disabled={loading} className="auth-submit" onClick={handleVerifyOtp}>
                 {loading ? "⏳ Đang xác minh..." : "Xác nhận mã"}
@@ -941,11 +838,7 @@ function AuthScreen() {
             <div className="auth-form">
               <div className="waiting-box">
                 <div className="waiting-spinner" />
-<<<<<<< HEAD
                 <p>Đã gửi link xác thực đến <strong>{pendingUser?.email || email}</strong>.</p>
-=======
-                <p>Đã gửi link xác thực đến <strong>{email}</strong>.</p>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
                 <p>Mở Gmail và bấm vào link để tiếp tục.</p>
               </div>
               <button type="button" disabled={checkingVerify} className="auth-submit" onClick={checkEmailVerified}>
@@ -960,11 +853,7 @@ function AuthScreen() {
           {step === "username" && (
             <div className="auth-form">
               <label>Chọn username (dùng để đăng nhập & hiển thị hồ sơ)
-<<<<<<< HEAD
                 <input type="text" required autoFocus autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="3-20 ký tự: chữ, số, gạch dưới" />
-=======
-                <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} />
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
               </label>
               <button type="button" disabled={loading} className="auth-submit" onClick={handleConfirmUsername}>
                 {loading ? "⏳ Đang lưu..." : "Hoàn tất"}
@@ -980,14 +869,11 @@ function AuthScreen() {
               setStep("form");
               setAuthMethod("email");
               setError("");
-<<<<<<< HEAD
               setNotice("");
               setShowPassword(false);
               setCapsLockOn(false);
               setResetId("");
               setResetCooldown(0);
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
               setEmail("");
               setPassword("");
               setConfirmPassword("");
@@ -2159,7 +2045,6 @@ function StoryMode({ words, onComplete, onBack, updateGlobal, onSaveWord, settin
     return raw.replace(/^\s*\([^)]*\)\s*[-–]\s*/, '').trim();
   };
 
-<<<<<<< HEAD
     // Sinh TRUYEN CO COT TRUYEN bang Gemini: moi truyen co nhan vat, van de,
   // diem ngoat va ket thuc ro rang, chen tat ca tu muc tieu vao loi thoai va
   // tinh huong tu nhien. Neu chua cau hinh API key (VITE_GEMINI_API_KEY) hoac
@@ -2187,66 +2072,11 @@ function StoryMode({ words, onComplete, onBack, updateGlobal, onSaveWord, settin
 
     const callGeminiJson = async (promptText) =>
       retryWithNewKey(async (apiKey) => {
-=======
-  // Sinh truyện cho 1 bộ từ (CHỨA TẤT CẢ các từ)
- const generateStoryWithAllWords = async (wordList, storyIndex, totalStories) => {
-    const wordDetails = wordList.map(w => ({
-      word: w.word,
-      meaning: getMeaning(w)
-    }));
-
-    // ✅ THÊM: Danh sách thể loại đa dạng
-    const genres = [
-      { type: "đoạn văn", instruction: "Viết 1 đoạn văn ngắn bằng TIẾNG VIỆT, mạch lạc, tự nhiên (khoảng 100-150 từ)." },
-      { type: "quảng cáo", instruction: "Viết 1 mẩu quảng cáo ngắn bằng TIẾNG VIỆT cho một sản phẩm/dịch vụ hư cấu (khoảng 80-120 từ), có tiêu đề hấp dẫn, ngôn ngữ thuyết phục." },
-      { type: "thông báo", instruction: "Viết 1 thông báo chính thức bằng TIẾNG VIỆT (khoảng 80-120 từ), ví dụ thông báo công ty, trường học, sự kiện." },
-      { type: "đối thoại", instruction: "Viết 1 đoạn hội thoại ngắn bằng TIẾNG VIỆT giữa 2 người (khoảng 100-140 từ), ghi rõ tên người nói, tình huống thực tế đời thường hoặc công sở." },
-      { type: "phỏng vấn", instruction: "Viết 1 đoạn phỏng vấn xin việc hoặc phỏng vấn nhân vật bằng TIẾNG VIỆT (khoảng 100-140 từ), ghi rõ câu hỏi và câu trả lời." },
-      { type: "bài giới thiệu về công nghệ điện tử", instruction: "Viết 1 bài giới thiệu về công nghệ điện tử bằng TIẾNG VIỆT (khoảng 100-150 từ), giới thiệu chủ đề, giải thích nội dung." },
-      { type: "bài giới thiệu về linh kiện điện tử", instruction: "Viết 1 bài giới thiệu về linh kiện điện tử bằng TIẾNG VIỆT (khoảng 100-150 từ), giới thiệu chủ đề, giải thích nội dung." },
-    ];
-
-    const genre = genres[Math.floor(Math.random() * genres.length)]; // ✅ Chọn ngẫu nhiên
-    const wordTarget = wordDetails.length;
-    const minWords = wordTarget * 8;
-    const maxWords = wordTarget * 15;
-
-    const prompt = `Bạn là một nhà văn chuyên viết nội dung để dạy từ vựng TOEIC.
-
-DANH SÁCH TỪ CẦN DẠY (${wordDetails.length} từ):
-${wordDetails.map((w, i) => `${i+1}. ${w.word} (${w.meaning})`).join('\n')}
-
-THỂ LOẠI: ${genre.type.toUpperCase()}
-${genre.instruction}
-
-YÊU CẦU BẮT BUỘC:
-1. **BẮT BUỘC sử dụng TẤT CẢ ${wordDetails.length} từ tiếng Anh trên**, mỗi từ xuất hiện ÍT NHẤT 1 lần
-2. Mỗi từ tiếng Anh khi xuất hiện phải được đặt trong dấu [ ] và viết IN HOA
-   Ví dụ: "Cô ấy đến [PHARMACY] để mua thuốc."
-3. **TUYỆT ĐỐI KHÔNG ĐƯỢC viết nghĩa tiếng Việt bên cạnh từ tiếng Anh**
-4. Viết thêm 1 bản dịch tiếng Việt HOÀN TOÀN (thay tất cả từ tiếng Anh bằng nghĩa tiếng Việt tương ứng)
-5. Độ dài nội dung: khoảng ${minWords}–${maxWords} từ, KHÔNG được dài hơn ${maxWords} từ
-6. Nếu là đối thoại hoặc phỏng vấn, MỖI LƯỢT LỜI PHẢI BẮT ĐẦU Ở DÒNG MỚI theo dạng "Tên người nói: nội dung"
-
-
-Trả về DUY NHẤT 1 OBJECT JSON:
-{
-  "title": "Tên ${genre.type} (tiếng Việt, dưới 10 từ)",
-  "story": "Nội dung ${genre.type} có từ tiếng Anh trong [  ]",
-  "vietnamese": "Bản dịch hoàn toàn tiếng Việt, KHÔNG có từ tiếng Anh nào"
-}
-
-KHÔNG giải thích gì thêm, CHỈ trả về JSON.`;
-
-    try {
-      const result = await retryWithNewKey(async (apiKey) => {
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         if (!window.globalCachedModel) {
           const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
           const listData = await listRes.json();
           window.globalCachedModel = chooseGeminiFlashModel(listData.models);
         }
-<<<<<<< HEAD
         const requestBody = {
           contents: [{ parts: [{ text: promptText }] }],
           generationConfig: { temperature: 0.95 },
@@ -2347,52 +2177,10 @@ Return ONLY one JSON object, no explanation:
         words: wordList,
         learnedWords: [],
         source: "fallback",
-=======
-
-        const requestBody = { contents: [{ parts: [{ text: prompt }] }] };
-        if (window.globalCachedModel?.includes("1.5")) {
-          requestBody.generationConfig = { response_mime_type: "application/json" };
-        }
-
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${window.globalCachedModel}:generateContent?key=${apiKey}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(requestBody)
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.message);
-        return data;
-      });
-
-      let rawText = result.candidates[0].content.parts[0].text;
-      rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
-      const parsed = JSON.parse(rawText);
-      
-      return {
-        id: storyIndex,
-        title: parsed.title,
-        story: parsed.story,
-        vietnamese: parsed.vietnamese || "", // ← THÊM
-        words: wordList, // Lưu toàn bộ danh sách từ
-        learnedWords: []
-      };
-    } catch (error) {
-      console.error("Lỗi sinh truyện bằng AI, dùng nội dung dự phòng:", error);
-      // Fallback: tạo truyện đơn giản với tất cả từ
-      const fallbackStory = wordDetails.map(w => `Hãy học từ [${w.word.replace(/\s*\([^)]*\)/g, '').trim().toUpperCase()}] có nghĩa là ${w.meaning}. `).join(' ') + 
-  "Đây là câu chuyện luyện tập từ vựng. Hãy cố gắng ghi nhớ và chạm vào từ để học nghĩa nhé!";
-      return {
-        id: storyIndex,
-        title: `Câu chuyện từ vựng ${storyIndex + 1}`,
-        story: fallbackStory,
-        words: wordList,
-        learnedWords: []
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       };
     }
   };
 
-<<<<<<< HEAD
 // Lấy đúng số lượng từ cần học (theo settings)
   useEffect(() => {
     if (uniqueWords.length === 0) return;
@@ -2401,17 +2189,6 @@ Return ONLY one JSON object, no explanation:
     if (hasGeneratedRef.current && wordsHashRef.current === currentHash) return;
     if (isGeneratingRef.current) return;
 
-=======
-  // Lấy đúng số lượng từ theo setting và tạo NHIỀU TRUYỆN, mỗi truyện chứa TẤT CẢ từ
-  useEffect(() => {
-    if (uniqueWords.length === 0) return;
-    
-    const currentHash = uniqueWords.map(w => getVocabularyWordKey(w)).sort().join(',');
-    if (hasGeneratedRef.current && wordsHashRef.current === currentHash) return;
-    if (isGeneratingRef.current) return;
-    
-    // Lấy đúng số lượng từ cần học (theo settings)
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     let selectedWords = [...uniqueWords];
     if (targetWordCount > 0 && targetWordCount < uniqueWords.length) {
       selectedWords = shuffleArray(uniqueWords).slice(0, targetWordCount);
@@ -2677,7 +2454,6 @@ console.log("🔄 storyParts isLearned:", storyParts.filter(p => p.type === 'wor
             💡 Còn {unlearnedWords.length} từ: {unlearnedWords.map(w => w.word).join(", ")}
           </div>
         )}
-<<<<<<< HEAD
         {currentStory.source === "fallback" && (
           <div style={{ fontSize: "10px", color: "#b45309", marginTop: "4px", textAlign: "center" }}>
             ⚠️ Đang hiển thị mẫu offline vì chưa gọi được Gemini. Thêm <strong>VITE_GEMINI_API_KEY</strong> vào file <strong>.env</strong> rồi khởi động lại web để sinh truyện AI có cốt truyện.
@@ -2688,8 +2464,6 @@ console.log("🔄 storyParts isLearned:", storyParts.filter(p => p.type === 'wor
             ⚠️ Truyện AI còn thiếu {currentStory.missingWords.length} từ (chưa xuất hiện): {currentStory.missingWords.join(", ")}
           </div>
         )}
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       </div>
 
       {/* Story content */}
@@ -2860,11 +2634,7 @@ console.log("🔄 storyParts isLearned:", storyParts.filter(p => p.type === 'wor
 }
 
 // --- COMPONENT: ÔN TẬP TỪ VỰNG / COLLOCATION CHÍNH ---
-<<<<<<< HEAD
 function WordQuiz({ mode, onBack, updateGlobal, onSaveWord, onMoveWord, settings, stats, isMusicPlaying, kpi, reviewItems = null }) {
-=======
-function WordQuiz({ mode, onBack, updateGlobal, onSaveWord, onMoveWord, settings, stats, isMusicPlaying, kpi }) {
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const DIFFICULTY_LEVEL = settings.difficultyLevel;
   const QUIZ_LIMIT = DIFFICULTY_LEVEL >= 3 ? 999 : settings.quizLimit; 
   const TIME_PER_QUESTION = settings.timePerQuestion;
@@ -2975,11 +2745,7 @@ function WordQuiz({ mode, onBack, updateGlobal, onSaveWord, onMoveWord, settings
               const listData = await listRes.json();
               const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"));
               const flashModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
               window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-              window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           }
 
           const prompt = `Giải thích ngắn gọn ý nghĩa của từ tiếng Anh "${keyword}" bằng tiếng Việt. Cung cấp phiên âm, từ loại, nghĩa chính và 1 ví dụ thực tế. Giữ nội dung xúc tích dưới 4 dòng.`;
@@ -3047,7 +2813,6 @@ function WordQuiz({ mode, onBack, updateGlobal, onSaveWord, onMoveWord, settings
         }
         
         setFullVocabData(fullData); // Lưu lại bản Data đã được buff thêm sức mạnh AI
-<<<<<<< HEAD
         if (Array.isArray(reviewItems)) {
           const normalizeReviewWord = (value) => String(value || "")
             .replace(/\s*\([^)]*\)\s*/g, " ")
@@ -3072,8 +2837,6 @@ function WordQuiz({ mode, onBack, updateGlobal, onSaveWord, onMoveWord, settings
           setLoadingData(false);
           return;
         }
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
 
         // --- THUẬT TOÁN MỚI: TẠO DATA TỪ SỔ TAY ---
@@ -3205,11 +2968,7 @@ function WordQuiz({ mode, onBack, updateGlobal, onSaveWord, onMoveWord, settings
                       const listData = await listRes.json();
                       const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"));
                       const flashModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
                       window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-                      window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
                   }
 
                   // BƯỚC 2: Gọi AI bằng Model tự động
@@ -3476,11 +3235,7 @@ function WordQuiz({ mode, onBack, updateGlobal, onSaveWord, onMoveWord, settings
        }
     }
     
-<<<<<<< HEAD
     updateGlobal(mode, isCorrect, currentQ.word, currentQ);
-=======
-    updateGlobal(mode, isCorrect, currentQ.word);
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
     if (isCorrect) {
       const newStreak = streak + 1;
@@ -3905,13 +3660,8 @@ if (questionsData.length === 0) {
   return (
     <div style={{ minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", background:"linear-gradient(135deg,#f5f7fa,#e8edf5)", flexDirection:"column", gap:"16px", padding:"20px", textAlign:"center" }}>
       <div style={{ fontSize:"52px" }}>⚠️</div>
-<<<<<<< HEAD
       <h2 style={{ color:"#d32f2f", margin:0 }}>{Array.isArray(reviewItems) ? "Không tìm thấy câu ôn tập" : "Không tải được dữ liệu"}</h2>
       <p style={{ color:"#666", fontSize:"15px", maxWidth:"300px" }}>{Array.isArray(reviewItems) ? "Nguồn câu hỏi không còn khả dụng. Hãy quay lại và chọn nội dung ôn khác." : "Kiểm tra kết nối mạng rồi thử lại nhé."}</p>
-=======
-      <h2 style={{ color:"#d32f2f", margin:0 }}>Không tải được dữ liệu</h2>
-      <p style={{ color:"#666", fontSize:"15px", maxWidth:"300px" }}>Kiểm tra kết nối mạng rồi thử lại nhé.</p>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       <button onClick={onBack} style={{ padding:"13px 28px", background:"linear-gradient(135deg,#1565c0,#1976d2)", color:"white", borderRadius:"12px", border:"none", cursor:"pointer", fontWeight:"bold", fontSize:"16px", fontFamily:"inherit" }}>← Quay lại</button>
     </div>
   );
@@ -4560,11 +4310,7 @@ return (
 // =======================================================================
 // COMPONENT MỚI: NGỮ PHÁP TÍCH HỢP AI CHUẨN ETS + TRA TỪ ĐIỂN BÔI ĐEN
 // =======================================================================
-<<<<<<< HEAD
 function GrammarQuiz({ onBack, updateGlobal, onSaveWord, onMoveWord, settings, learnedQuestions, globalStats, customGrammarNotes = [], selectedNoteId = null, reviewItems = null }) {
-=======
-function GrammarQuiz({ onBack, updateGlobal, onSaveWord, onMoveWord, settings, learnedQuestions, globalStats, customGrammarNotes = [], selectedNoteId = null }) {
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
   const DIFFICULTY_LEVEL = settings.difficultyLevel;
   const QUIZ_LIMIT = settings.quizLimit; 
@@ -4739,11 +4485,7 @@ const handleSelection = (e) => {
                                   const listData = await listRes.json();
                                   const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods?.includes("generateContent"));
                                   const flashModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
                                   window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-                                  window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
                               }
                               const wordCount = cleanWord.trim().split(/\s+/).length;
                               const isSentence = wordCount >= 6;
@@ -4842,11 +4584,7 @@ const handleSelection = (e) => {
               const listData = await listRes.json();
               const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"));
               const flashModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
               window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-              window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           }
 
           const prompt = `Phân tích từ/cụm từ tiếng Anh: "${cleanWord}". (Lưu ý: Nếu từ bị dính chữ, hãy tự động sửa thành đúng chính tả).
@@ -4906,11 +4644,7 @@ const handleSelection = (e) => {
               const listData = await listRes.json();
               const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"));
               const flashModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
               window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-              window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           }
 
           let prompt = type === "grammar"
@@ -4961,7 +4695,6 @@ const handleSelection = (e) => {
     isFetchingRef.current = true;
 
     fetchGrammarFromAI.current = async () => {
-<<<<<<< HEAD
       if (Array.isArray(reviewItems)) {
         const notebookQuestions = [
           ...wrongQuestions,
@@ -4999,8 +4732,6 @@ const handleSelection = (e) => {
         setLoadingData(false);
         return;
       }
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       const GEMINI_API_KEY = getActiveKey();
       if (!GEMINI_API_KEY || String(GEMINI_API_KEY).includes("DÁN_MÃ")) {
         alert("LỖI: Không tìm thấy API Key!");
@@ -5130,11 +4861,7 @@ const handleSelection = (e) => {
           const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods?.includes("generateContent"));
           const flashModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
           if (!flashModel && textModels.length === 0) throw new Error("Không tìm được model từ API");
-<<<<<<< HEAD
           window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-          window.globalCachedModel = flashModel ? flashModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
          
         }
 
@@ -5444,11 +5171,7 @@ const handleSelection = (e) => {
   const currentQ = questionsData[current];
   const isCorrect = !isTimeout && (cleanUserAnswer === cleanCorrectAnswer);
   
-<<<<<<< HEAD
   updateGlobal("grammar", isCorrect, currentQ.question, currentQ);
-=======
-  updateGlobal("grammar", isCorrect, currentQ.question);
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
   if (isCorrect) {
     // Đúng → chuyển từ saved/wrong sang mastered
@@ -5520,11 +5243,7 @@ const handleSelection = (e) => {
       <div style={{ minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", background:"linear-gradient(135deg,#ffebee,#fce4ec)", padding:"20px", textAlign:"center" }}>
         <div style={{ maxWidth: "400px" }}>
           <div style={{ fontSize: "64px", marginBottom: "16px" }}>⚠️</div>
-<<<<<<< HEAD
           <h2 style={{ color: "#c62828", marginBottom: "12px" }}>{Array.isArray(reviewItems) ? "Không tìm thấy câu ôn tập" : "Lỗi kết nối AI"}</h2>
-=======
-          <h2 style={{ color: "#c62828", marginBottom: "12px" }}>Lỗi kết nối AI</h2>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           <p style={{ color: "#666", marginBottom: "24px" }}>{errorMessage}</p>
           <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
             <button onClick={() => window.location.reload()} style={{ padding: "12px 24px", background: "#4CAF50", color: "white", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: "bold" }}>🔄 Thử lại</button>
@@ -6257,11 +5976,7 @@ function GrammarNotesPanel({ notes, currentUser, onRefreshNotes }) {
         const listData = await listRes.json();
         const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods?.includes("generateContent"));
         const flash = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash")) || textModels[0];
-<<<<<<< HEAD
         window.globalCachedModel = flash ? flash.name : "models/gemini-3.8-flash";
-=======
-        window.globalCachedModel = flash ? flash.name : "models/gemini-1.5-flash";
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       }
 
       const truncated = note.content.length > 8000 ? note.content.slice(0, 8000) + "\n[...nội dung đã cắt bớt]" : note.content;
@@ -6906,7 +6621,6 @@ function NotebookScreen({ globalStats, onBack, onSaveWord, onRemoveWord, onMoveW
     } catch (e) { /* bỏ qua nếu trình duyệt chặn localStorage */ }
   }, [greenViewMode, activeGreenTopic, greenViewStorageKey]);
 
-<<<<<<< HEAD
   // [#] LOC THEO CHU DE CHO O VANG (giong o xanh): tim kiem + nut chuyen che do xem theo chu de
   const [yellowSearchTerm, setYellowSearchTerm] = useState("");
   const yellowViewStorageKey = `notebook_yellow_view_${currentUser?.uid || "guest"}`;
@@ -6928,8 +6642,6 @@ function NotebookScreen({ globalStats, onBack, onSaveWord, onRemoveWord, onMoveW
     } catch (e) { /* bo qua neu trinh duyet chan localStorage */ }
   }, [yellowViewMode, activeYellowTopic, yellowViewStorageKey]);
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   useEffect(() => {
     if (!wordDetailModal) return;
     const handleKey = (e) => {
@@ -7144,11 +6856,7 @@ function NotebookScreen({ globalStats, onBack, onSaveWord, onRemoveWord, onMoveW
           }
           const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"));
           const fastModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
           window.globalCachedModel = fastModel ? fastModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-          window.globalCachedModel = fastModel ? fastModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       }
 
       let prompt = currentTab === "grammar"
@@ -7211,11 +6919,7 @@ function NotebookScreen({ globalStats, onBack, onSaveWord, onRemoveWord, onMoveW
         }
         const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"));
         const fastModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
         window.globalCachedModel = fastModel ? fastModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-3.8-flash");
-=======
-        window.globalCachedModel = fastModel ? fastModel.name : (textModels.length > 0 ? textModels[0].name : "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       }
 
       const suggestHint = existingTopics.length > 0
@@ -7436,7 +7140,6 @@ const handleSaveToFile = async () => {
         .replace(/\s*\(.*?\)\s*/g, "")
         .trim();
       const itemDetail = typeof w === "object" && w !== null ? w : null;
-<<<<<<< HEAD
       const listPool = [
         ...(globalStats[activeTab]?.masteredWords || []),
         ...(globalStats[activeTab]?.wrongWords || []),
@@ -7447,10 +7150,6 @@ const handleSaveToFile = async () => {
       ) || listPool.find(item =>
         typeof item === "object" && item !== null
         && normalizeDetailWord(item.word || item.question || "") === normalizeDetailWord(wStr)
-=======
-      const foundDetail = [...dict].reverse().find(item =>
-        normalizeDetailWord(item.word) === normalizeDetailWord(wStr)
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       );
       setWordDetailModal({ wordStr: wStr, listType, detail: itemDetail || foundDetail || null });
       setIsEditingManual(false); 
@@ -7484,24 +7183,16 @@ const handleSaveToFile = async () => {
       // Ưu tiên lấy topic ngay trên chính item của danh sách hiện tại
       wordsArray.forEach(w => {
         if (typeof w === "object" && w?.word && w?.topic) {
-<<<<<<< HEAD
           const lbl = resolveTopicLabel(w.topic, w);
           if (lbl) topicLookup[normalizeTopicKey(w.word)] = lbl;
-=======
-          topicLookup[normalizeTopicKey(w.word)] = w.topic;
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         }
       });
       // Fallback: tra thêm ở addedWordsObj (ô vàng) cho từ chưa có topic gắn trực tiếp trên item
       (globalStats[activeTab]?.addedWordsObj || []).forEach(w => {
         const key = normalizeTopicKey(w.word);
         if (w.word && w.topic && !topicLookup[key]) {
-<<<<<<< HEAD
           const lbl = resolveTopicLabel(w.topic, w);
           if (lbl) topicLookup[key] = lbl;
-=======
-          topicLookup[key] = w.topic;
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         }
       });
     }
@@ -7883,7 +7574,6 @@ ${wordsMissingFields.map((entry, index) => `${index + 1}. ${entry.word} (thiếu
               )}
             </div>
           </div>
-<<<<<<< HEAD
           {/* 🔍 Ô TÌM KIẾM + LỌC THEO CHỦ ĐỀ CHO Ô VÀNG (giống ô xanh) */}
           <div style={{ padding: "8px 12px 4px 12px", flexShrink: 0, display: "flex", gap: "6px" }}>
             <div style={{ flex: 1, position: "relative" }}>
@@ -7962,10 +7652,6 @@ ${wordsMissingFields.map((entry, index) => `${index + 1}. ${entry.word} (thiếu
             }
             return renderTags(filteredSaved, "#FF9800", "#fff3e0", "savedWords", null, true);
           })()}
-=======
-          <div style={{ flex:1, overflowY:"auto", padding:"10px 12px", display:"flex", flexDirection:"column", gap:"6px", scrollbarWidth:"none", msOverflowStyle:"none" }}>
-            {renderTags(stats.savedWords, "#FF9800", "#fff3e0", "savedWords", null, true)}
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           </div>
         </div>
 
@@ -8053,19 +7739,12 @@ ${wordsMissingFields.map((entry, index) => `${index + 1}. ${entry.word} (thiếu
             const normKey = (w) => (w || "").toLowerCase().replace(/\s*\(.*?\)\s*/g, "").trim();
             const addedDict = globalStats[activeTab]?.addedWordsObj || [];
             const getTopicOf = (word) => {
-<<<<<<< HEAD
               // Chuan hoa moi nhan (ke ca nhan tu do cu) ve dung 10 chu de TOEIC chuan
               if (typeof word === "object" && word !== null && word.topic) return resolveTopicLabel(word.topic, word);
               const key = normKey(getWordStr(word));
               const found = addedDict.find(w => normKey(w.word) === key && w.topic);
               if (found?.topic) return resolveTopicLabel(found.topic, found);
               return resolveTopicLabel("", word);
-=======
-              if (typeof word === "object" && word !== null && word.topic) return word.topic;
-              const key = normKey(getWordStr(word));
-              const found = addedDict.find(w => normKey(w.word) === key && w.topic);
-              return found?.topic || "";
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
             };
 
             // Gom nhóm theo chủ đề
@@ -8790,7 +8469,6 @@ function renderListLogic(globalStats, activeTab, renderWordList) {
     )
 }
 
-<<<<<<< HEAD
 // Danh sach man hinh hop le de gan voi lich su trinh duyet (#home, #notebook...)
 const VALID_SCREENS = ["home", "notebook", "vocab", "collocation", "grammar", "vocab_settings", "collocation_settings", "grammar_settings", "farm", "smart_review", "topic_learn", "trainer"];
 const getScreenFromHash = () => {
@@ -8802,18 +8480,12 @@ const getScreenFromHash = () => {
   }
 };
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 // --- COMPONENT: APP CHÍNH ---
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [authChecking, setAuthChecking] = useState(true);
   const [externalImport, setExternalImport] = useState(null);
-<<<<<<< HEAD
   const [screen, setScreen] = useState(() => getScreenFromHash() || "home");
-=======
-  const [screen, setScreen] = useState("home"); 
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   const [notebookTab, setNotebookTab] = useState("vocab"); 
   const [customGrammarNotes, setCustomGrammarNotes] = useState([]); // Danh sách file ngữ pháp đã upload
   const [selectedGrammarNoteId, setSelectedGrammarNoteId] = useState(null); // File đang chọn để luyện
@@ -8832,7 +8504,6 @@ function App() {
     window.history.replaceState({}, document.title, window.location.pathname);
   }, []);
 
-<<<<<<< HEAD
   // --- NUT BACK/FORWARD CUA TRINH DUYET = quay ve man hinh truoc TRONG web ---
   // Moi lan doi man hinh se push them 1 muc lich su (#notebook, #smart_review...),
   // nen bam Back o trinh duyet tu Sổ Tay se ve Trang chu thay vi thoat khoi web.
@@ -8860,9 +8531,6 @@ function App() {
   }, [screen]);
 
   const [showProfileMenu, setShowProfileMenu] = useState(false);
-=======
-  const [showProfileMenu, setShowProfileMenu] = useState(false); 
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 
   // --- TÍNH NĂNG MỚI: KẾ HOẠCH HỌC TẬP (KỶ LUẬT THÉP) ---
   const [showPlanModal, setShowPlanModal] = useState(false);
@@ -9056,7 +8724,6 @@ function App() {
   };
   
   const [quizSettings, setQuizSettings] = useState(null);
-<<<<<<< HEAD
   const [smartPresetQueue, setSmartPresetQueue] = useState(null); // hang doi the rieng cho phien hoc theo chu de
   const trainerFrameRef = useRef(null);
   // Trainer (iframe) xin key dung chung cua web -> gui lai bo VITE_GEMINI_API_KEY
@@ -9075,8 +8742,6 @@ function App() {
     window.addEventListener("message", onTrainerReady);
     return () => window.removeEventListener("message", onTrainerReady);
   }, [screen]);
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   
   // STATE ĐỂ LƯU TỔNG SỐ BÀI TRÊN GOOGLE SHEET
   const [totalDbWords, setTotalDbWords] = useState(() => parseInt(localStorage.getItem("toeic_total_db_words")) || 0);
@@ -9313,17 +8978,11 @@ function App() {
   const [globalStats, setGlobalStats] = useState({
     vocab: { correct: 0, total: 0, learnedWords: [] },
     collocation: { correct: 0, total: 0, learnedWords: [] },
-<<<<<<< HEAD
     grammar: { correct: 0, total: 0, learnedWords: [] },
     reviewSchedule: []
   });
 
   // HÀM LẤY TỔNG SỐ CÂU TỪ GOOGLE SHEET CHẠY NGẦM ĐÃ FIX LỖI CACHE ĐÃ FIX LỖI CACHE
-=======
-    grammar: { correct: 0, total: 0, learnedWords: [] }
-  });
-
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   // HÀM LẤY TỔNG SỐ CÂU TỪ GOOGLE SHEET CHẠY NGẦM ĐÃ FIX LỖI CACHE
   useEffect(() => {
     const fetchTotalWords = async () => {
@@ -9408,10 +9067,7 @@ useEffect(() => {
           if (!data.collocation.learnedWords) data.collocation.learnedWords = [];
           if (!data.grammar) data.grammar = { correct: 0, total: 0, learnedWords: [] };
           if (!data.grammar.learnedWords) data.grammar.learnedWords = [];
-<<<<<<< HEAD
           if (!Array.isArray(data.reviewSchedule)) data.reviewSchedule = [];
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           
           setGlobalStats(data);
           // Load custom grammar notes
@@ -9499,11 +9155,7 @@ useEffect(() => {
           if (listData.error) { isPreloadingRef.current = false; return; }
           const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods?.includes("generateContent"));
           const flashModel = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash"));
-<<<<<<< HEAD
           window.globalCachedModel = flashModel ? flashModel.name : (textModels[0]?.name || "models/gemini-3.8-flash");
-=======
-          window.globalCachedModel = flashModel ? flashModel.name : (textModels[0]?.name || "models/gemini-1.5-flash");
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         }
 
         const existingQSet = new Set(allNotebook.filter(q => q?.question).map(q => q.question));
@@ -9626,7 +9278,6 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
     setIsMusicPlaying(false);
   };
 
-<<<<<<< HEAD
   const bumpTodayMastered = () => {
     const v = (parseInt(localStorage.getItem("toeic_today_mastered")) || 0) + 1;
     localStorage.setItem("toeic_today_mastered", v.toString());
@@ -9635,17 +9286,12 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
 
   // --- TRUYỀN THÊM TỪ/CÂU HỎI VÀO CƠ SỞ DỮ LIỆU (ĐÃ FIX: X-QUANG CHỐNG TRÙNG) ---
   const updateGlobalStats = async (type, isCorrect, itemValue = null, itemPayload = itemValue) => {
-=======
-  // --- TRUYỀN THÊM TỪ/CÂU HỎI VÀO CƠ SỞ DỮ LIỆU (ĐÃ FIX: X-QUANG CHỐNG TRÙNG) ---
-  const updateGlobalStats = async (type, isCorrect, itemValue = null) => {
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     if (!currentUser) return;
     
     const newCorrect = globalStats[type].correct + (isCorrect ? 1 : 0);
     const newTotal = globalStats[type].total + 1;
     
     const currentState = globalStats[type] || {};
-<<<<<<< HEAD
     const newReviewSchedule = scheduleStudyAnswer(
       globalStats.reviewSchedule,
       type,
@@ -9660,15 +9306,6 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
       [`${type}.correct`]: newCorrect,
       [`${type}.total`]: newTotal,
       reviewSchedule: newReviewSchedule
-=======
-
-    // MÁY QUÉT X-QUANG: Xóa chữ hoa, xóa khoảng trắng thừa, lột sạch các tag loại từ (n), (v)...
-    const normalizeWord = (w) => w ? w.toLowerCase().replace(/\s*\(.*?\)\s*/g, '').trim() : "";
-
-    const updatePayload = {
-      [`${type}.correct`]: newCorrect,
-      [`${type}.total`]: newTotal
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     };
 
     let newSaved = currentState.savedWords || [];
@@ -9681,11 +9318,7 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
 
       if (!isCorrect && type !== "grammar") {
           const normStr = normalizeWord(itemValue);
-<<<<<<< HEAD
 
-=======
-          
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           // Chỉ thêm vào Ô Đỏ nếu chưa có, KHÔNG xóa khỏi Ô Vàng
           const alreadyWrong = newWrong.some(w => normalizeWord(w) === normStr);
           if (!alreadyWrong) {
@@ -9694,7 +9327,6 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
               shouldUpdateArrays = true;
           }
       }
-<<<<<<< HEAD
       // Tu lam dung lai o cac lan on sau thi tu roi khoi O do (truoc day chi co
       // cach chuyen thu cong), va du dieu kien thi len O xanh (da thuoc):
       // can nho dung qua it nhat 3 lan-doc-cach, lan on gan nhat cach >= 7 ngay.
@@ -9716,8 +9348,6 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
               bumpTodayMastered();
           }
       }
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     }
 
     try {
@@ -9727,7 +9357,6 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
     setGlobalStats(prev => {
       const newState = { ...prev };
       newState[type] = { ...newState[type], correct: newCorrect, total: newTotal };
-<<<<<<< HEAD
 
       if (itemValue) {
         const currentWords = prev[type].learnedWords || [];
@@ -9741,26 +9370,10 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
         }
       }
       newState.reviewSchedule = newReviewSchedule;
-=======
-      
-      if (itemValue) {
-        const currentWords = prev[type].learnedWords || [];
-        if (!currentWords.includes(itemValue)) {
-           newState[type].learnedWords = [...currentWords, itemValue];
-        }
-        
-        if (shouldUpdateArrays) {
-            newState[type].savedWords = newSaved;
-            newState[type].wrongWords = newWrong;
-            newState[type].masteredWords = newMastered;
-        }
-      }
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       return newState;
     });
   };
 
-<<<<<<< HEAD
   const dueStudyItems = getDueStudyItems(globalStats.reviewSchedule);
   const startReviewSession = (type) => {
     const reviewItems = dueStudyItems
@@ -9983,8 +9596,6 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
     }));
   };
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   if (authChecking) {
     return <div style={{textAlign:"center", marginTop:"100px"}}><h2>Đang kết nối hệ thống... ⏳</h2></div>;
   }
@@ -10003,11 +9614,7 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
     if (!currentUser) return;
     playSound("click");
 
-<<<<<<< HEAD
     const normalizeWord = (w) => { const t = typeof w === "string" ? w : (w?.word || w?.question || ""); return t.toLowerCase().replace(/\s*\(.*?\)\s*/g, "").trim(); };
-=======
-    const normalizeWord = (w) => w ? w.toLowerCase().replace(/\s*\(.*?\)\s*/g, '').trim() : "";
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     
     // ĐÃ FIX: Chuyển thành mảng để xử lý chung (dù truyền vào 1 từ hay 10 từ)
     const wordsToProcess = Array.isArray(wordDataOrArray) ? wordDataOrArray : [wordDataOrArray];
@@ -10220,11 +9827,7 @@ ${part === "part6" ? "Đoạn văn có 4 chỗ trống ___1___ ___2___ ___3___ _
         const listData = await listRes.json();
         const textModels = (listData.models || []).filter(m => m.supportedGenerationMethods?.includes("generateContent"));
         const flash = textModels.find(m => m.name.includes("1.5-flash")) || textModels.find(m => m.name.includes("flash")) || textModels[0];
-<<<<<<< HEAD
         window.globalCachedModel = flash ? flash.name : "models/gemini-3.8-flash";
-=======
-        window.globalCachedModel = flash ? flash.name : "models/gemini-1.5-flash";
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       }
 
       const truncated = newPart.length > 3000 ? newPart.slice(0, 3000) + "\n[...còn tiếp]" : newPart;
@@ -10294,7 +9897,6 @@ const handleMoveWord = async (type, fromList, toList, wordToMove) => {
     let mastered = [...(currentState.masteredWords || [])];
     let addedObjs = [...(currentState.addedWordsObj || [])];
     
-<<<<<<< HEAD
     // Tim ban ghi day du (co nghia) neu nguoi goi chi truyen chuoi tu:
     // nho vay tu khi sang o dich van giu duoc nghia chi tiet de xem lai.
     const sourceObj = typeof wordToMove === "string"
@@ -10303,8 +9905,6 @@ const handleMoveWord = async (type, fromList, toList, wordToMove) => {
         )
       : null;
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     // ===== XÓA KHỎI MẢNG NGUỒN (fromList) =====
     if (fromList === "savedWords") {
       saved = saved.filter(w => normalizeWord(w) !== normStr);
@@ -10315,15 +9915,9 @@ const handleMoveWord = async (type, fromList, toList, wordToMove) => {
     }
     
     // Chuẩn bị dữ liệu để lưu
-<<<<<<< HEAD
     let itemToSave = (typeof wordToMove === "string" && sourceObj) ? cleanObject(sourceObj) : wordToMove;
     if (typeof itemToSave === 'object' && itemToSave !== null) {
       itemToSave = cleanObject(itemToSave);
-=======
-    let itemToSave = wordToMove;
-    if (typeof wordToMove === 'object' && wordToMove !== null) {
-      itemToSave = cleanObject(wordToMove);
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
       if (!itemToSave.question && !itemToSave.word && wordText) {
         itemToSave.question = wordText;
       }
@@ -10418,11 +10012,7 @@ const handleMoveWord = async (type, fromList, toList, wordToMove) => {
   const handleMoveManyWords = async (type, fromList, toList, wordsArray) => {
     if (!currentUser || !wordsArray || wordsArray.length === 0) return;
     playSound("click");
-<<<<<<< HEAD
     const normalizeWord = (w) => { const t = typeof w === "string" ? w : (w?.word || w?.question || ""); return t.toLowerCase().replace(/\s*\(.*?\)\s*/g, "").trim(); };
-=======
-    const normalizeWord = (w) => w ? w.toLowerCase().replace(/\s*\(.*?\)\s*/g, '').trim() : "";
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     const normSet = new Set(wordsArray.map(w => normalizeWord(w)));
     try {
         const currentState = globalStats[type] || {};
@@ -10430,7 +10020,6 @@ const handleMoveWord = async (type, fromList, toList, wordToMove) => {
         let cleanWrong = (currentState.wrongWords || []).filter(w => !normSet.has(normalizeWord(w)));
         let cleanMastered = (currentState.masteredWords || []).filter(w => !normSet.has(normalizeWord(w)));
 
-<<<<<<< HEAD
         // Lam giau cac tu dang gui dang chuoi bang ban ghi day du trong kho tu dien
         const enrichMoved = wordsArray.map((w) => {
             if (typeof w !== "string") return w;
@@ -10442,12 +10031,6 @@ const handleMoveWord = async (type, fromList, toList, wordToMove) => {
         if (toList === "wrongWords") cleanWrong = [...cleanWrong, ...enrichMoved];
         if (toList === "masteredWords") {
             cleanMastered = [...cleanMastered, ...enrichMoved];
-=======
-        if (toList === "savedWords") cleanSaved = [...cleanSaved, ...wordsArray];
-        if (toList === "wrongWords") cleanWrong = [...cleanWrong, ...wordsArray];
-        if (toList === "masteredWords") {
-            cleanMastered = [...cleanMastered, ...wordsArray];
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
             const alreadyMasteredNorms = new Set((currentState.masteredWords || []).map(w => normalizeWord(w)));
             const newlyMasteredCount = wordsArray.filter(w => !alreadyMasteredNorms.has(normalizeWord(w))).length;
             if (newlyMasteredCount > 0) {
@@ -10475,11 +10058,7 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
     if (!currentUser || !wordsArray || wordsArray.length === 0) return;
     try {
         playSound("click");
-<<<<<<< HEAD
         const normalizeWord = (w) => { const t = typeof w === "string" ? w : (w?.word || w?.question || ""); return t.toLowerCase().replace(/\s*\(.*?\)\s*/g, "").trim(); };
-=======
-        const normalizeWord = (w) => w ? w.toLowerCase().replace(/\s*\(.*?\)\s*/g, '').trim() : "";
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         const normSet = new Set(wordsArray.map(w => normalizeWord(w)));
         const cleanList = (globalStats[type][listType] || []).filter(w => !normSet.has(normalizeWord(w)));
         await updateDoc(doc(db, "users", currentUser.uid), {
@@ -10502,7 +10081,6 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
   const customCollocCount = customCollocSet.size;
 
   // --- ĐIỀU HƯỚNG MÀN HÌNH ---
-<<<<<<< HEAD
   if (screen === "trainer") {
     return (
       <div style={{ height: "100vh", display: "flex", flexDirection: "column", background: "#f6f7f9" }}>
@@ -10553,9 +10131,6 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
       </Suspense>
     );
   }
-=======
-  // ✅ THÊM VÀO ĐÂY (trước vocab_settings)
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   if (screen === "farm") {
   // Lấy từ từ Sổ tay (Ô vàng + Ô đỏ)
   const savedWords = globalStats.vocab?.savedWords || [];
@@ -10613,7 +10188,6 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
   }
   
   return (
-<<<<<<< HEAD
     <Suspense fallback={<div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Arial, sans-serif", color: "#123b56" }}>🌱 Đang tải Nông Trại...</div>}>
       <FarmGame
         onBack={() => { playSound("click"); setScreen("home"); }}
@@ -10626,18 +10200,6 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
         playSound={playSound}
       />
     </Suspense>
-=======
-    <FarmGame
-      onBack={() => { playSound("click"); setScreen("home"); }}
-      vocabData={notebookVocab}
-      updateGlobal={updateGlobalStats}
-      onSaveWord={handleSaveDifficultWord}
-      onMoveWord={handleMoveWord}
-      stats={globalStats.vocab}
-      currentUser={currentUser}
-      playSound={playSound}
-    />
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   );
 }
   if (screen === "vocab_settings") {
@@ -10687,21 +10249,13 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
     if (quizSettings?.difficultyLevel === 3 && quizSettings?.blastMode) {
       return <BlastGameScreen mode="vocab" onBack={() => { playSound("click"); setScreen("home"); }} settings={quizSettings} stats={globalStats.vocab} />;
     }
-<<<<<<< HEAD
     return <WordQuiz mode="vocab" onBack={() => { playSound("click"); setScreen("home"); }} updateGlobal={updateGlobalStats} onSaveWord={handleSaveDifficultWord} onMoveWord={handleMoveWord} settings={quizSettings} stats={globalStats.vocab} isMusicPlaying={isMusicPlaying} kpi={{target: dailyTarget, current: todayMasteredCount}} reviewItems={quizSettings?.reviewItems || null} />;
-=======
-    return <WordQuiz mode="vocab" onBack={() => { playSound("click"); setScreen("home"); }} updateGlobal={updateGlobalStats} onSaveWord={handleSaveDifficultWord} onMoveWord={handleMoveWord} settings={quizSettings} stats={globalStats.vocab} isMusicPlaying={isMusicPlaying} kpi={{target: dailyTarget, current: todayMasteredCount}} />;
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   }
   if (screen === "collocation") {
     if (quizSettings?.difficultyLevel === 3 && quizSettings?.blastMode) {
       return <BlastGameScreen mode="collocation" onBack={() => { playSound("click"); setScreen("home"); }} settings={quizSettings} stats={globalStats.collocation} />;
     }
-<<<<<<< HEAD
     return <WordQuiz mode="collocation" onBack={() => { playSound("click"); setScreen("home"); }} updateGlobal={updateGlobalStats} onSaveWord={handleSaveDifficultWord} onMoveWord={handleMoveWord} settings={quizSettings} stats={globalStats.collocation} isMusicPlaying={isMusicPlaying} kpi={{target: dailyTarget, current: todayMasteredCount}} reviewItems={quizSettings?.reviewItems || null} />;
-=======
-    return <WordQuiz mode="collocation" onBack={() => { playSound("click"); setScreen("home"); }} updateGlobal={updateGlobalStats} onSaveWord={handleSaveDifficultWord} onMoveWord={handleMoveWord} settings={quizSettings} stats={globalStats.collocation} isMusicPlaying={isMusicPlaying} kpi={{target: dailyTarget, current: todayMasteredCount}} />;
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
   }
   if (screen === "grammar") {
     return <GrammarQuiz 
@@ -10715,10 +10269,7 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
       kpi={{target: dailyTarget, current: todayMasteredCount}}
       customGrammarNotes={customGrammarNotes}
       selectedNoteId={quizSettings?.selectedNoteId || null}
-<<<<<<< HEAD
       reviewItems={quizSettings?.reviewItems || null}
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
     />;
   }
   // --- TÍNH TOÁN THÔNG SỐ TỪ VỰNG ---
@@ -10835,24 +10386,16 @@ return (
           .sidebar-music > div:first-child { font-size: 14px !important; }
           .sidebar-music button { width: 38px !important; height: 38px !important; font-size: 16px !important; }
           .sidebar-music select, .sidebar-music label { font-size: 13px !important; padding: 9px 10px !important; }
-<<<<<<< HEAD
           .home-main { flex: 1; min-width: 0; padding: clamp(18px, 1.4vw, 28px) clamp(20px, 1.6vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(12px, 1vw, 18px); height: 100vh; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; }
           .home-main > * { width: 100%; margin-left: auto; margin-right: auto; }
-=======
-          .home-main { flex: 1; min-width: 0; padding: clamp(24px, 1.7vw, 36px) clamp(28px, 2vw, 48px); display: flex; flex-direction: column; gap: clamp(16px, 1.2vw, 24px); height: 100vh; overflow: hidden; box-sizing: border-box; }
-          .home-main > * { width: 100%; max-width: 1700px; margin-left: auto; margin-right: auto; }
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           .home-topbar { display: none !important; }
           .sidebar-only { display: flex !important; }
           .main-only-header { display: none !important; }
         }
-<<<<<<< HEAD
         @media (min-width: 900px) and (max-height: 840px) {
           .home-main { gap: 10px; padding-top: 14px; padding-bottom: 14px; }
           .home-sidebar { padding-top: 16px; padding-bottom: 16px; }
         }
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
         @media (max-width: 899px) {
           .home-layout { flex-direction: column; }
           .home-sidebar { display: none; }
@@ -11386,7 +10929,6 @@ return (
             </div>
           </div>
 
-<<<<<<< HEAD
           <section className="study-dashboard-card" aria-labelledby="study-dashboard-title">
             <div className="study-dashboard-heading">
               <div>
@@ -11467,8 +11009,6 @@ return (
             </div>
           </section>
 
-=======
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
           {/* SHORTCUT SỔ TAY 3 Ô */}
           <div className="notebook-shortcut-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", animation: "fadeSlideUp 0.5s ease-out", flexShrink: 0 }}>
             {[
@@ -11503,11 +11043,7 @@ return (
           </div>
 
           {/* MENU CHÍNH */}
-<<<<<<< HEAD
           <div style={{ animation: "fadeSlideUp 0.55s ease-out", flex: "0 0 auto", paddingBottom: "8px" }}>
-=======
-          <div style={{ animation: "fadeSlideUp 0.55s ease-out", flex: 1, minHeight: 0, paddingBottom: "8px" }}>
->>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
             <ModeSelectionScreen 
               onModeSelect={(targetScreen) => { playSound("click"); setScreen(targetScreen); }}
               onNotebookClick={() => { playSound("click"); setScreen("notebook"); }}
