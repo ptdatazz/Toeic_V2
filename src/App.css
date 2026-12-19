@@ -6,6 +6,7 @@
 body {
   font-family: Arial, sans-serif;
   background: linear-gradient(to right, #4facfe, #00f2fe);
+<<<<<<< HEAD
   /* Khong con display:flex + padding 15px kieu cu: no khien #root co lai theo
      noi dung (the trang co hep o giua nen xanh) o cac man hinh khong dat
      width=100vw nhu Phien on thong minh / man hoan thanh quiz. */
@@ -21,6 +22,21 @@ body {
 #root {
   width: 100%;
   min-height: 100%;
+=======
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; 
+  margin: 0;
+  padding: 15px; 
+  
+  -webkit-touch-callout: none; 
+  -webkit-user-select: none; 
+  -khtml-user-select: none; 
+  -moz-user-select: none; 
+  -ms-user-select: none; 
+  user-select: none; 
+>>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 }
 
 .auth-shell {
@@ -93,6 +109,7 @@ body {
 .auth-form-heading h2 { margin: 12px 0 8px; color: #123b56; font: 900 30px/1.15 Georgia, "Times New Roman", serif; }
 .auth-form-heading p { margin: 0; color: #708090; font: 15px/1.5 Arial, sans-serif; }
 .auth-error { margin-bottom: 18px; padding: 11px 13px; border-left: 4px solid #d9534f; border-radius: 8px; background: #fff1f0; color: #b42318; font: 13px/1.4 Arial, sans-serif; }
+<<<<<<< HEAD
 .auth-notice { margin-bottom: 18px; padding: 11px 13px; border-left: 4px solid #43a047; border-radius: 8px; background: #eef8ee; color: #1b5e20; font: 13px/1.4 Arial, sans-serif; }
 .auth-hint { margin: 0; color: #708090; font: 13px/1.5 Arial, sans-serif; }
 .auth-forgot-row { text-align: right; margin-top: -6px; }
@@ -101,6 +118,8 @@ body {
 .password-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: #1f6f8b; cursor: pointer; font: 700 12px Arial, sans-serif; padding: 6px 8px; }
 .password-toggle:hover { text-decoration: underline; }
 .caps-warning { padding: 9px 12px; border-left: 4px solid #f0ad4e; border-radius: 8px; background: #fff8e6; color: #7a5200; font: 13px/1.4 Arial, sans-serif; }
+=======
+>>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 .auth-form { display: flex; flex-direction: column; gap: 18px; }
 .auth-form label { display: flex; flex-direction: column; gap: 8px; color: #34495e; font: 700 12px/1.2 Arial, sans-serif; }
 .auth-form input { width: 100%; padding: 14px 15px; border: 1px solid #ccd6df; border-radius: 10px; outline: none; background: #fbfcfd; color: #1f2933; font: 15px Arial, sans-serif; transition: border-color 0.2s, box-shadow 0.2s; }
@@ -282,6 +301,7 @@ h1, h2, h3, p, span, div {
 /* Mode buttons: 4 cột desktop */
 .mode-grid-4col { grid-template-columns: repeat(4, 1fr) !important; }
 
+<<<<<<< HEAD
 .study-dashboard-card {
   display: grid;
   gap: 10px;
@@ -345,6 +365,8 @@ h1, h2, h3, p, span, div {
   .study-progress-grid strong { font-size: 10px; }
 }
 
+=======
+>>>>>>> db61ebddcc0367505d9b208cf01cdd45017a13e1
 @media screen and (max-width: 899px) {
 
   html, body, #root {
