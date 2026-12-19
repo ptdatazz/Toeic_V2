@@ -1,0 +1,52 @@
+/* Phien on thong minh — tien to sr- de khong dung cham App.css */
+.sr-shell { min-height: 100vh; width: 100%; display: flex; flex-direction: column; align-items: center; padding: 18px 14px 40px; background: linear-gradient(160deg, #eef4fb 0%, #fdf3e7 100%); font-family: Arial, sans-serif; color: #123b56; box-sizing: border-box; }
+.sr-topbar { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sr-back { border: 0; border-radius: 10px; padding: 9px 14px; background: #fff; color: #123b56; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(18, 59, 86, 0.12); }
+.sr-title { font-size: 17px; font-weight: 900; }
+.sr-count { font-size: 13px; color: #5a6a7a; font-weight: 700; min-width: 70px; text-align: right; }
+.sr-progress { width: 100%; max-width: 720px; height: 8px; border-radius: 5px; background: #dce6f0; margin: 14px 0 20px; overflow: hidden; }
+.sr-progress-fill { height: 100%; background: linear-gradient(90deg, #2e7d32, #66bb6a); border-radius: 5px; transition: width 0.3s ease; }
+.sr-card { width: 100%; max-width: 720px; background: #fff; border-radius: 22px; box-shadow: 0 12px 34px rgba(18, 59, 86, 0.14); padding: 30px 26px 26px; box-sizing: border-box; }
+.sr-badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.sr-steps { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; margin: 0 0 18px; padding: 0; width: 100%; max-width: 720px; }
+.sr-step { font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #fff; color: #90a4ae; border: 1.5px solid #dbe4ef; }
+.sr-step-active { background: #e87935; border-color: #e87935; color: #fff; box-shadow: 0 4px 10px rgba(232, 121, 53, 0.3); }
+.sr-step-done { background: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.sr-badge { font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 20px; background: #eef4fb; color: #1565c0; }
+.sr-badge-warm { background: #fff3e0; color: #e65100; }
+.sr-word { font-size: clamp(30px, 6vw, 44px); font-weight: 900; line-height: 1.15; margin: 4px 0 6px; word-break: break-word; }
+.sr-phonetic { font-size: 17px; color: #607d8b; margin-bottom: 14px; }
+.sr-prompt-label { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #d8793a; text-transform: uppercase; margin-bottom: 8px; }
+.sr-hint { font-size: 14px; color: #607d8b; line-height: 1.55; }
+.sr-cloze { font-size: 17px; line-height: 1.6; background: #f5f9ff; border-radius: 12px; padding: 13px 15px; margin: 10px 0 16px; }
+.sr-blank { color: #1565c0; font-weight: 900; }
+.sr-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.sr-btn { border: 0; border-radius: 12px; padding: 13px 20px; font-size: 15px; font-weight: 800; cursor: pointer; }
+.sr-btn-primary { background: #e87935; color: #fff; box-shadow: 0 8px 18px rgba(232, 121, 53, 0.28); }
+.sr-btn-primary:hover:not(:disabled) { background: #d86626; }
+.sr-btn-ghost { background: #eef4fb; color: #123b56; }
+.sr-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.sr-speaker { border: 1.5px solid #cfe0f2; background: #f5f9ff; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800; color: #1565c0; cursor: pointer; margin-left: 8px; vertical-align: middle; }
+.sr-input-row { display: flex; gap: 10px; margin-top: 14px; }
+.sr-input { flex: 1; min-width: 0; padding: 14px 15px; border: 2px solid #ccd6df; border-radius: 12px; font-size: 17px; outline: none; }
+.sr-input:focus { border-color: #2b7a9b; }
+.sr-check-ok { margin-top: 14px; padding: 11px 14px; border-radius: 10px; background: #eef8ee; color: #1b5e20; font-weight: 800; font-size: 14px; }
+.sr-check-bad { margin-top: 14px; padding: 11px 14px; border-radius: 10px; background: #fff1f0; color: #b42318; font-weight: 800; font-size: 14px; }
+.sr-meaning { font-size: 20px; font-weight: 800; color: #2e7d32; margin: 6px 0 12px; line-height: 1.45; }
+.sr-example { font-size: 15px; line-height: 1.65; color: #37474f; background: #f8fbff; border-left: 4px solid #64b5f6; border-radius: 0 10px 10px 0; padding: 12px 14px; margin: 10px 0; }
+.sr-syn { font-size: 13px; color: #607d8b; margin-top: 8px; }
+.sr-grammar-q { font-size: 18px; line-height: 1.6; font-weight: 700; }
+.sr-grade-title { font-size: 13px; font-weight: 800; color: #607d8b; margin: 22px 0 10px; text-align: center; }
+.sr-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.sr-grade { border: 0; border-radius: 13px; padding: 12px 6px; cursor: pointer; color: #fff; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.sr-grade:hover:not(:disabled) { filter: brightness(1.07); }
+.sr-grade:disabled { opacity: 0.55; cursor: not-allowed; }
+.sr-grade-name { font-size: 14px; font-weight: 900; }
+.sr-grade-next { font-size: 11px; font-weight: 700; opacity: 0.9; }
+.sr-grade-key { font-size: 10px; opacity: 0.75; border: 1px solid rgba(255,255,255,0.6); border-radius: 5px; padding: 0 5px; }
+.sr-g0 { background: #e53935; } .sr-g1 { background: #fb8c00; } .sr-g2 { background: #43a047; } .sr-g3 { background: #1e88e5; }
+.sr-note { font-size: 12px; color: #90a4ae; text-align: center; margin-top: 12px; }
+.sr-summary-stat { text-align: center; background: #f5f9ff; border-radius: 16px; padding: 16px 10px; }
+.sr-summary-stat strong { display: block; font-size: 26px; color: #123b56; }
+.sr-summary-stat span { font-size: 12px; color: #607d8b; font-weight: 700; }
+@media (max-width: 560px) { .sr-grades { grid-template-columns: repeat(2, 1fr); } .sr-card { padding: 22px 16px; } }

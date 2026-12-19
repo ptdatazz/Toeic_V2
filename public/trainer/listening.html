@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOEIC Trainer · Listening</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#6b7686;--line:#dfe3ea;--acc:#2563eb;--acc-ink:#fff;--hl:#eef1f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--card:#1c222c;--ink:#e7ebf1;--mute:#93a0b2;--line:#2d3644;--acc:#5b8def;--hl:#28303d}}
+:root[data-theme="dark"]{--bg:#14181f;--card:#1c222c;--ink:#e7ebf1;--mute:#93a0b2;--line:#2d3644;--acc:#5b8def;--hl:#28303d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5;display:flex;flex-direction:column;overflow:hidden}
+.wrap{flex:1;min-height:0;width:min(1600px,100%);margin:0 auto;padding:12px;display:grid;grid-template-columns:minmax(270px,310px) minmax(400px,1fr) minmax(260px,310px);grid-template-rows:minmax(0,1fr);grid-template-areas:"player pdf quiz";gap:12px;align-items:stretch}
+h1{font-size:20px;margin:0 0 16px}
+h1{display:none}
+.card{grid-area:player;width:100%;min-width:0;min-height:0;overflow-y:auto;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:8px}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.track-select{display:block;width:100%;min-width:0;margin:8px 0 4px;padding:7px 10px;border-radius:8px;font-size:20px;font-weight:700;text-overflow:ellipsis}
+.study-switcher{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.study-switcher[hidden]{display:none}
+.study-brand{font-weight:700;margin-right:10px;flex:none}
+.study-switcher button{padding:7px 14px}
+.study-switcher button.active{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.study-switcher button:disabled{opacity:.55;cursor:default}
+.study-switcher span{color:var(--mute);font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{color:var(--mute);font-size:14px}
+.seek{width:100%;margin:14px 0 2px;accent-color:var(--acc)}
+.times{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0;flex-wrap:wrap}
+.ctrl button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:52px}
+.ctrl button:hover{border-color:var(--acc)}
+.ctrl .play{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700;min-width:96px}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px}
+.row label{display:flex;align-items:center;gap:8px}
+.row input[type=range]{accent-color:var(--acc);width:140px}
+select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+.hint{color:var(--mute);font-size:13px;margin-top:10px}
+#count{display:none}
+.question-image-frame{grid-area:pdf;width:100%;min-width:0;min-height:0;overflow-y:auto;max-width:none;margin:0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.question-image{display:block;width:100%;max-height:calc(100vh - 170px);object-fit:contain;background:#fff;border-radius:6px}
+.question-image-frame[hidden]{display:none}
+.quiz{grid-area:quiz;width:100%;min-width:0;min-height:0;overflow-y:auto;max-width:none;margin:0}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.quiz-title{margin:0;font-size:18px}
+.quiz-progress{color:var(--mute);font-size:13px}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.answer-row{display:grid;grid-template-columns:32px repeat(4,minmax(32px,1fr));align-items:center;min-height:42px;border-bottom:1px solid var(--line)}
+.q-number{font-variant-numeric:tabular-nums;font-weight:600}
+.answer-option{display:flex;align-items:center;justify-content:center;gap:4px;min-height:36px;cursor:pointer}
+.answer-option input{accent-color:var(--acc);margin:0}
+.answer-option.correct-answer{color:#176b37;background:#e5f4e8;font-weight:700}
+.answer-option.incorrect-answer{color:#b42318;background:#fde8e7;font-weight:700}
+.ai-choice{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);margin-top:6px;cursor:pointer;background:var(--card);font-size:14px;line-height:1.4}
+.ai-choice:hover{border-color:var(--acc)}
+.ai-choice:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.ai-choice input{position:absolute;opacity:0;pointer-events:none}
+.ai-choice b{flex:none}
+.ai-choice-selected{background:var(--hl);border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc) inset;font-weight:700;color:var(--ink)}
+.ai-choice-correct{background:#e5f4e8!important;border-color:#22c55e!important;color:#176b37;font-weight:700}
+.ai-choice-wrong{background:#fde8e7!important;border-color:#ef4444!important;color:#b42318;font-weight:700}
+.summary-panel{margin-top:16px;padding:14px 0;border-top:1px solid var(--line)}
+.summary-panel h3{margin:0 0 4px;font-size:16px}
+.summary-stats{margin:0 0 12px;color:var(--mute);font-size:14px}
+.summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.summary-answer{padding:5px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:center}
+.transcript-panel{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.transcript-panel[hidden]{display:none}
+.transcript-panel h3{margin:0 0 8px;font-size:15px}
+.transcript-text{white-space:pre-wrap;line-height:1.65}
+.transcript-status{color:var(--mute);font-size:13px}
+@media(max-width:520px){.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1120px){.wrap{grid-template-columns:minmax(230px,300px) minmax(0,1fr);grid-template-areas:"player pdf" "quiz quiz"}}
+@media(max-width:740px){.wrap{display:flex;flex-direction:column;gap:16px;padding:12px}.card,.question-image-frame,.quiz{width:100%}.question-image{max-height:70vh}}
+</style>
+</head>
+<body>
+<nav class="study-switcher" id="study-switcher" hidden aria-label="Chọn phần học">
+  <div class="study-brand">TOEIC Trainer</div>
+  <button id="nav-listening" class="active" type="button" aria-current="page">Listening</button>
+  <button id="nav-reading" type="button">Reading · đang chuẩn bị</button>
+  <span id="study-progress" role="status" aria-live="polite"></span>
+</nav>
+<div class="wrap">
+  <h1>Trình phát file nghe</h1>
+  <div class="card">
+    <div class="hint" id="count">Chưa có file nào. Chọn thư mục để bắt đầu.</div>
+    <div class="hint" id="pdf-status" role="status" aria-live="polite" hidden></div>
+    <div class="hint" id="answer-status" role="status" hidden></div>
+
+    <select class="track-select" id="title" aria-label="Chọn file audio" disabled>
+      <option value="">Chưa phát file nào</option>
+    </select>
+    <div class="sub" id="pos"></div>
+
+    <input class="seek" id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Thanh tua">
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+
+    <div class="ctrl">
+      <button id="prev" title="Bài trước (P)">⏮ Trước</button>
+      <button id="back" title="Lùi 5 giây (←)">−5s</button>
+      <button id="play" class="play" title="Phát / Tạm dừng (Space)">▶ Phát</button>
+      <button id="fwd" title="Tua 5 giây (→)">+5s</button>
+      <button id="next" title="Bài sau (N)">Sau ⏭</button>
+    </div>
+
+    <div class="row">
+      <label>Âm lượng <input id="vol" type="range" min="0" max="1" step="0.01" value="1"><span id="volv">100%</span></label>
+      <label>Tốc độ
+        <select id="rate">
+          <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="0.9">0.9x</option>
+          <option value="1" selected>1x</option><option value="1.1">1.1x</option><option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option><option value="2">2x</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="auto" checked> Tự chuyển bài</label>
+    </div>
+    <div class="hint" style="text-align:center">Phím tắt: Space phát/dừng · ← → tua 5s · N / P bài sau / trước</div>
+  </div>
+  <div id="question-image-frame" class="question-image-frame" hidden>
+    <img id="question-image" class="question-image" alt="Hình minh họa câu nghe">
+  </div>
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title" hidden>
+    <div class="quiz-head">
+      <div><h2 class="quiz-title" id="quiz-title">Đáp án</h2><div class="quiz-progress" id="answer-progress">Câu đang nghe · 0 / 100 đã làm</div></div>
+      <button id="finish" type="button">Kết thúc</button>
+    </div>
+    <div id="answer-grid" class="quiz-grid"></div>
+    <section class="summary-panel" id="summary-panel" aria-live="polite" hidden>
+      <h3>Kết quả bài làm</h3>
+      <p class="summary-stats" id="summary-stats"></p>
+      <div class="summary-grid" id="summary-grid"></div>
+      <button id="resume-answers" type="button">Sửa đáp án</button>
+    </section>
+    <section class="transcript-panel" id="transcript-panel" aria-live="polite" hidden>
+      <h3>Transcript (English only)</h3>
+      <div id="transcript-status" class="transcript-status"></div>
+      <div id="transcript-text" class="transcript-text" hidden></div>
+    </section>
+  </section>
+</div>
+<audio id="a" preload="metadata"></audio>
+
+<script src="web-api.js?v=4"></script>
+<script>
+const $ = id => document.getElementById(id);
+const a = $('a');
+const imageFrame = $('question-image-frame'), questionImage = $('question-image');
+const quiz = $('quiz'), answerGrid = $('answer-grid'), summaryPanel = $('summary-panel');
+const finishButton = $('finish');
+let files = [], idx = -1;
+let imageRequestId = 0;
+let pdfPreparationId = 0;
+let transcriptRequestId = 0;
+let transcriptAvailable = false;
+const answers = new Map();
+const gradedAnswers = new Map();
+let answerKeyByTest = {};
+let advanceTimer = null;
+
+window.api.onQuestionCacheProgress(({ requestId, current, total }) => {
+  if (requestId !== pdfPreparationId) return;
+  $('pdf-status').textContent = `Đang xử lý PDF: ${current} / ${total} trang`;
+});
+
+async function updateStudySwitcher() {
+  const switcher = $('study-switcher');
+  const params = new URLSearchParams(location.search);
+  if (params.get('studySession') !== '1') {
+    switcher.hidden = true;
+    return;
+  }
+  switcher.hidden = false;
+  try {
+    const status = await window.api.getStudyStatus();
+    if (!status) {
+      $('study-progress').textContent = 'Không tìm thấy phiên đề đang học.';
+      $('nav-reading').disabled = true;
+      return;
+    }
+    const reading = status.reading;
+    const listening = status.listening;
+    $('nav-reading').disabled = reading.status !== 'ready';
+    $('nav-reading').textContent = reading.status === 'ready'
+      ? 'Reading'
+      : reading.status === 'failed'
+        ? 'Reading · lỗi'
+        : reading.status === 'unavailable'
+          ? 'Reading · không có đề'
+          : 'Reading · đang trích xuất';
+    $('nav-listening').classList.add('active');
+    $('nav-reading').classList.remove('active');
+    const readingStatus = reading.status === 'ready'
+      ? 'Reading sẵn sàng'
+      : reading.status === 'failed'
+        ? `Reading lỗi: ${reading.error}`
+        : reading.status === 'unavailable'
+          ? 'Không có PDF Reading'
+          : reading.progress?.msg
+            ? `Đang trích xuất Reading · ${reading.progress.msg}`
+            : 'Đang trích xuất Reading';
+    const listeningStatus = listening.status === 'ready'
+      ? `Listening sẵn sàng${listening.questionCount ? ` · ${listening.questionCount} câu` : ''}`
+      : listening.status === 'failed'
+        ? `Listening lỗi: ${listening.error}`
+        : listening.progress
+          ? `Đang xử lý Listening PDF ${listening.progress.current}/${listening.progress.total}`
+          : 'Đang xử lý Listening PDF';
+    $('study-progress').textContent = `${readingStatus} · ${listeningStatus}`;
+  } catch (error) {
+    $('study-progress').textContent = `Không cập nhật được trạng thái: ${error.message}`;
+  }
+}
+
+$('nav-reading').addEventListener('click', async () => {
+  try {
+    await window.api.showReading();
+  } catch (error) {
+    $('study-progress').textContent = error.message;
+  }
+});
+
+updateStudySwitcher();
+const studyStatusTimer = setInterval(updateStudySwitcher, 1500);
+
+const fmt = s => { if (!isFinite(s)) return '0:00'; s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+
+async function loadFolder(folder, pdfRelativePath) {
+  const r = await window.api.loadListeningFolder(folder, pdfRelativePath);
+  if (!r) return;
+  files = r.audioFiles;
+  answerKeyByTest = r.answerKey || {};
+  idx = -1;
+  clearAnswers();
+  hideTranscript();
+  $('count').textContent = files.length ? `Đã nạp ${files.length} file từ ${r.folder}` : 'Không tìm thấy file âm thanh trong thư mục này.';
+  const preparationId = ++pdfPreparationId;
+  const pdfStatus = $('pdf-status');
+  const answerStatus = $('answer-status');
+  transcriptAvailable = Boolean(r.hasTranscript);
+  window.__trainerLastStudy = r;
+  $('transcript-status').textContent = transcriptAvailable
+    ? 'Đang nhận diện phần tiếng Anh trong PDF…'
+    : 'Chưa tìm thấy PDF transcript. Các PDF web thấy được: ' + (r.pdfFiles || []).map(f => f.relativePath).join(', ');
+  pdfStatus.hidden = !r.hasPdf;
+  pdfStatus.textContent = r.hasPdf ? 'Đang chuẩn bị ảnh câu hỏi từ PDF...' : '';
+  answerStatus.hidden = !r.hasAnswerKey;
+  answerStatus.textContent = r.answerKeyLoaded
+    ? `Đã nạp đáp án cho ${Object.keys(answerKeyByTest).length} test`
+    : r.answerKeyError || 'Không đọc được đáp án trong PDF';
+  imageFrame.hidden = true;
+  questionImage.removeAttribute('src');
+  render();
+  if (r.hasPdf) {
+    window.api.prepareQuestionCache(preparationId).then(result => {
+      if (preparationId !== pdfPreparationId) return;
+      pdfStatus.textContent = result.cached
+        ? `Đã nạp ảnh ngoại tuyến (${result.questionCount} câu)`
+        : `Đã lưu ảnh ngoại tuyến (${result.questionCount} câu)`;
+    }).catch(error => {
+      if (preparationId !== pdfPreparationId) return;
+      pdfStatus.textContent = 'Không thể xử lý PDF. Ảnh sẽ được thử tạo khi cần.';
+      console.error('Không thể tạo bộ nhớ đệm PDF:', error);
+    });
+  }
+  if (files.length) load(0, false);
+}
+
+async function pickFolder() {
+  const folder = await window.api.pickStudyFolder();
+  if (!folder) return;
+  try {
+    await window.api.startStudy(folder);
+    await window.api.openListening(folder);
+  } catch (error) {
+    $('count').textContent = `Không thể mở thư mục: ${error.message}`;
+  }
+}
+
+function renderGraphicText(text) {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'background:var(--hl);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;line-height:1.55';
+  const lines = String(text || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const rows = lines.map(l => l.split('|').map(c => c.trim()));
+  const pipeRows = rows.filter(r => r.length > 1);
+  if (pipeRows.length && pipeRows.length === rows.length) {
+    const colCount = rows[0].length;
+    const allSameCols = rows.every(r => r.length === colCount);
+    if (allSameCols && rows.length > 1) {
+      const table = document.createElement('table');
+      table.style.cssText = 'border-collapse:collapse;width:100%;font-size:13px';
+      rows.forEach((cells, rowIdx) => {
+        const tr = document.createElement('tr');
+        cells.forEach(cell => {
+          const td = document.createElement(rowIdx === 0 ? 'th' : 'td');
+          td.textContent = cell;
+          td.style.cssText = 'border:1.5px solid var(--line);padding:6px 8px;text-align:left;background:var(--card)' + (rowIdx === 0 ? ';font-weight:800' : '');
+          tr.appendChild(td);
+        });
+        table.appendChild(tr);
+      });
+      wrap.appendChild(table);
+    } else {
+      // Mot hang ngang (so do quy trinh): tieu de o tren, cac buoc xep hang co mui ten noi
+      const allCells = rows.flat();
+      const heading = document.createElement('div');
+      heading.textContent = allCells[0];
+      heading.style.cssText = 'font-weight:800;margin-bottom:8px;font-size:14px';
+      wrap.appendChild(heading);
+      const flex = document.createElement('div');
+      flex.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+      allCells.slice(1).forEach((cell, ci) => {
+        if (ci > 0) {
+          const arrow = document.createElement('span');
+          arrow.textContent = '➜';
+          arrow.style.cssText = 'color:var(--mute);font-weight:900';
+          flex.appendChild(arrow);
+        }
+        const chip = document.createElement('span');
+        chip.textContent = cell;
+        chip.style.cssText = 'background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px';
+        flex.appendChild(chip);
+      });
+      wrap.appendChild(flex);
+    }
+  } else {
+    lines.forEach(line => {
+      const p = document.createElement('div');
+      p.textContent = line;
+      wrap.appendChild(p);
+    });
+  }
+  return wrap;
+}
+
+async function showQuestionImage(file) {
+  const requestId = ++imageRequestId;
+  imageFrame.hidden = true;
+  questionImage.removeAttribute('src');
+  questionImage.style.display = '';
+  let textBox = document.getElementById('ai-question-text');
+  if (textBox) { textBox.hidden = true; textBox.innerHTML = ''; }
+  if (![1, 2, 3, 4].includes(file.part) || !file.questionNumber) return;
+
+  // Part 3/4: mot file audio dung chung cho 3 cau lien tiep (vi du 32-34) -> xu ly ca cum
+  const qNumbers = [];
+  const endQ = (file.part === 3 || file.part === 4) && file.questionEnd && file.questionEnd > file.questionNumber
+    ? file.questionEnd
+    : file.questionNumber;
+  for (let n = file.questionNumber; n <= endQ; n++) qNumbers.push(n);
+
+  const ensureTextBox = () => {
+    if (!textBox) {
+      textBox = document.createElement('div');
+      textBox.id = 'ai-question-text';
+      imageFrame.appendChild(textBox);
+    }
+    return textBox;
+  };
+
+  let textRendered = false;
+  const renderTextMode = async (usableTextQs) => {
+    if (requestId !== imageRequestId || !usableTextQs.length) return false;
+    textRendered = true;
+    ensureTextBox();
+    textBox.style.cssText = 'padding:10px 12px;line-height:1.5;color:var(--ink)';
+    textBox.innerHTML = '';
+    // Bang chu AI chep hien ngay cung cau hoi; anh cat tu PDF xong se thay the no o tren cung
+    let graphicPreEl = null;
+    const withGraphicNow = usableTextQs.find(t => t.graphicText);
+    if (withGraphicNow) {
+      graphicPreEl = renderGraphicText(withGraphicNow.graphicText);
+      textBox.appendChild(graphicPreEl);
+    }
+    let groupImgPromise = Promise.resolve(null);
+    if (qNumbers.length > 1 && window.api.getListeningGroupImage) {
+      groupImgPromise = window.api.getListeningGroupImage(qNumbers[0], qNumbers[qNumbers.length - 1]).catch(() => null);
+    }
+    usableTextQs.forEach((textQ, qi) => {
+      if (qi > 0) {
+        const hr = document.createElement('hr');
+        hr.style.cssText = 'border:none;border-top:1px solid var(--line);margin:10px 0';
+        textBox.appendChild(hr);
+      }
+      const head = document.createElement('div');
+      head.style.cssText = 'font-weight:800;margin-bottom:5px';
+      head.textContent = `🎧 Câu ${textQ.number} · Part ${textQ.part || file.part}${qNumbers.length > 1 ? ' · chung 1 audio với ' + qNumbers.filter(n => n !== textQ.number).join(', ') : ''} (AI trích từ PDF)`;
+      textBox.appendChild(head);
+      if (textQ.photoDescription) {
+        const hintBtn = document.createElement('button');
+        hintBtn.type = 'button';
+        hintBtn.textContent = '💡 Xem gợi ý (mô tả ảnh)';
+        hintBtn.style.cssText = 'margin-top:10px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer';
+        const d = document.createElement('div');
+        d.style.cssText = 'font-style:italic;color:var(--mute);margin-top:8px';
+        d.textContent = '🖼 ' + textQ.photoDescription;
+        d.hidden = true;
+        hintBtn.addEventListener('click', () => { d.hidden = false; hintBtn.textContent = '💡 Đã xem gợi ý'; hintBtn.disabled = true; });
+        textBox.appendChild(hintBtn);
+        textBox.appendChild(d);
+      }
+      const st = document.createElement('div');
+      st.textContent = textQ.stem || '';
+      textBox.appendChild(st);
+      // Chon dap an ngay tren cau hoi (dong bo voi luoi ben phai, cham theo Answer Key nhu cu)
+      if (!textBox.dataset.bound) {
+        textBox.dataset.bound = '1';
+        textBox.addEventListener('change', e => {
+          if (!e.target.matches('input[type=radio]')) return;
+          const q = Number(e.target.name.slice('answer-'.length));
+          const f = files[idx];
+          if (!f) return;
+          const k = `${f.testNumber || 1}:${q}`;
+          answers.set(k, e.target.value);
+          gradedAnswers.delete(k);
+          renderCurrentAnswers(f);
+          // Cap nhat highlight tai cho (khong dung lai pane giua trong luc dang bam chon)
+          textBox.querySelectorAll('input[type=radio]').forEach(inp => {
+            const lbl = inp.closest('label.ai-choice');
+            if (!lbl) return;
+            const qq = Number(inp.name.slice('answer-'.length));
+            const k2 = `${f.testNumber || 1}:${qq}`;
+            const gr = gradedAnswers.get(k2);
+            lbl.classList.toggle('ai-choice-selected', !gr && answers.get(k2) === inp.value);
+            lbl.classList.toggle('ai-choice-correct', !!gr && inp.value === gr.correct);
+            lbl.classList.toggle('ai-choice-wrong', !!gr && !!gr.selected && inp.value === gr.selected);
+          });
+        });
+      }
+      const testNumberForQ = (files[idx] && files[idx].testNumber) || 1;
+      const answerKeyForQ = `${testNumberForQ}:${textQ.number}`;
+      const gradeForQ = gradedAnswers.get(answerKeyForQ);
+      Object.entries(textQ.choices || {}).forEach(([letter, txt]) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'ai-choice';
+        if (gradeForQ && letter === gradeForQ.correct) lbl.classList.add('ai-choice-correct');
+        else if (gradeForQ && gradeForQ.selected && letter === gradeForQ.selected) lbl.classList.add('ai-choice-wrong');
+        else if (!gradeForQ && answers.get(answerKeyForQ) === letter) lbl.classList.add('ai-choice-selected');
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `answer-${textQ.number}`;
+        radio.value = letter;
+        radio.checked = gradeForQ ? letter === gradeForQ.correct : answers.get(answerKeyForQ) === letter;
+        const letterEl = document.createElement('b');
+        letterEl.textContent = `(${letter})`;
+        const txtSpan = document.createElement('span');
+        txtSpan.textContent = txt;
+        lbl.append(radio, letterEl, txtSpan);
+        textBox.appendChild(lbl);
+      });
+    });
+    textBox.hidden = false;
+    questionImage.style.display = 'none';
+    imageFrame.hidden = false;
+    // Chen anh bang/hinh cua cum vao tren cung khi quet xong (neu chua co thi dung bang chu AI chep)
+    groupImgPromise.then(groupImg => {
+      if (requestId !== imageRequestId) return;
+      if (groupImg) {
+        const gi = document.createElement('img');
+        gi.src = groupImg;
+        gi.alt = 'Bảng / hình trong đề thi';
+        gi.style.cssText = 'display:block;width:100%;border-radius:12px;border:1.5px solid var(--line);margin-bottom:12px;background:#fff';
+        textBox.prepend(gi);
+        if (graphicPreEl) graphicPreEl.remove();
+      }
+    }).catch(() => {});
+    return true;
+  };
+
+  // Chu AI va anh trang PDF tai song song: cai nao xong truoc hien truoc, khong de pane trong cho nhau.
+  // Hien ngay dong dang tai thay vi de pane trong trong luc trich xuat nen chua xong.
+  ensureTextBox();
+  textBox.style.cssText = 'padding:10px 12px;line-height:1.5;color:var(--ink)';
+  textBox.innerHTML = '<div style="padding:26px 16px;text-align:center;color:var(--mute);font-weight:700">⏳ Đang tải câu hỏi...</div>';
+  textBox.hidden = false;
+  imageFrame.hidden = false;
+  const textPromise = (async () => {
+    const tqs = window.api.getListeningQuestionText
+      ? await Promise.all(qNumbers.map(n => window.api.getListeningQuestionText(n, file.part).catch(() => null)))
+      : [];
+    const usable = tqs.filter(t => t && (t.stem || Object.keys(t.choices || {}).length));
+    if (usable.length) await renderTextMode(usable);
+    return tqs;
+  })();
+
+  try {
+    const image = await window.api.getQuestionImage(file.questionNumber, file.part);
+    if (requestId !== imageRequestId) return;
+    if (textRendered) return;
+    if (!image) { await textPromise; return; }
+    questionImage.src = image;
+    questionImage.style.display = '';
+    if (textBox) textBox.hidden = true;
+    imageFrame.hidden = false;
+    const tqs = await Promise.race([textPromise, new Promise(r => setTimeout(() => r([]), 300))]);
+    const textQ = (tqs || []).find(t => t?.photoDescription) || null;
+    if (textQ?.photoDescription) {
+      ensureTextBox();
+      textBox.style.cssText = 'padding:10px 14px;line-height:1.6;color:var(--ink)';
+      const hintBtn = document.createElement('button');
+      hintBtn.type = 'button';
+      hintBtn.textContent = '💡 Xem gợi ý (mô tả ảnh)';
+      hintBtn.style.cssText = 'padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer';
+      const d = document.createElement('div');
+      d.style.cssText = 'font-style:italic;color:var(--mute);margin-top:8px';
+      d.textContent = '🖼 AI mô tả ảnh: ' + textQ.photoDescription;
+      d.hidden = true;
+      hintBtn.addEventListener('click', () => { d.hidden = false; hintBtn.textContent = '💡 Đã xem gợi ý'; hintBtn.disabled = true; });
+      textBox.appendChild(hintBtn);
+      textBox.appendChild(d);
+      textBox.hidden = false;
+    }
+  } catch (error) {
+    console.error('Không thể nhận diện hình trong PDF:', error);
+  }
+}
+
+function render() {
+  const title = $('title');
+  title.replaceChildren();
+  if (!files.length) {
+    const option = document.createElement('option');
+    option.textContent = 'Không có file audio';
+    title.appendChild(option);
+    title.disabled = true;
+    return;
+  }
+
+  title.disabled = false;
+  files.forEach((f, i) => {
+    const option = document.createElement('option');
+    option.value = String(i);
+    option.textContent = f.name;
+    title.appendChild(option);
+  });
+}
+
+function clearAnswers() {
+  if (advanceTimer) clearTimeout(advanceTimer);
+  advanceTimer = null;
+  answers.clear();
+  gradedAnswers.clear();
+  answerGrid.replaceChildren();
+  answerGrid.hidden = false;
+  quiz.hidden = true;
+  summaryPanel.hidden = true;
+  finishButton.hidden = false;
+}
+
+function hideTranscript() {
+  transcriptRequestId++;
+  $('transcript-panel').hidden = true;
+  $('transcript-text').hidden = true;
+  $('transcript-text').textContent = '';
+}
+
+async function showTranscript(file) {
+  const requestId = ++transcriptRequestId;
+  const panel = $('transcript-panel');
+  const status = $('transcript-status');
+  const text = $('transcript-text');
+  panel.hidden = false;
+  text.hidden = true;
+  text.textContent = '';
+  if (!transcriptAvailable) {
+    status.textContent = 'Chưa tìm thấy PDF transcript trong thư mục Listening.';
+    return;
+  }
+  status.textContent = 'Đang tìm script tiếng Anh tương ứng…';
+  const progressTimer = setInterval(async () => {
+    if (requestId !== transcriptRequestId) {
+      clearInterval(progressTimer);
+      return;
+    }
+    try {
+      const progress = await window.api.getTranscriptStatus();
+      if (progress && progress.status === 'processing' && progress.progress && progress.progress.total) {
+        status.textContent = `Đang nhận diện transcript: ${progress.progress.current}/${progress.progress.total} trang…`;
+      }
+    } catch (error) {
+      console.error('Không thể đọc tiến độ transcript:', error);
+    }
+  }, 1000);
+  try {
+    const result = await window.api.getTranscriptScript(
+      file.testNumber || 1,
+      file.questionNumber,
+      file.questionEnd || file.questionNumber,
+    );
+    if (requestId !== transcriptRequestId) return;
+    if (result.script) {
+      text.textContent = result.script.text;
+      text.hidden = false;
+      status.textContent = `Script câu ${result.script.questionStart}–${result.script.questionEnd} · chỉ hiện tiếng Anh.`;
+    } else {
+      status.textContent = result.available
+        ? 'Không tìm thấy đoạn script tiếng Anh khớp với bài nghe này trong transcript.'
+        : 'Chưa có transcript trong thư mục Listening.';
+    }
+  } catch (error) {
+    if (requestId === transcriptRequestId) status.textContent = `Không thể đọc transcript: ${error.message}`;
+  } finally {
+    clearInterval(progressTimer);
+  }
+}
+
+function showSummary() {
+  const file = files[idx];
+  const testNumber = file && file.testNumber || 1;
+  const answered = Array.from({ length: 100 }, (_, index) => answers.has(`${testNumber}:${index + 1}`)).filter(Boolean).length;
+  $('summary-stats').textContent = `Đã trả lời ${answered} / 100 · Còn ${100 - answered} câu bỏ trống`;
+  const fragment = document.createDocumentFragment();
+  for (let question = 1; question <= 100; question++) {
+    const item = document.createElement('span');
+    item.className = 'summary-answer';
+    item.textContent = `${question}: ${answers.get(`${testNumber}:${question}`) || '—'}`;
+    fragment.appendChild(item);
+  }
+  $('summary-grid').replaceChildren(fragment);
+  summaryPanel.hidden = false;
+  answerGrid.hidden = true;
+  finishButton.hidden = true;
+}
+
+function renderCurrentAnswers(file) {
+  const start = file.questionNumber;
+  const end = Math.min(100, file.questionEnd || start || 0);
+  const testNumber = file.testNumber || 1;
+  answerGrid.replaceChildren();
+  summaryPanel.hidden = true;
+  answerGrid.hidden = false;
+  finishButton.hidden = false;
+  if (!start || start < 1 || start > 100) {
+    quiz.hidden = true;
+    return;
+  }
+
+  quiz.hidden = false;
+  $('quiz-title').textContent = start === end ? `Câu ${start}` : `Câu ${start}–${end}`;
+  const fragment = document.createDocumentFragment();
+  for (let question = start; question <= end; question++) {
+    const row = document.createElement('div');
+    row.className = 'answer-row';
+    row.setAttribute('role', 'radiogroup');
+    row.setAttribute('aria-label', `Câu ${question}`);
+
+    const number = document.createElement('span');
+    number.className = 'q-number';
+    number.textContent = `${question}.`;
+    row.appendChild(number);
+
+    for (const answer of ['A', 'B', 'C', 'D']) {
+      const label = document.createElement('label');
+      label.className = 'answer-option';
+      const grade = gradedAnswers.get(`${testNumber}:${question}`);
+      if (grade && answer === grade.correct) label.classList.add('correct-answer');
+      if (grade && grade.selected && grade.selected !== grade.correct && answer === grade.selected) {
+        label.classList.add('incorrect-answer');
+      }
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = `answer-${question}`;
+      input.value = answer;
+      input.checked = grade ? answer === grade.correct : answers.get(`${testNumber}:${question}`) === answer;
+      const text = document.createElement('span');
+      text.textContent = answer;
+      label.append(input, text);
+      row.appendChild(label);
+    }
+    fragment.appendChild(row);
+  }
+  answerGrid.replaceChildren(fragment);
+  const answered = Array.from({ length: 100 }, (_, index) => answers.has(`${testNumber}:${index + 1}`)).filter(Boolean).length;
+  $('answer-progress').textContent = `${answered} / 100 đã làm`;
+}
+
+function gradeCurrentAnswers(file) {
+  const testNumber = file.testNumber || 1;
+  const correctAnswers = answerKeyByTest[String(testNumber)];
+  if (!correctAnswers || !file.questionNumber) return false;
+
+  const start = file.questionNumber;
+  const end = Math.min(100, file.questionEnd || start);
+  let correct = 0;
+  let answered = 0;
+  let total = 0;
+  for (let question = start; question <= end; question++) {
+    const rightAnswer = correctAnswers[String(question)];
+    if (!rightAnswer) continue;
+    const key = `${testNumber}:${question}`;
+    const selected = answers.get(key) || null;
+    if (selected) answered++;
+    if (selected === rightAnswer) correct++;
+    gradedAnswers.set(key, { selected, correct: rightAnswer });
+    total++;
+  }
+
+  renderCurrentAnswers(file);
+  showQuestionImage(file);
+  $('answer-progress').textContent = `Đúng ${correct} / ${total} · Đã trả lời ${answered} / ${total}`;
+  return total > 0;
+}
+
+function load(i, autoplay) {
+  if (i < 0 || i >= files.length) return;
+  if (advanceTimer) clearTimeout(advanceTimer);
+  advanceTimer = null;
+  idx = i;
+  hideTranscript();
+  a.src = files[i].url;
+  a.playbackRate = parseFloat($('rate').value);
+  $('title').value = String(i);
+  $('pos').textContent = `File ${i + 1} / ${files.length}`;
+  document.title = files[i].name;
+  renderCurrentAnswers(files[i]);
+  showQuestionImage(files[i]);
+  if (autoplay) a.play().catch(() => {});
+  syncPlay();
+}
+
+const syncPlay = () => $('play').textContent = a.paused ? '▶ Phát' : '⏸ Tạm dừng';
+const toggle = () => { if (idx < 0) return; a.paused ? a.play().catch(() => {}) : a.pause(); };
+const skip = d => { if (idx >= 0) a.currentTime = Math.max(0, Math.min(a.duration || 0, a.currentTime + d)); };
+
+$('play').onclick = toggle;
+$('title').onchange = e => load(Number(e.target.value), !a.paused || a.ended);
+$('next').onclick = () => load(idx + 1, !a.paused || a.ended);
+$('prev').onclick = () => load(idx - 1, !a.paused);
+$('back').onclick = () => skip(-5);
+$('fwd').onclick = () => skip(5);
+$('vol').oninput = e => { a.volume = +e.target.value; $('volv').textContent = Math.round(a.volume * 100) + '%'; };
+$('rate').onchange = e => a.playbackRate = parseFloat(e.target.value);
+$('seek').oninput = e => a.currentTime = +e.target.value;
+finishButton.onclick = showSummary;
+$('resume-answers').onclick = () => {
+  summaryPanel.hidden = true;
+  answerGrid.hidden = false;
+  finishButton.hidden = false;
+};
+answerGrid.addEventListener('change', e => {
+  if (!e.target.matches('input[type=radio]')) return;
+  const question = Number(e.target.name.slice('answer-'.length));
+  const file = files[idx];
+  if (!file) return;
+  const key = `${file.testNumber || 1}:${question}`;
+  answers.set(key, e.target.value);
+  gradedAnswers.delete(key);
+  renderCurrentAnswers(file);
+});
+
+a.onplay = a.onpause = syncPlay;
+a.onloadedmetadata = () => { $('seek').max = a.duration; $('dur').textContent = fmt(a.duration); };
+a.ontimeupdate = () => { $('seek').value = a.currentTime; $('cur').textContent = fmt(a.currentTime); };
+a.onended = () => {
+  const file = files[idx];
+  const graded = file ? gradeCurrentAnswers(file) : false;
+  const transcriptPromise = file ? showTranscript(file) : Promise.resolve();
+  syncPlay();
+  if ($('auto').checked && idx < files.length - 1) {
+    const finishedIndex = idx;
+    const advance = (delay) => {
+      if (idx !== finishedIndex || !a.ended) return;
+      advanceTimer = setTimeout(() => {
+        if ($('auto').checked && idx === finishedIndex && a.ended) load(idx + 1, true);
+      }, delay);
+    };
+    if (transcriptAvailable) transcriptPromise.then(() => advance(4500));
+    else advance(graded ? 4500 : 0);
+  }
+};
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key.toLowerCase() === 'o') { e.preventDefault(); pickFolder(); return; }
+  if (['SELECT', 'INPUT'].includes(e.target.tagName) && e.target.type !== 'checkbox' && e.target.type !== 'range') return;
+  if (e.code === 'Space') { e.preventDefault(); toggle(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); skip(5); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); skip(-5); }
+  else if (e.key.toLowerCase() === 'n') $('next').click();
+  else if (e.key.toLowerCase() === 'p') $('prev').click();
+});
+
+const initialFolder = new URLSearchParams(location.search).get('folder');
+if (initialFolder) {
+  const initialPdf = new URLSearchParams(location.search).get('pdfRelativePath');
+  loadFolder(initialFolder, initialPdf).catch(error => {
+    $('count').textContent = `Không thể mở thư mục: ${error.message}`;
+  });
+}
+</script>
+</body>
+</html>

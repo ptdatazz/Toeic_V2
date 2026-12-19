@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://generativelanguage.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob: data:; worker-src 'self' blob: https://cdn.jsdelivr.net;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOEIC Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-screen">
+  <main id="homeView" class="home-view">
+    <section class="home-content">
+      <div class="home-brand">TOEIC Trainer</div>
+      <h1>Tiếp tục học</h1>
+      <p class="home-description">Chọn một thư mục đề đã mở gần đây hoặc mở thư mục mới để bắt đầu.</p>
+      <div class="home-actions">
+        <button id="homeOpenFolder" class="primary" type="button">Mở thư mục đề</button>
+        <button id="homeOpenPdf" type="button">Mở PDF đề thi</button>
+        <button id="homeSavedExams" type="button">Đề đã lưu</button>
+        <button id="homeSettings" type="button">Cài đặt</button>
+      </div>
+      <div class="recent-heading">
+        <h2>Thư mục đã mở gần đây</h2>
+        <span id="recentFolderCount" class="hint"></span>
+      </div>
+      <div id="recentFoldersList" class="recent-folders-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <header class="topbar">
+    <div class="brand">TOEIC Trainer</div>
+    <div id="studyNav" class="study-nav" hidden>
+      <button id="navListening" type="button">Listening</button>
+      <button id="navReading" type="button" class="primary" aria-current="page">Reading</button>
+      <span id="studyProgress" class="hint"></span>
+    </div>
+    <button id="btnOpenFolder" class="primary">Mở thư mục đề</button>
+    <button id="btnOpenPdf" class="primary">Mở PDF đề thi</button>
+    <button id="btnSavedExams">Đề đã lưu</button>
+    <button id="btnReextract" disabled title="Trích xuất lại bằng Gemini (tốn API)">Trích xuất lại</button>
+    <button id="btnSettings">Cài đặt</button>
+    <div class="spacer"></div>
+    <div class="timer" id="timerBox">
+      <span id="timerText">75:00</span>
+      <button id="btnTimer">Bắt đầu</button>
+      <button id="btnTimerReset" title="Đặt lại đồng hồ">↺</button>
+    </div>
+    <button id="btnResetExam" class="danger" type="button" disabled title="Xóa tiến độ làm bài của đề hiện tại">Làm lại đề</button>
+    <button id="btnSummary" disabled>Tổng kết</button>
+  </header>
+
+  <div id="statusbar" class="statusbar">
+    <span id="statusText">Chưa có đề. Bấm “Mở PDF đề thi”.</span>
+    <div class="progress" id="progressWrap" hidden><div id="progressBar"></div></div>
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="empty-hint">Danh sách câu hỏi sẽ hiện ở đây.</div>
+    </aside>
+
+    <section class="passage-pane">
+      <div class="pane-title" id="passageTitle">Đoạn văn</div>
+      <div id="passage" class="passage"></div>
+    </section>
+
+    <section class="question-pane">
+      <div id="qHead" class="q-head"></div>
+      <div id="qStem" class="q-stem"></div>
+      <div id="choices" class="choices"></div>
+
+      <div class="actions">
+        <button id="btnPrev">← Trước</button>
+        <button id="btnNext">Sau →</button>
+        <button id="btnSolve" class="primary" disabled>Chấm &amp; xem lời giải</button>
+        <span class="hint">Chọn đáp án rồi bấm chấm; A/B/C/D chọn nhanh, ← → chuyển câu</span>
+      </div>
+
+      <div id="aiBox" class="ai-box" hidden></div>
+
+      <form id="followForm" class="follow" hidden>
+        <input id="followInput" type="text" placeholder="Hỏi thêm về câu này, ví dụ: tại sao không chọn B?" autocomplete="off" />
+        <button type="submit">Hỏi</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="settingsDlg">
+    <form method="dialog" id="settingsForm">
+      <h3>Cài đặt Gemini</h3>
+      <label>Danh sách API key
+        <div id="apiKeyList" class="api-key-list"></div>
+        <small id="apiKeyHint"></small>
+      </label>
+      <label>Thêm API key
+        <input id="setKey" type="password" placeholder="Dán API key (lấy tại aistudio.google.com/apikey)" autocomplete="off" />
+        <small>App tự chuyển sang key khác khi key hiện tại gặp lỗi quota.</small>
+      </label>
+      <div class="key-actions"><button type="button" id="btnAddApiKey">Thêm key vào danh sách</button></div>
+      <label>Model trích xuất PDF
+        <input id="setExtractModel" type="text" />
+      </label>
+      <label>Model giải thích
+        <input id="setSolveModel" type="text" />
+        <small>Để trống để dùng mặc định. Có thể đổi sang model mạnh hơn (ví dụ bản Pro) nếu muốn giải thích chính xác hơn.</small>
+      </label>
+      <div class="dlg-actions">
+        <button type="button" id="setCancel">Hủy</button>
+        <button type="submit" class="primary" id="setSave">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="summaryDlg">
+    <div id="summaryBody"></div>
+    <div class="dlg-actions"><button type="button" id="sumClose" class="primary">Đóng</button></div>
+  </dialog>
+
+  <dialog id="savedExamsDlg">
+    <h3>Đề đã trích xuất</h3>
+    <div id="savedExamsList" class="saved-exams-list"></div>
+    <div class="dlg-actions"><button type="button" id="savedExamsClose" class="primary">Đóng</button></div>
+  </dialog>
+
+  <script src="web-api.js?v=4"></script>
+  <script src="app.js"></script>
+</body>
+</html>

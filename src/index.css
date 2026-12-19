@@ -1,0 +1,26 @@
+/* Reset tối thiểu — toàn bộ giao diện nằm trong App.css.
+   Bản mẫu Vite mặc định trước đây đặt body { display:flex; place-items:center }
+   và nền tối, xung đột với layout toàn màn hình của ứng dụng. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
