@@ -8726,22 +8726,47 @@ function App() {
   const [quizSettings, setQuizSettings] = useState(null);
   const [smartPresetQueue, setSmartPresetQueue] = useState(null); // hang doi the rieng cho phien hoc theo chu de
   const trainerFrameRef = useRef(null);
-  // Trainer (iframe) xin key dung chung cua web -> gui lai bo VITE_GEMINI_API_KEY
+  // Trainer (iframe) xin key dung chung cua web -> gui lai bo VITE_GEMINI_API_KEY.
+  // Kem theo userContext {uid, projectId} de Trainer dong bo tien do lam bai len
+  // Firestore theo tai khoan (users/{uid}/trainerProgress); idToken chi gui khi
+  // Trainer gui yeu cau "toeic-trainer:request-auth-token" (token song ~1 gio).
   useEffect(() => {
     if (screen !== "trainer") return;
-    const onTrainerReady = (event) => {
-      if (event.origin !== window.location.origin) return;
-      if (event.data?.type !== "toeic-trainer:ready") return;
+    const sendSharedConfig = () => {
       try {
         trainerFrameRef.current?.contentWindow?.postMessage(
-          { type: "toeic-master:gemini-config", keys: GLOBAL_API_KEYS },
+          {
+            type: "toeic-master:gemini-config",
+            keys: GLOBAL_API_KEYS,
+            userContext: currentUser
+              ? { uid: currentUser.uid, projectId: auth.app?.options?.projectId || "toeic-master-fbd74" }
+              : null,
+          },
           window.location.origin
         );
       } catch { /* iframe chua san sang */ }
     };
-    window.addEventListener("message", onTrainerReady);
-    return () => window.removeEventListener("message", onTrainerReady);
-  }, [screen]);
+    const onTrainerMessage = (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === "toeic-trainer:ready") {
+        sendSharedConfig();
+      } else if (event.data?.type === "toeic-trainer:request-auth-token") {
+        const requestId = event.data.requestId;
+        (async () => {
+          let token = null;
+          try { token = currentUser ? await currentUser.getIdToken() : null; } catch { token = null; }
+          try {
+            event.source?.postMessage(
+              { type: "toeic-master:auth-token", requestId, token, uid: currentUser?.uid || null },
+              event.origin
+            );
+          } catch { /* iframe da dong */ }
+        })();
+      }
+    };
+    window.addEventListener("message", onTrainerMessage);
+    return () => window.removeEventListener("message", onTrainerMessage);
+  }, [screen, currentUser]);
   
   // STATE ĐỂ LƯU TỔNG SỐ BÀI TRÊN GOOGLE SHEET
   const [totalDbWords, setTotalDbWords] = useState(() => parseInt(localStorage.getItem("toeic_total_db_words")) || 0);
@@ -10087,17 +10112,22 @@ const handleRemoveManyWords = async (type, listType, wordsArray) => {
         <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px 16px", background: "#123b56", color: "#fff", flexShrink: 0, flexWrap: "wrap" }}>
           <button type="button" onClick={() => { playSound("click"); setScreen("home"); }} style={{ background: "rgba(255,255,255,0.14)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.45)", borderRadius: "999px", padding: "7px 14px", fontWeight: "800", fontSize: "13px", cursor: "pointer", fontFamily: "inherit" }}>← Trang chủ</button>
           <strong style={{ fontSize: "15px" }}>🎧 TOEIC Trainer — Luyện Nghe &amp; Đọc (đề PDF)</strong>
-          <span style={{ marginLeft: "auto", fontSize: "12px", opacity: 0.85 }}>App luyện đề của bạn nhúng vào web · dùng chung Gemini API của web · chọn thư mục đề trên máy</span>
         </div>
         <iframe
           ref={trainerFrameRef}
           title="TOEIC Trainer — Luyện nghe & đọc"
-          src="/trainer/index.html"
+          src="/trainer/shell.html"
           style={{ flex: 1, width: "100%", border: "none", minHeight: 0 }}
           onLoad={() => {
             try {
               trainerFrameRef.current?.contentWindow?.postMessage(
-                { type: "toeic-master:gemini-config", keys: GLOBAL_API_KEYS },
+                {
+                  type: "toeic-master:gemini-config",
+                  keys: GLOBAL_API_KEYS,
+                  userContext: currentUser
+                    ? { uid: currentUser.uid, projectId: auth.app?.options?.projectId || "toeic-master-fbd74" }
+                    : null,
+                },
                 window.location.origin
               );
             } catch { /* iframe chua san sang */ }

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://generativelanguage.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob: data:; worker-src 'self' blob: https://cdn.jsdelivr.net;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://generativelanguage.googleapis.com https://cdn.jsdelivr.net https://firebasestorage.googleapis.com https://storage.googleapis.com https://firestore.googleapis.com https://*.r2.dev; img-src 'self' data: blob:; media-src 'self' blob: data: https://firebasestorage.googleapis.com https://storage.googleapis.com https://*.r2.dev; worker-src 'self' blob: https://cdn.jsdelivr.net;" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TOEIC Trainer</title>
   <link rel="stylesheet" href="style.css" />
@@ -20,6 +20,11 @@
         <button id="homeSettings" type="button">Cài đặt</button>
       </div>
       <div class="recent-heading">
+        <h2>Đề ôn mặc định</h2>
+        <span id="bundledExamCount" class="hint"></span>
+      </div>
+      <div id="bundledExamsList" class="bundled-exams-list" aria-live="polite"></div>
+      <div class="recent-heading">
         <h2>Thư mục đã mở gần đây</h2>
         <span id="recentFolderCount" class="hint"></span>
       </div>
@@ -27,16 +32,17 @@
     </section>
   </main>
   <header class="topbar">
+    <button id="btnHome" type="button" title="Về màn hình chọn đề">🏠 Chọn đề khác</button>
     <div class="brand">TOEIC Trainer</div>
     <div id="studyNav" class="study-nav" hidden>
       <button id="navListening" type="button">Listening</button>
       <button id="navReading" type="button" class="primary" aria-current="page">Reading</button>
       <span id="studyProgress" class="hint"></span>
     </div>
-    <button id="btnOpenFolder" class="primary">Mở thư mục đề</button>
-    <button id="btnOpenPdf" class="primary">Mở PDF đề thi</button>
-    <button id="btnSavedExams">Đề đã lưu</button>
-    <button id="btnReextract" disabled title="Trích xuất lại bằng Gemini (tốn API)">Trích xuất lại</button>
+    <button id="btnOpenFolder" class="primary standalone-only">Mở thư mục đề</button>
+    <button id="btnOpenPdf" class="primary standalone-only">Mở PDF đề thi</button>
+    <button id="btnSavedExams" class="standalone-only">Đề đã lưu</button>
+    <button id="btnReextract" class="standalone-only" disabled title="Trích xuất lại bằng Gemini (tốn API)">Trích xuất lại</button>
     <button id="btnSettings">Cài đặt</button>
     <div class="spacer"></div>
     <div class="timer" id="timerBox">
@@ -121,7 +127,7 @@
     <div class="dlg-actions"><button type="button" id="savedExamsClose" class="primary">Đóng</button></div>
   </dialog>
 
-  <script src="web-api.js?v=4"></script>
+  <script src="web-api.js?v=7"></script>
   <script src="app.js"></script>
 </body>
 </html>

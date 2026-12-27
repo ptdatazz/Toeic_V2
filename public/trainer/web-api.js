@@ -570,13 +570,24 @@
           throw e;
         });
       }
+      if (entry.url) {
+        // File cua de on mac dinh tren Firebase Storage: tai qua URL khi can (PDF/dap an/transcript)
+        return fetch(entry.url).then(function (r) {
+          if (!r.ok) throw new Error('Không tải được file từ Storage (HTTP ' + r.status + '). Kiểm tra mạng hoặc storage.rules.');
+          return r.blob();
+        });
+      }
       if (entry.file) return Promise.resolve(entry.file);
       return Promise.resolve(entry.blob);
     }
     if (mem) return fromEntry(mem);
     return idbGet('files', virtualPath).then(function (rec) {
       if (!rec) throw new Error('Không tìm thấy file đã chọn. Hãy mở lại PDF/thư mục đề.');
-      var entry = rec.handle ? { name: (rec.name || ''), handle: rec.handle } : { name: (rec.name || ''), blob: rec.blob };
+      var entry = rec.handle
+        ? { name: (rec.name || ''), handle: rec.handle }
+        : rec.url
+          ? { name: (rec.name || ''), url: rec.url }
+          : { name: (rec.name || ''), blob: rec.blob };
       memFiles.set(virtualPath, entry);
       return fromEntry(entry);
     });
@@ -584,7 +595,11 @@
 
   function registerFile(virtualPath, entry) {
     memFiles.set(virtualPath, entry);
-    var rec = entry.handle ? { handle: entry.handle, name: entry.name } : { blob: entry.file || entry.blob, name: entry.name };
+    var rec = entry.handle
+      ? { handle: entry.handle, name: entry.name }
+      : entry.url
+        ? { url: entry.url, name: entry.name }
+        : { blob: entry.file || entry.blob, name: entry.name };
     return idbSet('files', virtualPath, rec).catch(function () { /* IDB day (file qua lon) thi van dung duoc trong phien nay */ });
   }
 
@@ -777,6 +792,20 @@
     var chain = Promise.resolve([]);
     inspection.audioEntries.forEach(function (entry) {
       chain = chain.then(function (acc) {
+        // De mac dinh: dung thang URL Storage, khong tai blob ca 54 file mp3 ve trinh duyet
+        if (entry.url) {
+          var m2 = entry.name.match(/_Part\s*(\d+)_([0-9]+)(?:-([0-9]+))?/i);
+          acc.push({
+            name: entry.name,
+            relativePath: entry.relativePath,
+            url: entry.url,
+            testNumber: Number((entry.name.match(/(?:^|[_\s-])Test\s*0*(\d+)(?!\d)/i) || [])[1]) || null,
+            part: m2 ? Number(m2[1]) : null,
+            questionNumber: m2 ? Number(m2[2]) : null,
+            questionEnd: m2 ? Number(m2[3] || m2[2]) : null,
+          });
+          return acc;
+        }
         return resolveBlob(entry.virtualPath).then(function (blob) {
           var match = entry.name.match(/_Part\s*(\d+)_([0-9]+)(?:-([0-9]+))?/i);
           acc.push({
@@ -1618,6 +1647,7 @@
   function scanListeningGroups() {
     return getListeningDoc().then(function (doc) {
       var images = new Map(); // groupStart -> anh vung bang/hinh (dataURL)
+      var pagesPersisted = new Set(); // cac cum da luu IDB trong lan quet nay (luu dan theo trang, xem duoi)
       if (!doc) return images;
       var chain = Promise.resolve();
       for (var pageNumber = 1; pageNumber <= doc.numPages; pageNumber++) {
@@ -1699,6 +1729,15 @@
                       }
                     }
                   });
+                  // Lưu ngay các cụm vừa tìm được trên trang này: trước đây chỉ lưu khi quét xong
+                  // cả cuốn — chuyển trang giữa chừng (vd sang Reading) là mất sạch phần đã quét,
+                  // lần sau vào lại phải quét từ đầu. Lưu dần giúp vào lại là có sẵn dùng ngay.
+                  images.forEach(function (dataUrl, gs2) {
+                    if (pagesPersisted.has(gs2)) return;
+                    pagesPersisted.add(gs2);
+                    if (activeListeningFolderKey) idbSet('listeningImages', activeListeningFolderKey + ':g3' + gs2, dataUrl).catch(function () { /* noop */ });
+                    getActiveListeningHash().then(function (h) { if (h) idbSet('listeningImages', h + ':g3' + gs2, dataUrl).catch(function () { /* noop */ }); }).catch(function () { /* noop */ });
+                  });
                   return null;
                 });
               });
@@ -1710,7 +1749,7 @@
         var persistGroupImages = function (prefix) {
           if (!prefix) return;
           images.forEach(function (dataUrl, gs) {
-            idbSet('listeningImages', prefix + ':g2' + gs, dataUrl).catch(function () { /* noop */ });
+            idbSet('listeningImages', prefix + ':g3' + gs, dataUrl).catch(function () { /* noop */ });
           });
         };
         persistGroupImages(activeListeningFolderKey);
@@ -1725,14 +1764,14 @@ function getListeningGroupImage(startQuestion) {
     var tryHashCache = function () {
       return getActiveListeningHash().then(function (h) {
         if (!h) return null;
-        return idbGet('listeningImages', h + ':g2' + startQuestion).catch(function () { return null; });
+        return idbGet('listeningImages', h + ':g3' + startQuestion).catch(function () { return null; });
       }).then(function (cached2) {
         if (cached2) { groupImagesMap.set(startQuestion, cached2); return cached2; }
         return getListeningGroupImageFromScan(startQuestion);
       });
     };
     if (activeListeningFolderKey) {
-      return idbGet('listeningImages', activeListeningFolderKey + ':g2' + startQuestion).catch(function () { return null; }).then(function (cached) {
+      return idbGet('listeningImages', activeListeningFolderKey + ':g3' + startQuestion).catch(function () { return null; }).then(function (cached) {
         if (cached) { groupImagesMap.set(startQuestion, cached); return cached; }
         return tryHashCache();
       });
@@ -1830,9 +1869,9 @@ function getListeningGroupImage(startQuestion) {
               if (crop) {
                 groupImagesMap.set(startQuestion, crop);
                 if (activeListeningFolderKey) {
-                  idbSet('listeningImages', activeListeningFolderKey + ':g2' + startQuestion, crop).catch(function () { /* noop */ });
+                  idbSet('listeningImages', activeListeningFolderKey + ':g3' + startQuestion, crop).catch(function () { /* noop */ });
             getActiveListeningHash().then(function (h) {
-              if (h) idbSet('listeningImages', h + ':g2' + startQuestion, crop).catch(function () { /* noop */ });
+              if (h) idbSet('listeningImages', h + ':g3' + startQuestion, crop).catch(function () { /* noop */ });
             }).catch(function () { /* noop */ });
                 }
               }
@@ -1863,41 +1902,190 @@ function getListeningGroupImage(startQuestion) {
         if (crop) {
           groupImagesMap.set(startQuestion, crop);
           if (activeListeningFolderKey) {
-            idbSet('listeningImages', activeListeningFolderKey + ':g2' + startQuestion, crop).catch(function () { /* noop */ });
+            idbSet('listeningImages', activeListeningFolderKey + ':g3' + startQuestion, crop).catch(function () { /* noop */ });
             getActiveListeningHash().then(function (h) {
-              if (h) idbSet('listeningImages', h + ':g2' + startQuestion, crop).catch(function () { /* noop */ });
+              if (h) idbSet('listeningImages', h + ':g3' + startQuestion, crop).catch(function () { /* noop */ });
             }).catch(function () { /* noop */ });
           }
         }
         return crop;
       });
     });
-    // Dua nao xong truoc dung day: quet xong ca cuon, hoac cat du phong ngay khi thay nhan cua cum
-    return Promise.race([
-      scanResult,
-      fallbackGroupCropWhenReady(startQuestion),
-    ]).then(function (found) {
+    // CHỈ dùng kết quả quét toàn bộ cuốn: đường cắt dự phòng theo dữ liệu quét dở dang
+    // (bản cũ chạy đua Promise.race) cho ảnh cắt lệch tùy thời điểm — quét xong thì
+    // vùng cắt xác định giống hệt mỗi lần, và được cache theo hash PDF ở trên.
+    return scanResult.then(function (found) {
       return found || groupImagesMap.get(startQuestion) || null;
     });
   }
 
   /* ---------------- Scripts Listening: OCR PDF transcript (port lib/listening-transcript.js) ---------------- */
   var COMMON_ENGLISH = new Set('a an and are as at be been but by can did do does for from get got had has have he her here him his how i if in into is it its just let like me more my no not now of on one our out she so some that the their them then there they this to up us was we were what when where which who will with you your yes'.split(' '));
+  var TRANSCRIPT_CACHE_VERSION = 'v6';
   var activeTranscriptVirtualPath = null;
+  var activeTranscriptTestNumber = null;
   var transcriptScripts = [];
   var transcriptStatus = null; // 'processing' | 'ready' | 'failed'
   var transcriptError = null;
   var transcriptProgressState = null;
   var transcriptExtractionPromise = null;
 
+  // Ten file transcript thuong dang "LC-TEST_SCRIPTS 2.pdf" / "TEST 02 - Scripts.pdf":
+  // so test co the cach chu TEST bang ca tu khac, khong phai chi khoang trang.
+  function inferTestNumberFromName(name) {
+    var s = String(name || '');
+    var m = s.match(/\bTEST\D{0,24}?0*(\d{1,2})(?!\d)/i) || s.match(/[_\s-](\d{1,2})\s*\.pdf$/i);
+    return m ? Number(m[1]) : null;
+  }
+  function detectTestNumberInText(text) {
+    var m = String(text || '').match(/\bTEST\D{0,24}?0*(\d{1,2})(?!\d)/i);
+    return m ? Number(m[1]) : null;
+  }
+  function inferTestNumberFromNames(names) {
+    var found = {};
+    (names || []).forEach(function (n) {
+      var t = inferTestNumberFromName(n);
+      if (t) found[t] = true;
+    });
+    var keys = Object.keys(found).map(Number);
+    return keys.length === 1 ? keys[0] : null;
+  }
+  // Tach cac muc dap an nam inline trong dong, vd: "...? (A) foo (B) bar (C) baz"
+  // Chi nhan marker co ngoac/dau cham ( (A) / A. / A) ) de khong bat nham chu "A" dau cau.
+  function splitOptionSegments(text) {
+    var segments = [];
+    var re = /(?:^|\s)(?:\(([A-D])\)|([A-D])[.)])\s+/g;
+    var lastIndex = 0;
+    var lastOption = null;
+    var found = false;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var markerStart = m.index + (m[0].charAt(0) === ' ' || m[0].charAt(0) === '\t' ? 1 : 0);
+      var before = text.slice(lastIndex, markerStart).trim();
+      if (before) segments.push({ option: lastOption, text: before });
+      lastOption = (m[1] || m[2]).toUpperCase();
+      lastIndex = re.lastIndex;
+      found = true;
+      if (re.lastIndex === m.index) re.lastIndex++;
+    }
+    if (!found) return [{ option: null, text: text }];
+    var tail = text.slice(lastIndex).trim();
+    if (tail) segments.push({ option: lastOption, text: tail });
+    return segments;
+  }
+  // Gop lop chu san co trong PDF (pdf.js) thanh cac "dong" cung dang voi dong OCR
+  // (words + bbox theo toa do viewport scale 1) de dung lai 2 bo tach script ben duoi.
+  function pdfTextContentToLines(content, viewport) {
+    var raw = [];
+    (content.items || []).forEach(function (item) {
+      var str = String(item.str || '');
+      if (!str.trim() || !item.transform) return;
+      var pt = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+      var d = Math.abs(item.transform[3]) || 0;
+      var fontH = d > 1 ? d : 10;
+      var charW = fontH * 0.5;
+      var cursorX = pt[0];
+      str.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        var w = Math.max(charW, charW * part.length);
+        if (part.trim()) {
+          raw.push({
+            text: part,
+            confidence: 100,
+            _fh: fontH,
+            bbox: { x0: cursorX, x1: cursorX + w, y0: pt[1] - fontH, y1: pt[1] + fontH * 0.25 },
+          });
+        }
+        cursorX += w;
+      });
+    });
+    raw.sort(function (a, b) { return a.bbox.y0 - b.bbox.y0 || a.bbox.x0 - b.bbox.x0; });
+    var lines = [];
+    raw.forEach(function (word) {
+      var cur = lines.length ? lines[lines.length - 1] : null;
+      var tolerance = Math.max(2, (word._fh || 10) * 0.55);
+      if (!cur || Math.abs(word.bbox.y0 - cur.bbox.y0) > tolerance) {
+        cur = {
+          words: [],
+          _fh: word._fh,
+          bbox: { x0: word.bbox.x0, x1: word.bbox.x1, y0: word.bbox.y0, y1: word.bbox.y1 },
+          text: '',
+        };
+        lines.push(cur);
+      }
+      cur.words.push(word);
+      cur.bbox.x0 = Math.min(cur.bbox.x0, word.bbox.x0);
+      cur.bbox.x1 = Math.max(cur.bbox.x1, word.bbox.x1);
+      cur.bbox.y1 = Math.max(cur.bbox.y1, word.bbox.y1);
+    });
+    lines.forEach(function (line) {
+      line.words.sort(function (a, b) { return a.bbox.x0 - b.bbox.x0; });
+      line.text = line.words.map(function (w) { return w.text; }).join(' ');
+      delete line._fh;
+    });
+    return lines;
+  }
+  // Diem chat luong 1 script: du bo options chuan (Part 1: A+D, Part 2: A+B+C) la quan trong nhat,
+  // sau do uu tien ban khong co stem (Part 1) va o trang som hon (khoi bi gan nham thuong o trang cuoi).
+  // Do dai chi la tieu chi phu cuoi cung - tranh giu phai khoi rac dai hon cua mot cau khac nhu cau 98.
+  function transcriptScriptScore(s) {
+    var letters = {};
+    var re = /\(([A-D])\)/g;
+    var m;
+    var text = String((s && s.text) || '');
+    while ((m = re.exec(text)) !== null) letters[m[1]] = true;
+    var distinct = Object.keys(letters).length;
+    var full = 0;
+    if (s && s.questionStart <= 6) full = letters.A && letters.D ? 1 : 0;
+    else if (s && s.questionStart <= 31) full = letters.A && letters.B && letters.C ? 1 : 0;
+    var score = full * 100000 + distinct * 1000;
+    if (s && s.questionStart <= 6 && /^\s*\(A\)/.test(text)) score += 5000;
+    if (s && s.page) score -= s.page * 10;
+    score += Math.min(text.length, 300) / 100;
+    return score;
+  }
+  function dedupeTranscriptScripts(scripts) {
+    var byKey = {};
+    (scripts || []).forEach(function (s) {
+      var key = (s.testNumber == null ? '*' : s.testNumber) + ':' + s.questionStart + '-' + s.questionEnd;
+      if (!byKey[key] || transcriptScriptScore(s) > transcriptScriptScore(byKey[key])) byKey[key] = s;
+    });
+    return Object.keys(byKey).map(function (k) { return byKey[k]; });
+  }
+  // Khop theo nhieu lop: dung khoang+test -> dung khoang -> chua khoang -> giao nhau.
+  // Lop cu chi khop dung ca khoang lan test nen lech so test la mat script.
+  function findTranscriptScript(scripts, testNumber, questionStart, questionEnd) {
+    function testOk(s) { return testNumber == null || s.testNumber === testNumber; }
+    function testNull(s) { return s.testNumber == null; }
+    var passes = [
+      function (s) { return s.questionStart === questionStart && s.questionEnd === questionEnd && testOk(s); },
+      function (s) { return s.questionStart === questionStart && s.questionEnd === questionEnd && testNull(s); },
+      function (s) { return s.questionStart === questionStart && s.questionEnd === questionEnd; },
+      function (s) { return s.questionStart <= questionStart && s.questionEnd >= questionEnd && testOk(s); },
+      function (s) { return s.questionStart <= questionStart && s.questionEnd >= questionEnd; },
+      function (s) { return s.questionStart <= questionEnd && s.questionEnd >= questionStart && testOk(s); },
+      function (s) { return s.questionStart <= questionEnd && s.questionEnd >= questionStart; },
+    ];
+    for (var i = 0; i < passes.length; i++) {
+      var hit = (scripts || []).filter(passes[i]);
+      if (hit.length) {
+        hit.sort(function (a, b) {
+          return (a.questionEnd - a.questionStart) - (b.questionEnd - b.questionStart);
+        });
+        return hit[0];
+      }
+    }
+    return null;
+  }
   function isEnglishWord(text) {
-    return /^[A-Za-z][A-Za-z'’-]*[A-Za-z.!?,';:]?$/.test(text);
+    // Token ngoac ngan (vd "(A)") luon cho qua, ke ca khi OCR doc sai marker thanh "(©)"/"(0)".
+    return /^\(?[A-Za-z][A-Za-z'’-]*[A-Za-z.!?,';:)]?\)?$/.test(text) || /^\(\S{1,2}\)$/.test(text);
   }
   function lineTextOf(line, width, maxXRatio) {
     return (line.words || [])
       .filter(function (word) {
         return word.bbox.x0 <= width * maxXRatio &&
-          word.confidence >= 25 &&
+          word.confidence >= 12 &&
           (isEnglishWord(word.text) || /^[MW]:?$/i.test(word.text));
       })
       .sort(function (a, b) { return a.bbox.x0 - b.bbox.x0; })
@@ -1912,7 +2100,7 @@ function getListeningGroupImage(startQuestion) {
     var right = column === 'left' ? width * 0.49 : width;
     return (line.words || [])
       .filter(function (word) {
-        return word.bbox.x0 >= left && word.bbox.x1 <= right && word.confidence >= 25 && isEnglishWord(word.text);
+        return word.bbox.x0 >= left && word.bbox.x1 <= right && word.confidence >= 12 && isEnglishWord(word.text);
       })
       .sort(function (a, b) { return a.bbox.x0 - b.bbox.x0; })
       .map(function (word) { return word.text; }).join(' ').replace(/\s+([,.?!;:])/g, '$1').trim();
@@ -1926,7 +2114,7 @@ function getListeningGroupImage(startQuestion) {
       .trim();
   }
   function parseQuestionRange(text) {
-    var match = text.match(/\b(\d{1,3})\s*[-–—]\s*(\d{1,3})\b/);
+    var match = text.match(/\b(\d{1,3})\s*(?:[-–—]|\bto\b)\s*(\d{1,3})\b/);
     if (!match) return null;
     var start = Number(match[1]);
     var end = Number(match[2]);
@@ -1946,9 +2134,16 @@ function getListeningGroupImage(startQuestion) {
       })
       .map(function (entry) { return { line: entry.line, text: entry.text, range: parseQuestionRange(entry.text) }; })
       .filter(function (entry) { return entry.range; });
+    var sortedHeaders = headerLines.slice().sort(function (a, b) { return a.line.bbox.y0 - b.line.bbox.y0; });
     headerLines.forEach(function (header) {
       var minY = header.line.bbox.y0;
-      var maxY = Math.min(height * 0.49, minY + height * 0.39);
+      var nextHeader = null;
+      sortedHeaders.forEach(function (h) {
+        if (h.line.bbox.y0 > minY + 2 && (!nextHeader || h.line.bbox.y0 < nextHeader.line.bbox.y0)) nextHeader = h;
+      });
+      var maxY = nextHeader
+        ? Math.min(height * 0.99, nextHeader.line.bbox.y0)
+        : Math.min(height * 0.99, minY + height * 0.45);
       var utterances = [];
       var activeUtterance = null;
       var started = false;
@@ -1975,9 +2170,7 @@ function getListeningGroupImage(startQuestion) {
         .join('\n\n');
       if (!script) return;
       var fullPageText = lines.map(function (line) { return line.text || ''; }).join(' ');
-      var testMatch = fullPageText.match(/\bTEST\s*0*(\d{1,2})\b/i);
-      var testNumber = testMatch ? Number(testMatch[1]) : fallbackTestNumber;
-      if (!testNumber) return;
+      var testNumber = detectTestNumberInText(fullPageText) || fallbackTestNumber || null;
       groups.push({ testNumber: testNumber, questionStart: header.range.start, questionEnd: header.range.end, text: script });
     });
     return groups;
@@ -1985,9 +2178,7 @@ function getListeningGroupImage(startQuestion) {
   function extractIndividualScriptsFromPage(lines, width, height, fallbackTestNumber) {
     var scripts = [];
     var testText = lines.map(function (line) { return line.text || ''; }).join(' ');
-    var testMatch = testText.match(/\bTEST\s*0*(\d{1,2})\b/i);
-    var testNumber = testMatch ? Number(testMatch[1]) : fallbackTestNumber;
-    if (!testNumber) return scripts;
+    var testNumber = detectTestNumberInText(testText) || fallbackTestNumber || null;
     ['left', 'right'].forEach(function (column) {
       var columnLines = lines.map(function (line) { return { line: line, text: columnTextOf(line, width, column) }; });
       var headers = [];
@@ -1997,41 +2188,133 @@ function getListeningGroupImage(startQuestion) {
           if (!m) return;
           var number = Number(m[1]);
           var inColumn = column === 'left'
-            ? word.bbox.x0 < width * 0.12
-            : word.bbox.x0 >= width * 0.5 && word.bbox.x0 < width * 0.62;
-          if (inColumn && word.confidence >= 45 && Number.isInteger(number) && number >= 1 && number <= 31) {
+            ? word.bbox.x0 < width * 0.18
+            : word.bbox.x0 >= width * 0.5 && word.bbox.x0 < width * 0.66;
+          // So cau that dung dau dong va dong do ngan (vd "30 M-Au / W-Br" o sach YBM).
+          // Loai so nam giua cau van va bang dap an (dong "1 (C) 2 (A) 3 (B) ..." tren trang dau).
+          var bucketWords = (entry.line.words || []).filter(function (w) {
+            var cx = (w.bbox.x0 + w.bbox.x1) / 2;
+            return column === 'left' ? cx < width * 0.5 : cx >= width * 0.5;
+          }).sort(function (a, b) { return a.bbox.x0 - b.bbox.x0; });
+          var isFirstInBucket = bucketWords.length > 0 && bucketWords[0] === word;
+          var bucketNumberCount = bucketWords.filter(function (w) {
+            return /^\(?\d{1,2}[.)]?$/.test(String(w.text || ''));
+          }).length;
+          if (inColumn && isFirstInBucket && bucketNumberCount === 1 && bucketWords.length <= 12 && word.confidence >= 40 && Number.isInteger(number) && number >= 1 && number <= 31) {
             headers.push({ questionNumber: number, y: word.bbox.y0, column: column });
           }
         });
       });
-      headers.forEach(function (header) {
+      headers.sort(function (a, b) { return a.y - b.y; });
+      headers.forEach(function (header, headerIndex) {
+        // Chi cuot cua so tai header lien tiep that (so = cau nay + 1):
+        // header gia trong vung anh/noi dung khong duoc cat mat options cua cau truoc.
         var endY = Math.min(height, header.y + height * 0.37);
-        var inQuestion = columnLines.filter(function (entry) { return entry.line.bbox.y0 > header.y && entry.line.bbox.y0 <= endY; });
-        var optionLines = inQuestion.filter(function (entry) { return /^\(?[A-D]\)?[.)]?\s+/i.test(entry.text); });
-        var neededOptions = header.questionNumber <= 6 ? 4 : 3;
-        var distinctOptions = new Set(optionLines.map(function (entry) {
-          var mm = entry.text.match(/^\(?([A-D])\)?/i);
-          return mm ? mm[1].toUpperCase() : '';
-        }));
-        if (distinctOptions.size < neededOptions) return;
-        var expectedLastOption = header.questionNumber <= 6 ? 'D' : 'C';
-        var selectedLines = [];
-        var foundLastOption = false;
-        for (var li = 0; li < inQuestion.length; li++) {
-          var cleaned = cleanTranscriptLine(inQuestion[li].text);
-          var option = cleaned.match(/^\(?([A-D])\)?[.)]?\s*(.*)$/i);
-          if (option) {
-            selectedLines.push(('(' + option[1].toUpperCase() + ') ' + option[2]).trim());
-            if (option[1].toUpperCase() === expectedLastOption) { foundLastOption = true; break; }
-          } else if (hasEnglishContext(cleaned)) {
-            selectedLines.push(cleaned);
+        for (var nh = headerIndex + 1; nh < headers.length; nh++) {
+          if (headers[nh].questionNumber === header.questionNumber + 1) {
+            endY = Math.min(endY, headers[nh].y);
+            break;
           }
         }
-        if (!foundLastOption) return;
+        if (endY <= header.y + 2) endY = Math.min(height, header.y + height * 0.37);
+        // Gom ca dong chua so cau (options/loi thoai thuong nam tren cung dong do).
+        var inQuestion = columnLines.filter(function (entry) { return entry.line.bbox.y0 >= header.y - height * 0.004 && entry.line.bbox.y0 <= endY; });
+        var segments = [];
+        inQuestion.forEach(function (entry) {
+          var cleaned = cleanTranscriptLine(entry.text);
+          if (!cleaned) return;
+          splitOptionSegments(cleaned).forEach(function (seg) {
+            seg._y = entry.line.bbox.y0;
+            segments.push(seg);
+          });
+        });
+        var expectedLastOption = header.questionNumber <= 6 ? 'D' : 'C';
+        var expectedSeqWalk = header.questionNumber <= 6 ? 'ABCD' : 'ABC';
+        var selectedLines = [];
+        var stemLines = [];
+        var optionOrder = [];
+        var sawOption = false;
+        var stemBeforeOption = false;
+        var lastOptionLineIdx = -1;
+        var lastOptionText = '';
+        var firstOptionY = null;
+        for (var li = 0; li < segments.length; li++) {
+          var seg = segments[li];
+          var segText = cleanTranscriptLine(seg.text);
+          if (!segText) continue;
+          // Marker dap an bi OCR doc sai (vd "(C)" xam thanh "(©)" hoac "(0)"):
+          // gan theo thu tu mong doi trong khoi (marker thu k = chu cai thu k).
+          if (!seg.option && optionOrder.length < expectedSeqWalk.length) {
+            var bracketMatch = segText.match(/^\(\s*([^()\s]{1,2})\s*\)\s+(.*)$/);
+            if (bracketMatch) {
+              seg = { option: expectedSeqWalk.charAt(optionOrder.length), text: bracketMatch[2], _y: seg._y };
+              segText = cleanTranscriptLine(seg.text);
+              if (!segText) continue;
+            }
+          }
+          if (seg.option) {
+            // Text cua option phai la tieng Anh that (loai (D) rac tu phan giai thich tieng Han).
+            var optWords = segText.match(/[A-Za-z]+/g) || [];
+            if (optWords.length < 2 || (!hasEnglishContext(segText) && optWords.length < 3)) continue;
+            if (firstOptionY === null) firstOptionY = seg._y != null ? seg._y : header.y;
+            // OCR doi khi tra cung mot dong option thanh hai dong (mot manh + mot day du):
+            // gop lai, giu ban dai hon thay vi bao thu tu A,A,B bi loai.
+            if (optionOrder.length && optionOrder[optionOrder.length - 1] === seg.option && lastOptionLineIdx >= 0) {
+              if (segText.length > lastOptionText.length) {
+                selectedLines[lastOptionLineIdx] = ('(' + seg.option + ') ' + segText).trim();
+                lastOptionText = segText;
+              }
+            } else {
+              sawOption = true;
+              optionOrder.push(seg.option);
+              lastOptionLineIdx = selectedLines.length;
+              lastOptionText = segText;
+              selectedLines.push(('(' + seg.option + ') ' + segText).trim());
+            }
+            if (seg.option === expectedLastOption) break;
+          } else if (hasEnglishContext(segText)) {
+            if (!sawOption) { stemBeforeOption = true; stemLines.push(segText); }
+            selectedLines.push(segText);
+          }
+        }
         var text = selectedLines.join('\n').trim();
-        if (!text) return;
-        if (scripts.some(function (s) { return s.testNumber === testNumber && s.questionStart === header.questionNumber; })) return;
-        scripts.push({ testNumber: testNumber, questionStart: header.questionNumber, questionEnd: header.questionNumber, text: text });
+        if (!text || !hasEnglishContext(text)) return;
+        // Kiem tra hinh dang khoi: options phai dung thu tu A->... va du bo chuan.
+        // Chan khoi cua cau khac bi gan nham so cau (vd options A-C cua cau 30 nam duoi so "1" gia).
+        var orderStr = optionOrder.join('');
+        var expectedSeq = header.questionNumber <= 6 ? 'ABCD' : 'ABC';
+        var lastIdx = -1;
+        var orderOk = orderStr.length > 0 && orderStr.charAt(0) === 'A';
+        for (var oi = 0; oi < orderStr.length && orderOk; oi++) {
+          var seqIdx = expectedSeq.indexOf(orderStr.charAt(oi));
+          if (seqIdx <= lastIdx) orderOk = false;
+          lastIdx = seqIdx;
+        }
+        if (!orderOk) return;
+        // Option dau tien phai nam gan header (anh Part 1 cao toi da ~0.2 trang):
+        // chan header gia nam cach xa roi "om" options cua mot cau khac o duoi.
+        if (firstOptionY !== null && firstOptionY - header.y > height * 0.22) return;
+        if (header.questionNumber <= 6) {
+          // Bat buoc thay (D) cuoi khoi (co the thieu (B)/(C) do OCR doc sai chu xam),
+          // dong thoi chan khoi A-C dung chat cua Part 2 bi gan nham so cau Part 1.
+          if (orderStr.indexOf('D') < 0) return;
+          // Part 1 khong co stem: cau hoi dan truoc options la cua Part 3/4 bi gan nham (vd cau 98 -> "1").
+          var stemText = stemLines.join(' ').trim();
+          var stemWordCount = (stemText.match(/[A-Za-z]+/g) || []).length;
+          if (/\?\s*$/.test(stemText) || stemWordCount >= 5) return;
+        } else if (orderStr !== 'ABC' || !stemBeforeOption) {
+          return;
+        }
+        var candidate = { testNumber: testNumber, questionStart: header.questionNumber, questionEnd: header.questionNumber, text: text };
+        var existingIdx = scripts.findIndex(function (s) {
+          return (s.testNumber == null || testNumber == null || s.testNumber === testNumber) && s.questionStart === header.questionNumber;
+        });
+        if (existingIdx >= 0) {
+          // Trung so cau (vd bang dap an/so gia): giu ban dung chuan hon thay vi ban thay truoc.
+          if (transcriptScriptScore(candidate) > transcriptScriptScore(scripts[existingIdx])) scripts[existingIdx] = candidate;
+          return;
+        }
+        scripts.push(candidate);
       });
     });
     return scripts;
@@ -2046,7 +2329,7 @@ function getListeningGroupImage(startQuestion) {
     if (!activeTranscriptVirtualPath) return Promise.resolve(null);
     transcriptStatus = 'processing';
     transcriptError = null;
-    var folderKey = activeListeningFolderKey ? activeListeningFolderKey + '#transcript' : null;
+    var folderKey = activeListeningFolderKey ? activeListeningFolderKey + '#transcript:' + TRANSCRIPT_CACHE_VERSION : null;
     transcriptExtractionPromise = (folderKey
       ? idbGet('listeningQuestions', folderKey).catch(function () { return null; })
       : Promise.resolve(null)
@@ -2061,7 +2344,7 @@ function getListeningGroupImage(startQuestion) {
         var fileName = blob.name || '';
         return blob.arrayBuffer().then(function (buffer) {
           return sha1Hex16(buffer.slice(0)).then(function (hash) {
-            return idbGet('listeningQuestions', 'transcript:' + hash).catch(function () { return null; }).then(function (byHash) {
+            return idbGet('listeningQuestions', 'transcript:' + TRANSCRIPT_CACHE_VERSION + ':' + hash).catch(function () { return null; }).then(function (byHash) {
               if (byHash && byHash.done && Array.isArray(byHash.scripts) && byHash.scripts.length) {
                 transcriptScripts = byHash.scripts;
                 transcriptStatus = 'ready';
@@ -2069,13 +2352,15 @@ function getListeningGroupImage(startQuestion) {
                 if (folderKey) idbSet('listeningQuestions', folderKey, byHash).catch(function () { /* noop */ });
                 return transcriptScripts;
               }
-              var resumeScripts = (byHash && Array.isArray(byHash.scripts)) ? byHash.scripts.slice() : [];
-              var resumeNextPage = (byHash && byHash.nextPage) ? byHash.nextPage : 1;
-              var testMatch = String(fileName).match(/\bTEST\s*0*(\d{1,2})\b/i);
-              var fallbackTestNumber = testMatch ? Number(testMatch[1]) : null;
-              return loadTesseractWorker().then(function (worker) {
-                if (!worker) throw new Error('Không tải được bộ máy OCR (Tesseract) trên trình duyệt.');
-                return loadPdfJs().then(function (pdfjs) {
+              // Cache cu da chay xong ma rong (done + 0 script) la cache "doc": phai quet lai tu trang 1,
+              // khong resume o nextPage = numPages+1 roi bao ready voi 0 script mai mai.
+              var resumeScripts = (byHash && !byHash.done && Array.isArray(byHash.scripts)) ? byHash.scripts.slice() : [];
+              var resumeNextPage = (byHash && !byHash.done && byHash.nextPage) ? byHash.nextPage : 1;
+              var fallbackTestNumber = inferTestNumberFromName(fileName)
+                || inferTestNumberFromName(activeTranscriptVirtualPath)
+                || activeTranscriptTestNumber
+                || null;
+              return loadPdfJs().then(function (pdfjs) {
                   return pdfjs.getDocument({ data: new Uint8Array(buffer.slice(0)) }).promise.then(function (doc) {
                     var scripts = resumeScripts;
                     var chain = Promise.resolve();
@@ -2083,28 +2368,72 @@ function getListeningGroupImage(startQuestion) {
                       (function (pageNum) {
                         chain = chain.then(function () {
                           return doc.getPage(pageNum).then(function (page) {
-                            var viewport = page.getViewport({ scale: 1.7 });
-                            var canvas = document.createElement('canvas');
-                            canvas.width = Math.ceil(viewport.width);
-                            canvas.height = Math.ceil(viewport.height);
-                            var ctx = canvas.getContext('2d');
-                            ctx.fillStyle = '#fff';
-                            ctx.fillRect(0, 0, canvas.width, canvas.height);
-                            var renderPromise;
-                            try { renderPromise = page.render({ canvasContext: ctx, viewport: viewport }).promise; }
-                            catch (e1) { renderPromise = page.render({ canvas: canvas, viewport: viewport }).promise; }
-                            return renderPromise.then(function () {
-                              return canvasToBlobPng(canvas).then(function (pngBlob) {
-                                if (!pngBlob) return [];
-                                return withTimeout(worker.recognize(pngBlob), 60000, { data: { lines: [] } });
-                              });
-                            }).then(function (recognized) {
-                              var pageScripts = extractEnglishScriptsFromPage((recognized.data && recognized.data.lines) || [], canvas.width, canvas.height, fallbackTestNumber)
-                                .concat(extractIndividualScriptsFromPage((recognized.data && recognized.data.lines) || [], canvas.width, canvas.height, fallbackTestNumber));
+                            var finishPage = function (pageScripts) {
+                              (pageScripts || []).forEach(function (s) { if (s.page == null) s.page = pageNum; });
                               scripts.push.apply(scripts, pageScripts);
                               transcriptProgressState = { current: pageNum, total: doc.numPages, cached: false };
-                              // Checkpoint tung trang: chuyen trang giua chung khong mat tien do OCR
-                              return idbSet('listeningQuestions', 'transcript:' + hash, { scripts: scripts.slice(), pageCount: doc.numPages, nextPage: pageNum + 1, done: false, savedAt: new Date().toISOString() }).catch(function () { return null; });
+                              // Checkpoint tung trang: chuyen trang giua chung khong mat tien do xu ly
+                              return idbSet('listeningQuestions', 'transcript:' + TRANSCRIPT_CACHE_VERSION + ':' + hash, { scripts: scripts.slice(), pageCount: doc.numPages, nextPage: pageNum + 1, done: false, savedAt: new Date().toISOString() }).catch(function () { return null; });
+                            };
+                            var extractFromLines = function (pageLines, w, h) {
+                              return extractEnglishScriptsFromPage(pageLines, w, h, fallbackTestNumber)
+                                .concat(extractIndividualScriptsFromPage(pageLines, w, h, fallbackTestNumber));
+                            };
+                            // Uu tien lop chu san co trong PDF (nhanh + chinh xac hon OCR nhieu).
+                            var textViewport = page.getViewport({ scale: 1 });
+                            return page.getTextContent().then(function (content) {
+                              var pageLines = pdfTextContentToLines(content, textViewport);
+                              return pageLines.length ? extractFromLines(pageLines, textViewport.width, textViewport.height) : [];
+                            }).catch(function () { return []; }).then(function (textPageScripts) {
+                              if (textPageScripts.length) return finishPage(textPageScripts);
+                              // Trang scan khong co lop chu (hoac khong tach duoc script): OCR.
+                              // Khong tien xu ly anh: nhi phan hoa/lam toi deu lam OCR tren sach scan
+                              // nay te hon (vung anh halftone bi vo, marker bi meo).
+                              // Ket qua OCR rat nhay voi scale render: chay 1.7 truoc, neu trang
+                              // chua tach duoc script hoac options chua du bo thi chay them 2.8
+                              // (dung do phan giai goc ~200dpi cua anh scan) roi dedupe chon ban tot nhat.
+                              var ocrAtScale = function (scale) {
+                                return loadTesseractWorker().then(function (worker) {
+                                  if (!worker) return [];
+                                  var viewport = page.getViewport({ scale: scale });
+                                  var canvas = document.createElement('canvas');
+                                  canvas.width = Math.ceil(viewport.width);
+                                  canvas.height = Math.ceil(viewport.height);
+                                  var ctx = canvas.getContext('2d');
+                                  ctx.fillStyle = '#fff';
+                                  ctx.fillRect(0, 0, canvas.width, canvas.height);
+                                  var renderPromise;
+                                  try { renderPromise = page.render({ canvasContext: ctx, viewport: viewport }).promise; }
+                                  catch (e1) { renderPromise = page.render({ canvas: canvas, viewport: viewport }).promise; }
+                                  return renderPromise.then(function () {
+                                    return canvasToBlobPng(canvas).then(function (pngBlob) {
+                                      if (!pngBlob) return [];
+                                      return withTimeout(worker.recognize(pngBlob), 90000, { data: { lines: [] } });
+                                    });
+                                  }).then(function (recognized) {
+                                    return extractFromLines((recognized.data && recognized.data.lines) || [], canvas.width, canvas.height);
+                                  });
+                                });
+                              };
+                              return ocrAtScale(1.7).then(function (firstScripts) {
+                                var indiv = firstScripts.filter(function (s) {
+                                  return s.questionStart >= 1 && s.questionStart <= 31 && s.questionStart === s.questionEnd;
+                                });
+                                var incomplete = indiv.some(function (s) {
+                                  var letters = {};
+                                  var mm;
+                                  var re = /\(([A-D])\)/g;
+                                  while ((mm = re.exec(s.text || '')) !== null) letters[mm[1]] = true;
+                                  var need = s.questionStart <= 6 ? 4 : 3;
+                                  return Object.keys(letters).length < need;
+                                });
+                                if (!firstScripts.length || incomplete) {
+                                  return ocrAtScale(2.8).then(function (secondScripts) {
+                                    return finishPage(firstScripts.concat(secondScripts));
+                                  });
+                                }
+                                return finishPage(firstScripts);
+                              });
                             });
                           });
                         });
@@ -2112,18 +2441,19 @@ function getListeningGroupImage(startQuestion) {
                     }
                     return chain.then(function () {
                       return doc.destroy().then(function () {
+                        scripts = dedupeTranscriptScripts(scripts);
                         transcriptScripts = scripts;
+                        console.log('[trainer] transcript:', scripts.length, 'scripts' + (fallbackTestNumber ? ' (test ' + fallbackTestNumber + ')' : ''));
                         transcriptStatus = 'ready';
                         transcriptProgressState = { current: doc.numPages, total: doc.numPages, cached: false };
                         var payload = { scripts: scripts, pageCount: doc.numPages, nextPage: doc.numPages + 1, done: true, savedAt: new Date().toISOString() };
-                        return idbSet('listeningQuestions', 'transcript:' + hash, payload)
+                        return idbSet('listeningQuestions', 'transcript:' + TRANSCRIPT_CACHE_VERSION + ':' + hash, payload)
                           .then(function () { if (folderKey) return idbSet('listeningQuestions', folderKey, payload); })
                           .then(function () { return scripts; });
                       });
                     });
                   });
                 });
-              });
             });
           });
         });
@@ -2136,6 +2466,210 @@ function getListeningGroupImage(startQuestion) {
       return null;
     });
     return transcriptExtractionPromise;
+  }
+
+  /* ---------------- De on mac dinh (Firebase Storage) ---------------- */
+  // Manifest do scripts/build-exams-manifest.mjs sinh ra: public/trainer/exams-manifest.json
+  // Moi de la 1 "thu muc ao" deterministic (bundled:test-XX) gom cac file URL tren Storage,
+  // dung lai nguyen luong startStudy/inspectFolderMeta cu. Reading da trich xuat san
+  // (reading.json) duoc seed vao IndexedDB theo exam id = SHA-1(16) cua PDF Reading.
+  var examsManifestPromise = null;
+  function loadExamsManifest() {
+    if (!examsManifestPromise) {
+      examsManifestPromise = fetch(new URL('exams-manifest.json', window.location.href).href)
+        .then(function (r) {
+          if (!r.ok) throw new Error('Không tải được exams-manifest.json (HTTP ' + r.status + ')');
+          return r.json();
+        })
+        .catch(function (e) { examsManifestPromise = null; throw e; });
+    }
+    return examsManifestPromise;
+  }
+
+  function createBundledFolder(test) {
+    var folderId = 'bundled:' + test.id;
+    var metaFiles = [];
+    var chain = Promise.resolve();
+    function addFile(relativePath, name, url) {
+      if (!url) return;
+      var vp = folderId + '#' + relativePath;
+      metaFiles.push({ name: name, relativePath: relativePath, virtualPath: vp, url: url });
+      chain = chain.then(function () { return registerFile(vp, { name: name, url: url }); });
+    }
+    addFile('Reading/' + (test.readingPdfName || 'RC.pdf'), test.readingPdfName || 'RC.pdf', test.readingPdfUrl);
+    addFile('Listening/' + (test.listeningPdfName || 'LC.pdf'), test.listeningPdfName || 'LC.pdf', test.listeningPdfUrl);
+    addFile('Listening/' + (test.transcriptPdfName || 'LC-TEST_SCRIPTS.pdf'), test.transcriptPdfName || 'LC-TEST_SCRIPTS.pdf', test.transcriptPdfUrl);
+    addFile('Listening/' + (test.answerKeyPdfName || 'ANSWER KEY [LISTENING].pdf'), test.answerKeyPdfName || 'ANSWER KEY [LISTENING].pdf', test.answerKeyPdfUrl);
+    (test.audioFiles || []).forEach(function (a) { addFile('Listening/' + a.name, a.name, a.url); });
+    return chain.then(function () {
+      var meta = { id: folderId, name: (test.title || test.id) + ' (đề ôn mặc định)', files: metaFiles };
+      return saveFolderMeta(meta).then(function () {
+        if (!test.readingExamUrl || !test.readingExamId) return folderId;
+        // Seed JSON da trich xuat san vao cache exams: loadPdfExamByBuffer se thay
+        // cachedExam (solutionPromptVersion=1) sau khi hash PDF nen khong goi Gemini nua.
+        return idbGet('exams', test.readingExamId).then(function (cached) {
+          if (cached) return folderId;
+          return fetch(test.readingExamUrl).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          }).then(function (exam) {
+            exam.id = test.readingExamId;
+            exam.solutionPromptVersion = 1;
+            if (!exam.title) exam.title = test.readingPdfName || test.title;
+            return idbSet('exams', test.readingExamId, exam).then(function () { return folderId; });
+          }).catch(function () { return folderId; }); // loi seed: van mo duoc, se trich xuat bang Gemini nhu cu
+        }).catch(function () { return folderId; });
+      });
+    });
+  }
+
+  function listBundledExams() {
+    return loadExamsManifest().then(function (m) {
+      return (m.tests || []).map(function (t) {
+        return {
+          id: t.id,
+          number: t.number,
+          title: t.title || ('Test ' + t.number),
+          hasReadingExam: !!t.readingExamUrl,
+          hasReading: !!t.readingPdfUrl,
+          hasListening: !!t.listeningPdfUrl,
+          audioCount: (t.audioFiles || []).length,
+        };
+      });
+    });
+  }
+
+  function openBundledExam(id) {
+    return loadExamsManifest().then(function (m) {
+      var test = (m.tests || []).find(function (t) { return t.id === id; });
+      if (!test) throw new Error('Không tìm thấy đề mặc định "' + id + '" trong exams-manifest.json.');
+      return createBundledFolder(test);
+    });
+  }
+
+  /* ---------------- Dong bo tien do theo tai khoan (Firestore REST) ---------------- */
+  // Web chinh gui {uid, projectId} kem gemini-config; idToken xin theo yeu cau qua postMessage
+  // (token song ~1 gio nen khong gui san). Luu o: users/{uid}/trainerProgress/{progressId}
+  // gom {dataJson, updatedAt}. IndexedDB van la cache local; cloud la lop dong bo
+  // last-write-wins theo updatedAt. Khong co parent/token (mo trainer truc tiep) -> chi dung local.
+  var trainerUser = null;
+  var trainerInShell = false; // true khi chạy trong shell.html (2 iframe) — chuyển Reading/Listening bằng ẩn/hiện khung
+  var trainerAuthToken = null;
+  var trainerAuthTokenAt = 0;
+  var authTokenWaiters = {};
+  var cloudSaveTimers = {};
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== window.location.origin) return;
+    var d = e.data || {};
+    if (d.type === 'toeic-trainer:shell-ready') {
+      trainerInShell = true;
+      window.__trainerInShell = true;
+    }
+    if (d.type === 'toeic-master:gemini-config' && d.userContext && d.userContext.uid) {
+      trainerUser = { uid: String(d.userContext.uid), projectId: String(d.userContext.projectId || '') };
+    }
+    if (d.type === 'toeic-master:auth-token' && d.requestId && authTokenWaiters[d.requestId]) {
+      var resolveWaiter = authTokenWaiters[d.requestId];
+      delete authTokenWaiters[d.requestId];
+      if (d.token) { trainerAuthToken = d.token; trainerAuthTokenAt = Date.now(); }
+      if (d.uid) trainerUser = { uid: String(d.uid), projectId: (trainerUser && trainerUser.projectId) || '' };
+      resolveWaiter(trainerAuthToken);
+    }
+  });
+
+  function canSyncCloud() {
+    return !!(trainerUser && trainerUser.uid && trainerUser.projectId);
+  }
+
+  function requestAuthToken() {
+    if (!canSyncCloud() || !window.parent || window.parent === window) return Promise.resolve(trainerAuthToken);
+    if (trainerAuthToken && Date.now() - trainerAuthTokenAt < 45 * 60 * 1000) return Promise.resolve(trainerAuthToken);
+    var requestId = 'tok' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    return new Promise(function (resolve) {
+      authTokenWaiters[requestId] = resolve;
+      setTimeout(function () {
+        if (authTokenWaiters[requestId]) { delete authTokenWaiters[requestId]; resolve(trainerAuthToken); }
+      }, 4000);
+      try {
+        window.parent.postMessage({ type: 'toeic-trainer:request-auth-token', requestId: requestId }, window.location.origin);
+      } catch (err) {
+        delete authTokenWaiters[requestId];
+        resolve(trainerAuthToken);
+      }
+    });
+  }
+
+  function progressDocUrl(progressId) {
+    return 'https://firestore.googleapis.com/v1/projects/' + trainerUser.projectId +
+      '/databases/(default)/documents/users/' + encodeURIComponent(trainerUser.uid) +
+      '/trainerProgress/' + encodeURIComponent(progressId);
+  }
+
+  function cloudSaveProgress(progressId, data) {
+    if (!canSyncCloud()) return Promise.resolve(false);
+    var json;
+    try { json = JSON.stringify(data); } catch (e) { return Promise.resolve(false); }
+    if (json.length > 900000) {
+      console.warn('[trainer-sync] tien do qua lon, bo qua dong bo cloud:', progressId);
+      return Promise.resolve(false);
+    }
+    return requestAuthToken().then(function (token) {
+      if (!token) return false;
+      var body = {
+        fields: {
+          dataJson: { stringValue: json },
+          updatedAt: { timestampValue: data.updatedAt || new Date().toISOString() },
+        },
+      };
+      return fetch(progressDocUrl(progressId) + '?updateMask.fieldPaths=dataJson&updateMask.fieldPaths=updatedAt', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify(body),
+      }).then(function (r) {
+        if (!r.ok) throw new Error('Firestore HTTP ' + r.status);
+        return true;
+      }).catch(function (e) {
+        console.warn('[trainer-sync] loi luu cloud', progressId, e.message);
+        return false;
+      });
+    });
+  }
+
+  function scheduleCloudSave(progressId, data) {
+    if (!canSyncCloud()) return;
+    clearTimeout(cloudSaveTimers[progressId]);
+    cloudSaveTimers[progressId] = setTimeout(function () { cloudSaveProgress(progressId, data); }, 1200);
+  }
+
+  function cloudLoadProgress(progressId) {
+    if (!canSyncCloud()) return Promise.resolve(null);
+    return requestAuthToken().then(function (token) {
+      if (!token) return null;
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+      return fetch(progressDocUrl(progressId), {
+        headers: { Authorization: 'Bearer ' + token },
+        signal: ctrl ? ctrl.signal : undefined,
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error('Firestore HTTP ' + r.status);
+        return r.json();
+      }).then(function (doc) {
+        if (!doc || !doc.fields || !doc.fields.dataJson) return null;
+        try { return JSON.parse(doc.fields.dataJson.stringValue || '{}'); } catch (e) { return null; }
+      }).catch(function (e) {
+        console.warn('[trainer-sync] loi tai cloud', progressId, e.message);
+        return null;
+      });
+    });
+  }
+
+  function isNewerProgress(a, b) {
+    var ta = a && a.updatedAt ? Date.parse(a.updatedAt) : NaN;
+    var tb = b && b.updatedAt ? Date.parse(b.updatedAt) : NaN;
+    return isFinite(ta) && (!isFinite(tb) || ta > tb);
   }
 
   /* ---------------- window.api ---------------- */
@@ -2214,6 +2748,8 @@ function getListeningGroupImage(startQuestion) {
     },
     pickPdf: pickPdf,
     pickStudyFolder: pickStudyFolder,
+    listBundledExams: listBundledExams,
+    openBundledExam: openBundledExam,
     listRecentFolders: function () {
       var list = [];
       try { list = JSON.parse(localStorage.getItem(RECENTS_KEY) || '[]'); } catch (e) { list = []; }
@@ -2249,7 +2785,12 @@ function getListeningGroupImage(startQuestion) {
           saved.listeningPdfRelativePath = rel;
           localStorage.setItem(STUDY_KEY, JSON.stringify(saved));
         } catch (e) { /* noop */ }
-        window.location.href = 'listening.html?folder=' + encodeURIComponent(folderId) + '&pdfRelativePath=' + encodeURIComponent(rel) + '&studySession=1';
+        var listenQuery = 'folder=' + encodeURIComponent(folderId) + '&pdfRelativePath=' + encodeURIComponent(rel) + '&studySession=1';
+        if (trainerInShell) {
+          // Trong shell: chỉ hiện khung Listening, trang Reading ở khung bên cạnh vẫn sống nguyên
+          try { window.parent.postMessage({ type: 'toeic-trainer:show-frame', frame: 'listening', query: listenQuery }, window.location.origin); return true; } catch (e) { /* roi xuong dieu huong cu */ }
+        }
+        window.location.href = 'listening.html?' + listenQuery;
         return true;
       });
     },
@@ -2262,6 +2803,10 @@ function getListeningGroupImage(startQuestion) {
         params.set('examId', study.reading.id || '');
         params.set('readingPdfPath', study.readingPdfPath || '');
         params.set('listeningPdfRelativePath', study.listeningPdfRelativePath || '');
+        if (trainerInShell) {
+          // Trong shell: hiện khung Reading, trang Listening ở khung bên cạnh vẫn trích xuất tiếp ở nền
+          try { window.parent.postMessage({ type: 'toeic-trainer:show-frame', frame: 'reading', query: params.toString() }, window.location.origin); return true; } catch (e) { /* roi xuong dieu huong cu */ }
+        }
         window.location.href = 'index.html?' + params.toString();
         return true;
       });
@@ -2290,6 +2835,9 @@ function getListeningGroupImage(startQuestion) {
         groupImagesMap.clear();
         labelPositions.clear();
         activeTranscriptVirtualPath = inspection.transcriptEntry ? inspection.transcriptEntry.virtualPath : null;
+        activeTranscriptTestNumber = inferTestNumberFromName(inspection.transcriptEntry && inspection.transcriptEntry.name)
+          || inferTestNumberFromName(inspection.listeningEntry && inspection.listeningEntry.name)
+          || inferTestNumberFromNames((inspection.audioEntries || []).map(function (f) { return f.name; }));
         transcriptScripts = [];
         transcriptStatus = activeTranscriptVirtualPath ? 'processing' : null;
         transcriptError = null;
@@ -2317,17 +2865,19 @@ function getListeningGroupImage(startQuestion) {
       });
     },
     getTranscriptScript: function (testNumber, questionStart, questionEnd) {
-      if (!activeTranscriptVirtualPath) return Promise.resolve({ available: false, script: null });
+      if (!activeTranscriptVirtualPath) return Promise.resolve({ available: false, script: null, total: 0 });
       return ensureTranscriptExtraction().then(function () {
-        var script = transcriptScripts.find(function (s) {
-          return s.questionStart === questionStart && s.questionEnd === questionEnd && (s.testNumber === testNumber || s.testNumber == null);
-        }) || null;
-        return { available: true, script: script };
-      }).catch(function () { return { available: true, script: null }; });
+        var script = findTranscriptScript(transcriptScripts, testNumber, questionStart, questionEnd);
+        var testNumbers = [];
+        transcriptScripts.forEach(function (s) {
+          if (s.testNumber != null && testNumbers.indexOf(s.testNumber) < 0) testNumbers.push(s.testNumber);
+        });
+        return { available: true, script: script, total: transcriptScripts.length, testNumbers: testNumbers };
+      }).catch(function () { return { available: true, script: null, total: transcriptScripts.length }; });
     },
     getTranscriptStatus: function () {
       if (!activeTranscriptVirtualPath) return Promise.resolve(null);
-      return Promise.resolve({ status: transcriptStatus || 'processing', error: transcriptError, progress: transcriptProgressState });
+      return Promise.resolve({ status: transcriptStatus || 'processing', error: transcriptError, progress: transcriptProgressState, count: transcriptScripts.length });
     },
     prepareQuestionCache: function (requestId) {
       if (!activeListeningVirtualPath) return Promise.resolve({ available: false });
@@ -2426,10 +2976,23 @@ function getListeningGroupImage(startQuestion) {
       });
     },
     loadProgress: function (id) {
-      return idbGet('progress', id).then(function (v) { return v || null; });
+      return idbGet('progress', id).then(function (local) {
+        if (!canSyncCloud()) return local || null;
+        return cloudLoadProgress(id).then(function (cloud) {
+          if (cloud && isNewerProgress(cloud, local)) {
+            idbSet('progress', id, cloud).catch(function () { /* cache loi thi van dung cloud */ });
+            return cloud;
+          }
+          return local || cloud || null;
+        });
+      });
     },
     saveProgress: function (id, data) {
-      return idbSet('progress', id, data).then(function () { return true; });
+      var stamped = Object.assign({}, data, { updatedAt: new Date().toISOString() });
+      return idbSet('progress', id, stamped).then(function () {
+        scheduleCloudSave(id, stamped);
+        return true;
+      });
     },
     solve: function (question, passage) { return solveQuestion(question, passage); },
     followUp: function (question, passage, prev, text) { return followUp(question, passage, prev, text); },
@@ -2447,6 +3010,8 @@ function getListeningGroupImage(startQuestion) {
       extracting: !!listeningExtractionPromise,
       lastError: window.__trainerLastError || null,
       sharedKeys: sharedKeys.length,
+      syncUid: trainerUser ? trainerUser.uid : null,
+      hasSyncToken: !!trainerAuthToken,
       userKeys: cfg().apiKeys.length,
       transcriptVirtualPath: activeTranscriptVirtualPath,
       transcriptStatus: transcriptStatus,

@@ -70,6 +70,11 @@ body.home-screen > .layout { display: none; }
 .recent-folder-unavailable { color: var(--bad); }
 .recent-folder-arrow { color: var(--muted); font-size: 20px; }
 .recent-empty { padding: 20px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 10px; }
+.bundled-exams-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 26px; }
+.bundled-exam { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.bundled-exam-name { font-weight: 700; font-size: 16px; }
+.bundled-exam-meta { color: var(--muted); font-size: 12px; }
+@media (max-width: 560px) { .bundled-exams-list { grid-template-columns: repeat(2, 1fr); } }
 button {
   font: inherit;
   border: 1px solid var(--line);
@@ -86,9 +91,12 @@ button.danger { color: var(--bad); }
 button.danger:hover:not(:disabled) { border-color: var(--bad); }
 
 .topbar {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line);
 }
+/* Đang học một đề (thư mục/PDF đã mở): ẩn các nút mở đề thủ công cho gọn */
+body.study-mode .standalone-only { display: none !important; }
+#btnHome { flex: none; font-weight: 600; }
 .study-nav { display: flex; align-items: center; gap: 6px; }
 .study-nav[hidden] { display: none; }
 .study-nav .hint { margin: 0 0 0 4px; max-width: 260px; }
@@ -111,6 +119,12 @@ button.danger:hover:not(:disabled) { border-color: var(--bad); }
   grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px; padding: 0 14px 14px;
 }
+/* Part 5 không có đoạn văn: ẩn ô trống ở giữa, câu hỏi được mở rộng */
+.layout.no-passage { grid-template-columns: 190px minmax(0, 1fr); }
+.layout.no-passage .passage-pane { display: none; }
+.sidebar { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
 .sidebar, .passage-pane, .question-pane {
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: auto;
 }

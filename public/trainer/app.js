@@ -73,6 +73,17 @@
     $('homeView').hidden = true;
   }
 
+  // Về màn hình chọn đề của Trainer (để chọn đề khác), không phải trang chủ web chính
+  function goHome() {
+    document.body.classList.remove('study-mode');
+    clearInterval(state.studyPollHandle);
+    state.studyFolder = null;
+    $('studyNav').hidden = true;
+    showHome();
+    refreshBundledExams();
+    refreshRecentFolders();
+  }
+
   // ------------------------------------------------------------ tiến độ làm bài
   let saveTimer = null;
   function persist() {
@@ -152,6 +163,7 @@
     clear(box);
     const text = q.passageId ? state.exam.passages[q.passageId] : null;
     box.classList.toggle('empty', !text);
+    document.querySelector('.layout')?.classList.toggle('no-passage', q.part === 5 && !text);
     $('passageTitle').textContent = q.part === 5 ? 'Part 5' : q.part === 6 ? 'Part 6 · Đoạn văn' : 'Part 7 · Đoạn văn';
     if (!text) {
       box.textContent = q.part === 5 ? '(Câu hỏi độc lập – không có đoạn văn)' : '(Chưa có đoạn văn cho câu này. Thử “Trích xuất lại” hoặc sửa file JSON.)';
@@ -537,6 +549,7 @@
       state.listeningPdfRelativePath = status.listeningPdfRelativePath;
       state.openReadingWhenReady = status.listeningAudioCount === 0;
       showWorkspace();
+      document.body.classList.add('study-mode');
       $('studyNav').hidden = false;
       setBusy(false);
       beginStudyStatusPolling();
@@ -607,6 +620,51 @@
     } catch (e) {
       $('recentFolderCount').textContent = '';
       list.append(h('div', { class: 'recent-empty', text: `Không thể tải lịch sử thư mục: ${e.message}` }));
+    }
+  }
+
+  async function refreshBundledExams() {
+    const list = $('bundledExamsList');
+    if (!list) return;
+    clear(list);
+    try {
+      const exams = await window.api.listBundledExams();
+      $('bundledExamCount').textContent = exams.length ? `${exams.length} đề · Listening + Reading` : '';
+      if (!exams.length) {
+        list.append(h('div', { class: 'recent-empty', text: 'Chưa có đề ôn mặc định nào trong exams-manifest.json.' }));
+        return;
+      }
+      for (const exam of exams) {
+        list.append(h('button', {
+          type: 'button',
+          class: 'bundled-exam',
+          disabled: state.busy || (!exam.hasReading && !exam.hasListening),
+          onclick: async () => {
+            if (state.busy) return;
+            try {
+              setStatus(`Đang tải ${exam.title} từ đề ôn mặc định…`);
+              const folderId = await window.api.openBundledExam(exam.id);
+              await openStudyFolderAt(folderId);
+            } catch (e) {
+              alert(`Không mở được ${exam.title}: ${e.message}`);
+            }
+          },
+          'aria-label': `Mở đề ôn mặc định ${exam.title}`,
+        },
+        h('span', { class: 'bundled-exam-name', text: exam.title }),
+        h('span', {
+          class: 'bundled-exam-meta',
+          text: exam.hasReadingExam
+            ? 'Reading đã trích xuất sẵn'
+            : exam.hasReading
+              ? 'Reading: trích xuất lần đầu bằng AI'
+              : 'Chỉ Listening',
+        }),
+        ));
+      }
+    } catch (e) {
+      $('bundledExamCount').textContent = '';
+      list.append(h('div', { class: 'recent-empty', text: `Không tải được danh sách đề mặc định: ${e.message}` }));
     }
   }
 
@@ -846,10 +904,12 @@
     const params = new URLSearchParams(location.search);
     if (params.get('studySession') !== '1') {
       showHome();
+      refreshBundledExams();
       refreshRecentFolders();
       return;
     }
     showWorkspace();
+    document.body.classList.add('study-mode');
     state.studyFolder = params.get('studyFolder');
     state.pdfPath = params.get('readingPdfPath');
     state.listeningPdfRelativePath = params.get('listeningPdfRelativePath');
@@ -867,6 +927,11 @@
 
   // ------------------------------------------------------------ sự kiện
   function init() {
+    $('btnHome').addEventListener('click', goHome);
+    // Shell (shell.html) yeu cau ve man hinh chon de khi bam "Chọn đề khác" o Listening
+    window.addEventListener('message', (e) => {
+      if (e.origin === window.location.origin && e.data?.type === 'toeic-trainer:go-home') goHome();
+    });
     $('btnOpenFolder').addEventListener('click', openStudyFolder);
     $('homeOpenFolder').addEventListener('click', openStudyFolder);
     $('homeOpenPdf').addEventListener('click', () => openPdf(false));

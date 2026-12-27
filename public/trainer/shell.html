@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TOEIC Trainer</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  iframe[hidden] { display: none; }
+</style>
+</head>
+<body>
+<!--
+  Vỏ chứa Reading (index.html) và Listening (listening.html) trong 2 iframe riêng.
+  Chuyển qua lại chỉ ẩn/hiện khung thay vì chuyển trang toàn bộ — trang bị ẩn vẫn sống,
+  việc trích xuất Listening ở nền không bị hủy như cơ chế chuyển trang cũ.
+  Shell cũng chuyển tiếp tin nhắn giữa web chính (App.jsx) và từng frame:
+  gemini-config/userContext đi xuống, yêu cầu idToken đi lên rồi trả lời xuống đúng frame xin.
+-->
+<iframe id="frame-reading" src="index.html" title="TOEIC Trainer — Reading"></iframe>
+<iframe id="frame-listening" title="TOEIC Trainer — Listening" hidden></iframe>
+<script>
+(function () {
+  'use strict';
+  var reading = document.getElementById('frame-reading');
+  var listening = document.getElementById('frame-listening');
+  var lastConfigFromParent = null;
+
+  function showFrame(which) {
+    reading.hidden = which !== 'reading';
+    listening.hidden = which !== 'listening';
+  }
+  function postTo(frame, data) {
+    try { if (frame.contentWindow) frame.contentWindow.postMessage(data, window.location.origin); } catch (e) { /* frame chưa tải */ }
+  }
+  function announceShellReady(frame) {
+    postTo(frame, { type: 'toeic-trainer:shell-ready' });
+  }
+
+  reading.addEventListener('load', function () { announceShellReady(reading); });
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== window.location.origin) return;
+    var d = e.data || {};
+    // Từ web chính (App.jsx): lưu bản mới nhất và chuyển tiếp xuống mọi frame đã tải
+    if (e.source === window.parent) {
+      if (d.type === 'toeic-master:gemini-config') lastConfigFromParent = d;
+      postTo(reading, d);
+      postTo(listening, d);
+      return;
+    }
+    // Từ một frame con: yêu cầu chuyển khung
+    if (d.type === 'toeic-trainer:show-frame') {
+      if (d.frame === 'listening') {
+        var qs = d.query ? ('?' + d.query) : '';
+        var want = 'listening.html' + qs;
+        if (listening.getAttribute('src') !== want) {
+          listening.onload = function () { announceShellReady(listening); };
+          listening.src = want;
+        }
+        showFrame('listening');
+      } else {
+        if (d.query) {
+          var wantReading = 'index.html?' + d.query;
+          if ((reading.getAttribute('src') || 'index.html') !== wantReading) reading.src = wantReading;
+        }
+        showFrame('reading');
+        if (d.goHome) postTo(reading, { type: 'toeic-trainer:go-home' });
+      }
+      return;
+    }
+    if (d.type === 'toeic-trainer:ready') {
+      // Frame vừa khởi động: gửi lại cấu hình gần nhất từ web chính (nếu đã có)
+      if (lastConfigFromParent) { try { e.source.postMessage(lastConfigFromParent, window.location.origin); } catch (err) { /* noop */ } }
+      return;
+    }
+    if (d.type === 'toeic-trainer:request-auth-token') {
+      // Chuyển yêu cầu token lên web chính; trả lời sẽ được broadcast xuống các frame ở trên
+      try { window.parent.postMessage(d, window.location.origin); } catch (err) { /* noop */ }
+    }
+  });
+})();
+</script>
+</body>
+</html>
