@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T15:12:00.874Z",
- "bucket": "same-host",
+ "generatedAt": "2026-12-28T12:23:46.614Z",
+ "bucket": "toeic-exams",
  "tests": [
   {
    "id": "test-01",
@@ -11,228 +11,228 @@
    "listeningPdfName": "LC-TEST 1.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 1.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-01/Reading/RC-TEST%201.pdf",
-   "listeningPdfUrl": "/exams/test-01/Listening/LC-TEST%201.pdf",
-   "transcriptPdfUrl": "/exams/test-01/Listening/LC-TEST_SCRIPTS%201.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": "/exams/test-01/reading.json",
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Reading/RC-TEST%201.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/LC-TEST%201.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/LC-TEST_SCRIPTS%201.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-01/reading.json",
    "readingExamId": "567ae0540543c803",
    "audioFiles": [
     {
      "name": "Test 01_Part 1_01.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%201_01.mp3"
     },
     {
      "name": "Test 01_Part 1_02.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%201_02.mp3"
     },
     {
      "name": "Test 01_Part 1_03.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%201_03.mp3"
     },
     {
      "name": "Test 01_Part 1_04.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%201_04.mp3"
     },
     {
      "name": "Test 01_Part 1_05.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%201_05.mp3"
     },
     {
      "name": "Test 01_Part 1_06.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%201_06.mp3"
     },
     {
      "name": "Test 01_Part 2_07.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_07.mp3"
     },
     {
      "name": "Test 01_Part 2_08.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_08.mp3"
     },
     {
      "name": "Test 01_Part 2_09.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_09.mp3"
     },
     {
      "name": "Test 01_Part 2_10.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_10.mp3"
     },
     {
      "name": "Test 01_Part 2_11.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_11.mp3"
     },
     {
      "name": "Test 01_Part 2_12.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_12.mp3"
     },
     {
      "name": "Test 01_Part 2_13.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_13.mp3"
     },
     {
      "name": "Test 01_Part 2_14.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_14.mp3"
     },
     {
      "name": "Test 01_Part 2_15.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_15.mp3"
     },
     {
      "name": "Test 01_Part 2_16.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_16.mp3"
     },
     {
      "name": "Test 01_Part 2_17.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_17.mp3"
     },
     {
      "name": "Test 01_Part 2_18.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_18.mp3"
     },
     {
      "name": "Test 01_Part 2_19.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_19.mp3"
     },
     {
      "name": "Test 01_Part 2_20.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_20.mp3"
     },
     {
      "name": "Test 01_Part 2_21.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_21.mp3"
     },
     {
      "name": "Test 01_Part 2_22.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_22.mp3"
     },
     {
      "name": "Test 01_Part 2_23.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_23.mp3"
     },
     {
      "name": "Test 01_Part 2_24.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_24.mp3"
     },
     {
      "name": "Test 01_Part 2_25.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_25.mp3"
     },
     {
      "name": "Test 01_Part 2_26.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_26.mp3"
     },
     {
      "name": "Test 01_Part 2_27.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_27.mp3"
     },
     {
      "name": "Test 01_Part 2_28.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_28.mp3"
     },
     {
      "name": "Test 01_Part 2_29.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_29.mp3"
     },
     {
      "name": "Test 01_Part 2_30.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_30.mp3"
     },
     {
      "name": "Test 01_Part 2_31.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%202_31.mp3"
     },
     {
      "name": "Test 01_Part 3_32-34.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_32-34.mp3"
     },
     {
      "name": "Test 01_Part 3_35-37.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_35-37.mp3"
     },
     {
      "name": "Test 01_Part 3_38-40.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_38-40.mp3"
     },
     {
      "name": "Test 01_Part 3_41-43.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_41-43.mp3"
     },
     {
      "name": "Test 01_Part 3_44-46.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_44-46.mp3"
     },
     {
      "name": "Test 01_Part 3_47-49.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_47-49.mp3"
     },
     {
      "name": "Test 01_Part 3_50-52.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_50-52.mp3"
     },
     {
      "name": "Test 01_Part 3_53-55.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_53-55.mp3"
     },
     {
      "name": "Test 01_Part 3_56-58.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_56-58.mp3"
     },
     {
      "name": "Test 01_Part 3_59-61.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_59-61.mp3"
     },
     {
      "name": "Test 01_Part 3_62-64.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_62-64.mp3"
     },
     {
      "name": "Test 01_Part 3_65-67.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_65-67.mp3"
     },
     {
      "name": "Test 01_Part 3_68-70.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%203_68-70.mp3"
     },
     {
      "name": "Test 01_Part 4_71-73.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_71-73.mp3"
     },
     {
      "name": "Test 01_Part 4_74-76.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_74-76.mp3"
     },
     {
      "name": "Test 01_Part 4_77-79.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_77-79.mp3"
     },
     {
      "name": "Test 01_Part 4_80-82.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_80-82.mp3"
     },
     {
      "name": "Test 01_Part 4_83-85.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_83-85.mp3"
     },
     {
      "name": "Test 01_Part 4_86-88.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_86-88.mp3"
     },
     {
      "name": "Test 01_Part 4_89-91.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_89-91.mp3"
     },
     {
      "name": "Test 01_Part 4_92-94.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_92-94.mp3"
     },
     {
      "name": "Test 01_Part 4_95-97.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_95-97.mp3"
     },
     {
      "name": "Test 01_Part 4_98-100.mp3",
-     "url": "/exams/test-01/Listening/Test%2001_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-01/Listening/Test%2001_Part%204_98-100.mp3"
     }
    ]
   },
@@ -244,228 +244,228 @@
    "listeningPdfName": "LC-TEST 2.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 2.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-02/Reading/RC-TEST%202.pdf",
-   "listeningPdfUrl": "/exams/test-02/Listening/LC-TEST%202.pdf",
-   "transcriptPdfUrl": "/exams/test-02/Listening/LC-TEST_SCRIPTS%202.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": "/exams/test-02/reading.json",
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Reading/RC-TEST%202.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/LC-TEST%202.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/LC-TEST_SCRIPTS%202.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-02/reading.json",
    "readingExamId": "87b0793fa0dc2abf",
    "audioFiles": [
     {
      "name": "Test 02_Part 1_01.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%201_01.mp3"
     },
     {
      "name": "Test 02_Part 1_02.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%201_02.mp3"
     },
     {
      "name": "Test 02_Part 1_03.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%201_03.mp3"
     },
     {
      "name": "Test 02_Part 1_04.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%201_04.mp3"
     },
     {
      "name": "Test 02_Part 1_05.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%201_05.mp3"
     },
     {
      "name": "Test 02_Part 1_06.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%201_06.mp3"
     },
     {
      "name": "Test 02_Part 2_07.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_07.mp3"
     },
     {
      "name": "Test 02_Part 2_08.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_08.mp3"
     },
     {
      "name": "Test 02_Part 2_09.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_09.mp3"
     },
     {
      "name": "Test 02_Part 2_10.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_10.mp3"
     },
     {
      "name": "Test 02_Part 2_11.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_11.mp3"
     },
     {
      "name": "Test 02_Part 2_12.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_12.mp3"
     },
     {
      "name": "Test 02_Part 2_13.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_13.mp3"
     },
     {
      "name": "Test 02_Part 2_14.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_14.mp3"
     },
     {
      "name": "Test 02_Part 2_15.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_15.mp3"
     },
     {
      "name": "Test 02_Part 2_16.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_16.mp3"
     },
     {
      "name": "Test 02_Part 2_17.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_17.mp3"
     },
     {
      "name": "Test 02_Part 2_18.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_18.mp3"
     },
     {
      "name": "Test 02_Part 2_19.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_19.mp3"
     },
     {
      "name": "Test 02_Part 2_20.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_20.mp3"
     },
     {
      "name": "Test 02_Part 2_21.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_21.mp3"
     },
     {
      "name": "Test 02_Part 2_22.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_22.mp3"
     },
     {
      "name": "Test 02_Part 2_23.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_23.mp3"
     },
     {
      "name": "Test 02_Part 2_24.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_24.mp3"
     },
     {
      "name": "Test 02_Part 2_25.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_25.mp3"
     },
     {
      "name": "Test 02_Part 2_26.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_26.mp3"
     },
     {
      "name": "Test 02_Part 2_27.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_27.mp3"
     },
     {
      "name": "Test 02_Part 2_28.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_28.mp3"
     },
     {
      "name": "Test 02_Part 2_29.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_29.mp3"
     },
     {
      "name": "Test 02_Part 2_30.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_30.mp3"
     },
     {
      "name": "Test 02_Part 2_31.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%202_31.mp3"
     },
     {
      "name": "Test 02_Part 3_32-34.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_32-34.mp3"
     },
     {
      "name": "Test 02_Part 3_35-37.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_35-37.mp3"
     },
     {
      "name": "Test 02_Part 3_38-40.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_38-40.mp3"
     },
     {
      "name": "Test 02_Part 3_41-43.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_41-43.mp3"
     },
     {
      "name": "Test 02_Part 3_44-46.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_44-46.mp3"
     },
     {
      "name": "Test 02_Part 3_47-49.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_47-49.mp3"
     },
     {
      "name": "Test 02_Part 3_50-52.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_50-52.mp3"
     },
     {
      "name": "Test 02_Part 3_53-55.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_53-55.mp3"
     },
     {
      "name": "Test 02_Part 3_56-58.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_56-58.mp3"
     },
     {
      "name": "Test 02_Part 3_59-61.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_59-61.mp3"
     },
     {
      "name": "Test 02_Part 3_62-64.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_62-64.mp3"
     },
     {
      "name": "Test 02_Part 3_65-67.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_65-67.mp3"
     },
     {
      "name": "Test 02_Part 3_68-70.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%203_68-70.mp3"
     },
     {
      "name": "Test 02_Part 4_71-73.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_71-73.mp3"
     },
     {
      "name": "Test 02_Part 4_74-76.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_74-76.mp3"
     },
     {
      "name": "Test 02_Part 4_77-79.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_77-79.mp3"
     },
     {
      "name": "Test 02_Part 4_80-82.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_80-82.mp3"
     },
     {
      "name": "Test 02_Part 4_83-85.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_83-85.mp3"
     },
     {
      "name": "Test 02_Part 4_86-88.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_86-88.mp3"
     },
     {
      "name": "Test 02_Part 4_89-91.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_89-91.mp3"
     },
     {
      "name": "Test 02_Part 4_92-94.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_92-94.mp3"
     },
     {
      "name": "Test 02_Part 4_95-97.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_95-97.mp3"
     },
     {
      "name": "Test 02_Part 4_98-100.mp3",
-     "url": "/exams/test-02/Listening/Test%2002_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-02/Listening/Test%2002_Part%204_98-100.mp3"
     }
    ]
   },
@@ -477,228 +477,228 @@
    "listeningPdfName": "LC-TEST 3.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 3.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-03/Reading/RC-TEST%203.pdf",
-   "listeningPdfUrl": "/exams/test-03/Listening/LC-TEST%203.pdf",
-   "transcriptPdfUrl": "/exams/test-03/Listening/LC-TEST_SCRIPTS%203.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Reading/RC-TEST%203.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/LC-TEST%203.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/LC-TEST_SCRIPTS%203.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
    "readingExamUrl": null,
    "readingExamId": "3cadd7aeb16185bc",
    "audioFiles": [
     {
      "name": "Test 03_Part 1_01.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%201_01.mp3"
     },
     {
      "name": "Test 03_Part 1_02.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%201_02.mp3"
     },
     {
      "name": "Test 03_Part 1_03.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%201_03.mp3"
     },
     {
      "name": "Test 03_Part 1_04.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%201_04.mp3"
     },
     {
      "name": "Test 03_Part 1_05.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%201_05.mp3"
     },
     {
      "name": "Test 03_Part 1_06.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%201_06.mp3"
     },
     {
      "name": "Test 03_Part 2_07.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_07.mp3"
     },
     {
      "name": "Test 03_Part 2_08.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_08.mp3"
     },
     {
      "name": "Test 03_Part 2_09.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_09.mp3"
     },
     {
      "name": "Test 03_Part 2_10.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_10.mp3"
     },
     {
      "name": "Test 03_Part 2_11.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_11.mp3"
     },
     {
      "name": "Test 03_Part 2_12.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_12.mp3"
     },
     {
      "name": "Test 03_Part 2_13.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_13.mp3"
     },
     {
      "name": "Test 03_Part 2_14.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_14.mp3"
     },
     {
      "name": "Test 03_Part 2_15.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_15.mp3"
     },
     {
      "name": "Test 03_Part 2_16.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_16.mp3"
     },
     {
      "name": "Test 03_Part 2_17.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_17.mp3"
     },
     {
      "name": "Test 03_Part 2_18.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_18.mp3"
     },
     {
      "name": "Test 03_Part 2_19.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_19.mp3"
     },
     {
      "name": "Test 03_Part 2_20.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_20.mp3"
     },
     {
      "name": "Test 03_Part 2_21.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_21.mp3"
     },
     {
      "name": "Test 03_Part 2_22.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_22.mp3"
     },
     {
      "name": "Test 03_Part 2_23.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_23.mp3"
     },
     {
      "name": "Test 03_Part 2_24.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_24.mp3"
     },
     {
      "name": "Test 03_Part 2_25.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_25.mp3"
     },
     {
      "name": "Test 03_Part 2_26.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_26.mp3"
     },
     {
      "name": "Test 03_Part 2_27.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_27.mp3"
     },
     {
      "name": "Test 03_Part 2_28.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_28.mp3"
     },
     {
      "name": "Test 03_Part 2_29.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_29.mp3"
     },
     {
      "name": "Test 03_Part 2_30.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_30.mp3"
     },
     {
      "name": "Test 03_Part 2_31.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%202_31.mp3"
     },
     {
      "name": "Test 03_Part 3_32-34.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_32-34.mp3"
     },
     {
      "name": "Test 03_Part 3_35-37.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_35-37.mp3"
     },
     {
      "name": "Test 03_Part 3_38-40.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_38-40.mp3"
     },
     {
      "name": "Test 03_Part 3_41-43.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_41-43.mp3"
     },
     {
      "name": "Test 03_Part 3_44-46.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_44-46.mp3"
     },
     {
      "name": "Test 03_Part 3_47-49.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_47-49.mp3"
     },
     {
      "name": "Test 03_Part 3_50-52.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_50-52.mp3"
     },
     {
      "name": "Test 03_Part 3_53-55.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_53-55.mp3"
     },
     {
      "name": "Test 03_Part 3_56-58.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_56-58.mp3"
     },
     {
      "name": "Test 03_Part 3_59-61.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_59-61.mp3"
     },
     {
      "name": "Test 03_Part 3_62-64.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_62-64.mp3"
     },
     {
      "name": "Test 03_Part 3_65-67.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_65-67.mp3"
     },
     {
      "name": "Test 03_Part 3_68-70.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%203_68-70.mp3"
     },
     {
      "name": "Test 03_Part 4_71-73.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_71-73.mp3"
     },
     {
      "name": "Test 03_Part 4_74-76.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_74-76.mp3"
     },
     {
      "name": "Test 03_Part 4_77-79.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_77-79.mp3"
     },
     {
      "name": "Test 03_Part 4_80-82.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_80-82.mp3"
     },
     {
      "name": "Test 03_Part 4_83-85.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_83-85.mp3"
     },
     {
      "name": "Test 03_Part 4_86-88.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_86-88.mp3"
     },
     {
      "name": "Test 03_Part 4_89-91.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_89-91.mp3"
     },
     {
      "name": "Test 03_Part 4_92-94.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_92-94.mp3"
     },
     {
      "name": "Test 03_Part 4_95-97.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_95-97.mp3"
     },
     {
      "name": "Test 03_Part 4_98-100.mp3",
-     "url": "/exams/test-03/Listening/Test%2003_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/Test%2003_Part%204_98-100.mp3"
     }
    ]
   },
@@ -710,228 +710,228 @@
    "listeningPdfName": "LC-TEST 4.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 4.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-04/Reading/RC-TEST%204.pdf",
-   "listeningPdfUrl": "/exams/test-04/Listening/LC-TEST%204.pdf",
-   "transcriptPdfUrl": "/exams/test-04/Listening/LC-TEST_SCRIPTS%204.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Reading/RC-TEST%204.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/LC-TEST%204.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/LC-TEST_SCRIPTS%204.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-04/reading.json",
    "readingExamId": "611545ae56f49074",
    "audioFiles": [
     {
      "name": "Test 04_Part 1_01.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%201_01.mp3"
     },
     {
      "name": "Test 04_Part 1_02.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%201_02.mp3"
     },
     {
      "name": "Test 04_Part 1_03.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%201_03.mp3"
     },
     {
      "name": "Test 04_Part 1_04.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%201_04.mp3"
     },
     {
      "name": "Test 04_Part 1_05.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%201_05.mp3"
     },
     {
      "name": "Test 04_Part 1_06.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%201_06.mp3"
     },
     {
      "name": "Test 04_Part 2_01.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_01.mp3"
     },
     {
      "name": "Test 04_Part 2_08.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_08.mp3"
     },
     {
      "name": "Test 04_Part 2_09.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_09.mp3"
     },
     {
      "name": "Test 04_Part 2_10.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_10.mp3"
     },
     {
      "name": "Test 04_Part 2_11.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_11.mp3"
     },
     {
      "name": "Test 04_Part 2_12.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_12.mp3"
     },
     {
      "name": "Test 04_Part 2_13.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_13.mp3"
     },
     {
      "name": "Test 04_Part 2_14.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_14.mp3"
     },
     {
      "name": "Test 04_Part 2_15.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_15.mp3"
     },
     {
      "name": "Test 04_Part 2_16.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_16.mp3"
     },
     {
      "name": "Test 04_Part 2_17.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_17.mp3"
     },
     {
      "name": "Test 04_Part 2_18.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_18.mp3"
     },
     {
      "name": "Test 04_Part 2_19.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_19.mp3"
     },
     {
      "name": "Test 04_Part 2_20.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_20.mp3"
     },
     {
      "name": "Test 04_Part 2_21.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_21.mp3"
     },
     {
      "name": "Test 04_Part 2_22.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_22.mp3"
     },
     {
      "name": "Test 04_Part 2_23.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_23.mp3"
     },
     {
      "name": "Test 04_Part 2_24.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_24.mp3"
     },
     {
      "name": "Test 04_Part 2_25.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_25.mp3"
     },
     {
      "name": "Test 04_Part 2_26.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_26.mp3"
     },
     {
      "name": "Test 04_Part 2_27.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_27.mp3"
     },
     {
      "name": "Test 04_Part 2_28.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_28.mp3"
     },
     {
      "name": "Test 04_Part 2_29.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_29.mp3"
     },
     {
      "name": "Test 04_Part 2_30.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_30.mp3"
     },
     {
      "name": "Test 04_Part 2_31.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%202_31.mp3"
     },
     {
      "name": "Test 04_Part 3_32-34.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_32-34.mp3"
     },
     {
      "name": "Test 04_Part 3_35-37.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_35-37.mp3"
     },
     {
      "name": "Test 04_Part 3_38-40.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_38-40.mp3"
     },
     {
      "name": "Test 04_Part 3_41-43.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_41-43.mp3"
     },
     {
      "name": "Test 04_Part 3_44-46.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_44-46.mp3"
     },
     {
      "name": "Test 04_Part 3_47-49.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_47-49.mp3"
     },
     {
      "name": "Test 04_Part 3_50-52.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_50-52.mp3"
     },
     {
      "name": "Test 04_Part 3_53-55.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_53-55.mp3"
     },
     {
      "name": "Test 04_Part 3_56-58.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_56-58.mp3"
     },
     {
      "name": "Test 04_Part 3_59-61.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_59-61.mp3"
     },
     {
      "name": "Test 04_Part 3_62-64.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_62-64.mp3"
     },
     {
      "name": "Test 04_Part 3_65-67.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_65-67.mp3"
     },
     {
      "name": "Test 04_Part 3_68-70.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%203_68-70.mp3"
     },
     {
      "name": "Test 04_Part 4_71-73.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_71-73.mp3"
     },
     {
      "name": "Test 04_Part 4_74-76.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_74-76.mp3"
     },
     {
      "name": "Test 04_Part 4_77-79.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_77-79.mp3"
     },
     {
      "name": "Test 04_Part 4_80-82.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_80-82.mp3"
     },
     {
      "name": "Test 04_Part 4_83-85.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_83-85.mp3"
     },
     {
      "name": "Test 04_Part 4_86-88.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_86-88.mp3"
     },
     {
      "name": "Test 04_Part 4_89-91.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_89-91.mp3"
     },
     {
      "name": "Test 04_Part 4_92-94.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_92-94.mp3"
     },
     {
      "name": "Test 04_Part 4_95-97.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_95-97.mp3"
     },
     {
      "name": "Test 04_Part 4_98-100.mp3",
-     "url": "/exams/test-04/Listening/Test%2004_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-04/Listening/Test%2004_Part%204_98-100.mp3"
     }
    ]
   },
@@ -943,228 +943,228 @@
    "listeningPdfName": "LC-TEST 5.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 5.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-05/Reading/RC-TEST%205.pdf",
-   "listeningPdfUrl": "/exams/test-05/Listening/LC-TEST%205.pdf",
-   "transcriptPdfUrl": "/exams/test-05/Listening/LC-TEST_SCRIPTS%205.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Reading/RC-TEST%205.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/LC-TEST%205.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/LC-TEST_SCRIPTS%205.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-05/reading.json",
    "readingExamId": "aa40e8dce8afde88",
    "audioFiles": [
     {
      "name": "Test 05_Part 1_01.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%201_01.mp3"
     },
     {
      "name": "Test 05_Part 1_02.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%201_02.mp3"
     },
     {
      "name": "Test 05_Part 1_03.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%201_03.mp3"
     },
     {
      "name": "Test 05_Part 1_04.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%201_04.mp3"
     },
     {
      "name": "Test 05_Part 1_05.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%201_05.mp3"
     },
     {
      "name": "Test 05_Part 1_06.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%201_06.mp3"
     },
     {
      "name": "Test 05_Part 2_07.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_07.mp3"
     },
     {
      "name": "Test 05_Part 2_08.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_08.mp3"
     },
     {
      "name": "Test 05_Part 2_09.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_09.mp3"
     },
     {
      "name": "Test 05_Part 2_10.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_10.mp3"
     },
     {
      "name": "Test 05_Part 2_11.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_11.mp3"
     },
     {
      "name": "Test 05_Part 2_12.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_12.mp3"
     },
     {
      "name": "Test 05_Part 2_13.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_13.mp3"
     },
     {
      "name": "Test 05_Part 2_14.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_14.mp3"
     },
     {
      "name": "Test 05_Part 2_15.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_15.mp3"
     },
     {
      "name": "Test 05_Part 2_16.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_16.mp3"
     },
     {
      "name": "Test 05_Part 2_17.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_17.mp3"
     },
     {
      "name": "Test 05_Part 2_18.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_18.mp3"
     },
     {
      "name": "Test 05_Part 2_19.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_19.mp3"
     },
     {
      "name": "Test 05_Part 2_20.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_20.mp3"
     },
     {
      "name": "Test 05_Part 2_21.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_21.mp3"
     },
     {
      "name": "Test 05_Part 2_22.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_22.mp3"
     },
     {
      "name": "Test 05_Part 2_23.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_23.mp3"
     },
     {
      "name": "Test 05_Part 2_24.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_24.mp3"
     },
     {
      "name": "Test 05_Part 2_25.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_25.mp3"
     },
     {
      "name": "Test 05_Part 2_26.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_26.mp3"
     },
     {
      "name": "Test 05_Part 2_27.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_27.mp3"
     },
     {
      "name": "Test 05_Part 2_28.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_28.mp3"
     },
     {
      "name": "Test 05_Part 2_29.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_29.mp3"
     },
     {
      "name": "Test 05_Part 2_30.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_30.mp3"
     },
     {
      "name": "Test 05_Part 2_31.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%202_31.mp3"
     },
     {
      "name": "Test 05_Part 3_32-34.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_32-34.mp3"
     },
     {
      "name": "Test 05_Part 3_35-37.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_35-37.mp3"
     },
     {
      "name": "Test 05_Part 3_38-40.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_38-40.mp3"
     },
     {
      "name": "Test 05_Part 3_41-43.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_41-43.mp3"
     },
     {
      "name": "Test 05_Part 3_44-46.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_44-46.mp3"
     },
     {
      "name": "Test 05_Part 3_47-49.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_47-49.mp3"
     },
     {
      "name": "Test 05_Part 3_50-52.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_50-52.mp3"
     },
     {
      "name": "Test 05_Part 3_53-55.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_53-55.mp3"
     },
     {
      "name": "Test 05_Part 3_56-58.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_56-58.mp3"
     },
     {
      "name": "Test 05_Part 3_59-61.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_59-61.mp3"
     },
     {
      "name": "Test 05_Part 3_62-64.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_62-64.mp3"
     },
     {
      "name": "Test 05_Part 3_65-67.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_65-67.mp3"
     },
     {
      "name": "Test 05_Part 3_68-70.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%203_68-70.mp3"
     },
     {
      "name": "Test 05_Part 4_71-73.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_71-73.mp3"
     },
     {
      "name": "Test 05_Part 4_74-76.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_74-76.mp3"
     },
     {
      "name": "Test 05_Part 4_77-79.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_77-79.mp3"
     },
     {
      "name": "Test 05_Part 4_80-82.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_80-82.mp3"
     },
     {
      "name": "Test 05_Part 4_83-85.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_83-85.mp3"
     },
     {
      "name": "Test 05_Part 4_86-88.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_86-88.mp3"
     },
     {
      "name": "Test 05_Part 4_89-91.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_89-91.mp3"
     },
     {
      "name": "Test 05_Part 4_92-94.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_92-94.mp3"
     },
     {
      "name": "Test 05_Part 4_95-97.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_95-97.mp3"
     },
     {
      "name": "Test 05_Part 4_98-100.mp3",
-     "url": "/exams/test-05/Listening/Test%2005_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-05/Listening/Test%2005_Part%204_98-100.mp3"
     }
    ]
   },
@@ -1176,228 +1176,228 @@
    "listeningPdfName": "LC-TEST 6.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 6.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-06/Reading/RC-TEST%206.pdf",
-   "listeningPdfUrl": "/exams/test-06/Listening/LC-TEST%206.pdf",
-   "transcriptPdfUrl": "/exams/test-06/Listening/LC-TEST_SCRIPTS%206.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Reading/RC-TEST%206.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/LC-TEST%206.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/LC-TEST_SCRIPTS%206.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-06/reading.json",
    "readingExamId": "4ccfe28055d800d7",
    "audioFiles": [
     {
      "name": "Test 06_Part 1_01.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%201_01.mp3"
     },
     {
      "name": "Test 06_Part 1_02.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%201_02.mp3"
     },
     {
      "name": "Test 06_Part 1_03.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%201_03.mp3"
     },
     {
      "name": "Test 06_Part 1_04.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%201_04.mp3"
     },
     {
      "name": "Test 06_Part 1_05.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%201_05.mp3"
     },
     {
      "name": "Test 06_Part 1_06.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%201_06.mp3"
     },
     {
      "name": "Test 06_Part 2_07.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_07.mp3"
     },
     {
      "name": "Test 06_Part 2_08.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_08.mp3"
     },
     {
      "name": "Test 06_Part 2_09.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_09.mp3"
     },
     {
      "name": "Test 06_Part 2_10.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_10.mp3"
     },
     {
      "name": "Test 06_Part 2_11.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_11.mp3"
     },
     {
      "name": "Test 06_Part 2_12.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_12.mp3"
     },
     {
      "name": "Test 06_Part 2_13.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_13.mp3"
     },
     {
      "name": "Test 06_Part 2_14.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_14.mp3"
     },
     {
      "name": "Test 06_Part 2_15.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_15.mp3"
     },
     {
      "name": "Test 06_Part 2_16.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_16.mp3"
     },
     {
      "name": "Test 06_Part 2_17.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_17.mp3"
     },
     {
      "name": "Test 06_Part 2_18.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_18.mp3"
     },
     {
      "name": "Test 06_Part 2_19.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_19.mp3"
     },
     {
      "name": "Test 06_Part 2_20.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_20.mp3"
     },
     {
      "name": "Test 06_Part 2_21.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_21.mp3"
     },
     {
      "name": "Test 06_Part 2_22.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_22.mp3"
     },
     {
      "name": "Test 06_Part 2_23.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_23.mp3"
     },
     {
      "name": "Test 06_Part 2_24.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_24.mp3"
     },
     {
      "name": "Test 06_Part 2_25.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_25.mp3"
     },
     {
      "name": "Test 06_Part 2_26.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_26.mp3"
     },
     {
      "name": "Test 06_Part 2_27.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_27.mp3"
     },
     {
      "name": "Test 06_Part 2_28.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_28.mp3"
     },
     {
      "name": "Test 06_Part 2_29.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_29.mp3"
     },
     {
      "name": "Test 06_Part 2_30.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_30.mp3"
     },
     {
      "name": "Test 06_Part 2_31.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%202_31.mp3"
     },
     {
      "name": "Test 06_Part 3_32-34.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_32-34.mp3"
     },
     {
      "name": "Test 06_Part 3_35-37.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_35-37.mp3"
     },
     {
      "name": "Test 06_Part 3_38-40.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_38-40.mp3"
     },
     {
      "name": "Test 06_Part 3_41-43.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_41-43.mp3"
     },
     {
      "name": "Test 06_Part 3_44-46.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_44-46.mp3"
     },
     {
      "name": "Test 06_Part 3_47-49.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_47-49.mp3"
     },
     {
      "name": "Test 06_Part 3_50-52.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_50-52.mp3"
     },
     {
      "name": "Test 06_Part 3_53-55.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_53-55.mp3"
     },
     {
      "name": "Test 06_Part 3_56-58.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_56-58.mp3"
     },
     {
      "name": "Test 06_Part 3_59-61.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_59-61.mp3"
     },
     {
      "name": "Test 06_Part 3_62-64.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_62-64.mp3"
     },
     {
      "name": "Test 06_Part 3_65-67.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_65-67.mp3"
     },
     {
      "name": "Test 06_Part 3_68-70.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%203_68-70.mp3"
     },
     {
      "name": "Test 06_Part 4_71-73.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_71-73.mp3"
     },
     {
      "name": "Test 06_Part 4_74-76.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_74-76.mp3"
     },
     {
      "name": "Test 06_Part 4_77-79.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_77-79.mp3"
     },
     {
      "name": "Test 06_Part 4_80-82.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_80-82.mp3"
     },
     {
      "name": "Test 06_Part 4_83-85.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_83-85.mp3"
     },
     {
      "name": "Test 06_Part 4_86-88.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_86-88.mp3"
     },
     {
      "name": "Test 06_Part 4_89-91.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_89-91.mp3"
     },
     {
      "name": "Test 06_Part 4_92-94.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_92-94.mp3"
     },
     {
      "name": "Test 06_Part 4_95-97.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_95-97.mp3"
     },
     {
      "name": "Test 06_Part 4_98-100.mp3",
-     "url": "/exams/test-06/Listening/Test%2006_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-06/Listening/Test%2006_Part%204_98-100.mp3"
     }
    ]
   },
@@ -1409,228 +1409,228 @@
    "listeningPdfName": "LC-TEST 7.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 7.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-07/Reading/RC-TEST%207.pdf",
-   "listeningPdfUrl": "/exams/test-07/Listening/LC-TEST%207.pdf",
-   "transcriptPdfUrl": "/exams/test-07/Listening/LC-TEST_SCRIPTS%207.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Reading/RC-TEST%207.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/LC-TEST%207.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/LC-TEST_SCRIPTS%207.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
    "readingExamUrl": null,
    "readingExamId": "0dde2e5077b75990",
    "audioFiles": [
     {
      "name": "Test 07_Part 1_01.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%201_01.mp3"
     },
     {
      "name": "Test 07_Part 1_02.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%201_02.mp3"
     },
     {
      "name": "Test 07_Part 1_03.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%201_03.mp3"
     },
     {
      "name": "Test 07_Part 1_04.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%201_04.mp3"
     },
     {
      "name": "Test 07_Part 1_05.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%201_05.mp3"
     },
     {
      "name": "Test 07_Part 1_06.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%201_06.mp3"
     },
     {
      "name": "Test 07_Part 2_07.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_07.mp3"
     },
     {
      "name": "Test 07_Part 2_08.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_08.mp3"
     },
     {
      "name": "Test 07_Part 2_09.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_09.mp3"
     },
     {
      "name": "Test 07_Part 2_10.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_10.mp3"
     },
     {
      "name": "Test 07_Part 2_11.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_11.mp3"
     },
     {
      "name": "Test 07_Part 2_12.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_12.mp3"
     },
     {
      "name": "Test 07_Part 2_13.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_13.mp3"
     },
     {
      "name": "Test 07_Part 2_14.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_14.mp3"
     },
     {
      "name": "Test 07_Part 2_15.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_15.mp3"
     },
     {
      "name": "Test 07_Part 2_16.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_16.mp3"
     },
     {
      "name": "Test 07_Part 2_17.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_17.mp3"
     },
     {
      "name": "Test 07_Part 2_18.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_18.mp3"
     },
     {
      "name": "Test 07_Part 2_19.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_19.mp3"
     },
     {
      "name": "Test 07_Part 2_20.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_20.mp3"
     },
     {
      "name": "Test 07_Part 2_21.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_21.mp3"
     },
     {
      "name": "Test 07_Part 2_22.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_22.mp3"
     },
     {
      "name": "Test 07_Part 2_23.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_23.mp3"
     },
     {
      "name": "Test 07_Part 2_24.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_24.mp3"
     },
     {
      "name": "Test 07_Part 2_25.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_25.mp3"
     },
     {
      "name": "Test 07_Part 2_26.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_26.mp3"
     },
     {
      "name": "Test 07_Part 2_27.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_27.mp3"
     },
     {
      "name": "Test 07_Part 2_28.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_28.mp3"
     },
     {
      "name": "Test 07_Part 2_29.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_29.mp3"
     },
     {
      "name": "Test 07_Part 2_30.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_30.mp3"
     },
     {
      "name": "Test 07_Part 2_31.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%202_31.mp3"
     },
     {
      "name": "Test 07_Part 3_32-34.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_32-34.mp3"
     },
     {
      "name": "Test 07_Part 3_35-37.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_35-37.mp3"
     },
     {
      "name": "Test 07_Part 3_38-40.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_38-40.mp3"
     },
     {
      "name": "Test 07_Part 3_41-43.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_41-43.mp3"
     },
     {
      "name": "Test 07_Part 3_44-46.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_44-46.mp3"
     },
     {
      "name": "Test 07_Part 3_47-49.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_47-49.mp3"
     },
     {
      "name": "Test 07_Part 3_50-52.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_50-52.mp3"
     },
     {
      "name": "Test 07_Part 3_53-55.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_53-55.mp3"
     },
     {
      "name": "Test 07_Part 3_56-58.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_56-58.mp3"
     },
     {
      "name": "Test 07_Part 3_59-61.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_59-61.mp3"
     },
     {
      "name": "Test 07_Part 3_62-64.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_62-64.mp3"
     },
     {
      "name": "Test 07_Part 3_65-67.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_65-67.mp3"
     },
     {
      "name": "Test 07_Part 3_68-70.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%203_68-70.mp3"
     },
     {
      "name": "Test 07_Part 4_71-73.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_71-73.mp3"
     },
     {
      "name": "Test 07_Part 4_74-76.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_74-76.mp3"
     },
     {
      "name": "Test 07_Part 4_77-79.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_77-79.mp3"
     },
     {
      "name": "Test 07_Part 4_80-82.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_80-82.mp3"
     },
     {
      "name": "Test 07_Part 4_83-85.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_83-85.mp3"
     },
     {
      "name": "Test 07_Part 4_86-88.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_86-88.mp3"
     },
     {
      "name": "Test 07_Part 4_89-91.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_89-91.mp3"
     },
     {
      "name": "Test 07_Part 4_92-94.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_92-94.mp3"
     },
     {
      "name": "Test 07_Part 4_95-97.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_95-97.mp3"
     },
     {
      "name": "Test 07_Part 4_98-100.mp3",
-     "url": "/exams/test-07/Listening/Test%2007_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/Test%2007_Part%204_98-100.mp3"
     }
    ]
   },
@@ -1642,228 +1642,228 @@
    "listeningPdfName": "LC-TEST 8.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 8.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-08/Reading/RC-TEST%208.pdf",
-   "listeningPdfUrl": "/exams/test-08/Listening/LC-TEST%208.pdf",
-   "transcriptPdfUrl": "/exams/test-08/Listening/LC-TEST_SCRIPTS%208.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Reading/RC-TEST%208.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/LC-TEST%208.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/LC-TEST_SCRIPTS%208.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
    "readingExamUrl": null,
    "readingExamId": "b66d76bdadbf1070",
    "audioFiles": [
     {
      "name": "Test 08_Part 1_01.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%201_01.mp3"
     },
     {
      "name": "Test 08_Part 1_02.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%201_02.mp3"
     },
     {
      "name": "Test 08_Part 1_03.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%201_03.mp3"
     },
     {
      "name": "Test 08_Part 1_04.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%201_04.mp3"
     },
     {
      "name": "Test 08_Part 1_05.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%201_05.mp3"
     },
     {
      "name": "Test 08_Part 1_06.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%201_06.mp3"
     },
     {
      "name": "Test 08_Part 2_07.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_07.mp3"
     },
     {
      "name": "Test 08_Part 2_08.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_08.mp3"
     },
     {
      "name": "Test 08_Part 2_09.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_09.mp3"
     },
     {
      "name": "Test 08_Part 2_10.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_10.mp3"
     },
     {
      "name": "Test 08_Part 2_11.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_11.mp3"
     },
     {
      "name": "Test 08_Part 2_12.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_12.mp3"
     },
     {
      "name": "Test 08_Part 2_13.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_13.mp3"
     },
     {
      "name": "Test 08_Part 2_14.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_14.mp3"
     },
     {
      "name": "Test 08_Part 2_15.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_15.mp3"
     },
     {
      "name": "Test 08_Part 2_16.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_16.mp3"
     },
     {
      "name": "Test 08_Part 2_17.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_17.mp3"
     },
     {
      "name": "Test 08_Part 2_18.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_18.mp3"
     },
     {
      "name": "Test 08_Part 2_19.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_19.mp3"
     },
     {
      "name": "Test 08_Part 2_20.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_20.mp3"
     },
     {
      "name": "Test 08_Part 2_21.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_21.mp3"
     },
     {
      "name": "Test 08_Part 2_22.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_22.mp3"
     },
     {
      "name": "Test 08_Part 2_23.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_23.mp3"
     },
     {
      "name": "Test 08_Part 2_24.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_24.mp3"
     },
     {
      "name": "Test 08_Part 2_25.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_25.mp3"
     },
     {
      "name": "Test 08_Part 2_26.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_26.mp3"
     },
     {
      "name": "Test 08_Part 2_27.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_27.mp3"
     },
     {
      "name": "Test 08_Part 2_28.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_28.mp3"
     },
     {
      "name": "Test 08_Part 2_29.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_29.mp3"
     },
     {
      "name": "Test 08_Part 2_30.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_30.mp3"
     },
     {
      "name": "Test 08_Part 2_31.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%202_31.mp3"
     },
     {
      "name": "Test 08_Part 3_32-34.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_32-34.mp3"
     },
     {
      "name": "Test 08_Part 3_35-37.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_35-37.mp3"
     },
     {
      "name": "Test 08_Part 3_38-40.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_38-40.mp3"
     },
     {
      "name": "Test 08_Part 3_41-43.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_41-43.mp3"
     },
     {
      "name": "Test 08_Part 3_44-46.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_44-46.mp3"
     },
     {
      "name": "Test 08_Part 3_47-49.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_47-49.mp3"
     },
     {
      "name": "Test 08_Part 3_50-52.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_50-52.mp3"
     },
     {
      "name": "Test 08_Part 3_53-55.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_53-55.mp3"
     },
     {
      "name": "Test 08_Part 3_56-58.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_56-58.mp3"
     },
     {
      "name": "Test 08_Part 3_59-61.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_59-61.mp3"
     },
     {
      "name": "Test 08_Part 3_62-64.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_62-64.mp3"
     },
     {
      "name": "Test 08_Part 3_65-67.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_65-67.mp3"
     },
     {
      "name": "Test 08_Part 3_68-70.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%203_68-70.mp3"
     },
     {
      "name": "Test 08_Part 4_71-73.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_71-73.mp3"
     },
     {
      "name": "Test 08_Part 4_74-76.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_74-76.mp3"
     },
     {
      "name": "Test 08_Part 4_77-79.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_77-79.mp3"
     },
     {
      "name": "Test 08_Part 4_80-82.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_80-82.mp3"
     },
     {
      "name": "Test 08_Part 4_84-85.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_84-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_84-85.mp3"
     },
     {
      "name": "Test 08_Part 4_86-88.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_86-88.mp3"
     },
     {
      "name": "Test 08_Part 4_89-91.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_89-91.mp3"
     },
     {
      "name": "Test 08_Part 4_92-94.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_92-94.mp3"
     },
     {
      "name": "Test 08_Part 4_95-97.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_95-97.mp3"
     },
     {
      "name": "Test 08_Part 4_98-100.mp3",
-     "url": "/exams/test-08/Listening/Test%2008_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/Test%2008_Part%204_98-100.mp3"
     }
    ]
   },
@@ -1875,228 +1875,228 @@
    "listeningPdfName": "LC-TEST 9.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 9.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-09/Reading/RC-TEST%209.pdf",
-   "listeningPdfUrl": "/exams/test-09/Listening/LC-TEST%209.pdf",
-   "transcriptPdfUrl": "/exams/test-09/Listening/LC-TEST_SCRIPTS%209.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Reading/RC-TEST%209.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/LC-TEST%209.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/LC-TEST_SCRIPTS%209.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
    "readingExamUrl": null,
    "readingExamId": "a52e80df7ee93c3c",
    "audioFiles": [
     {
      "name": "Test 09_Part 1_01.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%201_01.mp3"
     },
     {
      "name": "Test 09_Part 1_02.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%201_02.mp3"
     },
     {
      "name": "Test 09_Part 1_03.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%201_03.mp3"
     },
     {
      "name": "Test 09_Part 1_04.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%201_04.mp3"
     },
     {
      "name": "Test 09_Part 1_05.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%201_05.mp3"
     },
     {
      "name": "Test 09_Part 1_06.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%201_06.mp3"
     },
     {
      "name": "Test 09_Part 2_07.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_07.mp3"
     },
     {
      "name": "Test 09_Part 2_08.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_08.mp3"
     },
     {
      "name": "Test 09_Part 2_09.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_09.mp3"
     },
     {
      "name": "Test 09_Part 2_10.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_10.mp3"
     },
     {
      "name": "Test 09_Part 2_11.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_11.mp3"
     },
     {
      "name": "Test 09_Part 2_12.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_12.mp3"
     },
     {
      "name": "Test 09_Part 2_13.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_13.mp3"
     },
     {
      "name": "Test 09_Part 2_14.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_14.mp3"
     },
     {
      "name": "Test 09_Part 2_15.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_15.mp3"
     },
     {
      "name": "Test 09_Part 2_16.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_16.mp3"
     },
     {
      "name": "Test 09_Part 2_17.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_17.mp3"
     },
     {
      "name": "Test 09_Part 2_18.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_18.mp3"
     },
     {
      "name": "Test 09_Part 2_19.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_19.mp3"
     },
     {
      "name": "Test 09_Part 2_20.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_20.mp3"
     },
     {
      "name": "Test 09_Part 2_21.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_21.mp3"
     },
     {
      "name": "Test 09_Part 2_22.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_22.mp3"
     },
     {
      "name": "Test 09_Part 2_23.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_23.mp3"
     },
     {
      "name": "Test 09_Part 2_24.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_24.mp3"
     },
     {
      "name": "Test 09_Part 2_25.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_25.mp3"
     },
     {
      "name": "Test 09_Part 2_26.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_26.mp3"
     },
     {
      "name": "Test 09_Part 2_27.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_27.mp3"
     },
     {
      "name": "Test 09_Part 2_28.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_28.mp3"
     },
     {
      "name": "Test 09_Part 2_29.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_29.mp3"
     },
     {
      "name": "Test 09_Part 2_30.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_30.mp3"
     },
     {
      "name": "Test 09_Part 2_31.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%202_31.mp3"
     },
     {
      "name": "Test 09_Part 3_32-34.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_32-34.mp3"
     },
     {
      "name": "Test 09_Part 3_35-37.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_35-37.mp3"
     },
     {
      "name": "Test 09_Part 3_38-40.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_38-40.mp3"
     },
     {
      "name": "Test 09_Part 3_41-43.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_41-43.mp3"
     },
     {
      "name": "Test 09_Part 3_44-46.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_44-46.mp3"
     },
     {
      "name": "Test 09_Part 3_47-49.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_47-49.mp3"
     },
     {
      "name": "Test 09_Part 3_50-52.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_50-52.mp3"
     },
     {
      "name": "Test 09_Part 3_53-55.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_53-55.mp3"
     },
     {
      "name": "Test 09_Part 3_56-58.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_56-58.mp3"
     },
     {
      "name": "Test 09_Part 3_59-61.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_59-61.mp3"
     },
     {
      "name": "Test 09_Part 3_62-64.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_62-64.mp3"
     },
     {
      "name": "Test 09_Part 3_65-67.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_65-67.mp3"
     },
     {
      "name": "Test 09_Part 3_68-70.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%203_68-70.mp3"
     },
     {
      "name": "Test 09_Part 4_71-73.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_71-73.mp3"
     },
     {
      "name": "Test 09_Part 4_74-76.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_74-76.mp3"
     },
     {
      "name": "Test 09_Part 4_77-79.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_77-79.mp3"
     },
     {
      "name": "Test 09_Part 4_80-82.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_80-82.mp3"
     },
     {
      "name": "Test 09_Part 4_83-85.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_83-85.mp3"
     },
     {
      "name": "Test 09_Part 4_86-88.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_86-88.mp3"
     },
     {
      "name": "Test 09_Part 4_89-91.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_89-91.mp3"
     },
     {
      "name": "Test 09_Part 4_92-94.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_92-94.mp3"
     },
     {
      "name": "Test 09_Part 4_95-97.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_95-97.mp3"
     },
     {
      "name": "Test 09_Part 4_98-100.mp3",
-     "url": "/exams/test-09/Listening/Test%2009_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/Test%2009_Part%204_98-100.mp3"
     }
    ]
   },
@@ -2108,228 +2108,228 @@
    "listeningPdfName": "LC-TEST 10.pdf",
    "transcriptPdfName": "LC-TEST_SCRIPTS 10.pdf",
    "answerKeyPdfName": "ANSWER KEY [LISTENING].pdf",
-   "readingPdfUrl": "/exams/test-10/Reading/RC-TEST%2010.pdf",
-   "listeningPdfUrl": "/exams/test-10/Listening/LC-TEST%2010.pdf",
-   "transcriptPdfUrl": "/exams/test-10/Listening/LC-TEST_SCRIPTS%2010.pdf",
-   "answerKeyPdfUrl": "/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
+   "readingPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Reading/RC-TEST%2010.pdf",
+   "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/LC-TEST%2010.pdf",
+   "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/LC-TEST_SCRIPTS%2010.pdf",
+   "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
    "readingExamUrl": null,
    "readingExamId": "7a9896f2cbfa7b41",
    "audioFiles": [
     {
      "name": "Test 10_Part 1_01.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%201_01.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%201_01.mp3"
     },
     {
      "name": "Test 10_Part 1_02.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%201_02.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%201_02.mp3"
     },
     {
      "name": "Test 10_Part 1_03.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%201_03.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%201_03.mp3"
     },
     {
      "name": "Test 10_Part 1_04.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%201_04.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%201_04.mp3"
     },
     {
      "name": "Test 10_Part 1_05.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%201_05.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%201_05.mp3"
     },
     {
      "name": "Test 10_Part 1_06.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%201_06.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%201_06.mp3"
     },
     {
      "name": "Test 10_Part 2_07.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_07.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_07.mp3"
     },
     {
      "name": "Test 10_Part 2_08.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_08.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_08.mp3"
     },
     {
      "name": "Test 10_Part 2_09.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_09.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_09.mp3"
     },
     {
      "name": "Test 10_Part 2_10.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_10.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_10.mp3"
     },
     {
      "name": "Test 10_Part 2_11.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_11.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_11.mp3"
     },
     {
      "name": "Test 10_Part 2_12.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_12.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_12.mp3"
     },
     {
      "name": "Test 10_Part 2_13.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_13.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_13.mp3"
     },
     {
      "name": "Test 10_Part 2_14.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_14.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_14.mp3"
     },
     {
      "name": "Test 10_Part 2_15.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_15.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_15.mp3"
     },
     {
      "name": "Test 10_Part 2_16.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_16.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_16.mp3"
     },
     {
      "name": "Test 10_Part 2_17.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_17.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_17.mp3"
     },
     {
      "name": "Test 10_Part 2_18.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_18.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_18.mp3"
     },
     {
      "name": "Test 10_Part 2_19.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_19.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_19.mp3"
     },
     {
      "name": "Test 10_Part 2_20.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_20.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_20.mp3"
     },
     {
      "name": "Test 10_Part 2_21.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_21.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_21.mp3"
     },
     {
      "name": "Test 10_Part 2_22.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_22.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_22.mp3"
     },
     {
      "name": "Test 10_Part 2_23.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_23.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_23.mp3"
     },
     {
      "name": "Test 10_Part 2_24.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_24.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_24.mp3"
     },
     {
      "name": "Test 10_Part 2_25.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_25.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_25.mp3"
     },
     {
      "name": "Test 10_Part 2_26.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_26.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_26.mp3"
     },
     {
      "name": "Test 10_Part 2_27.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_27.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_27.mp3"
     },
     {
      "name": "Test 10_Part 2_28.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_28.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_28.mp3"
     },
     {
      "name": "Test 10_Part 2_29.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_29.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_29.mp3"
     },
     {
      "name": "Test 10_Part 2_30.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_30.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_30.mp3"
     },
     {
      "name": "Test 10_Part 2_31.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%202_31.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%202_31.mp3"
     },
     {
      "name": "Test 10_Part 3_32-34.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_32-34.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_32-34.mp3"
     },
     {
      "name": "Test 10_Part 3_35-37.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_35-37.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_35-37.mp3"
     },
     {
      "name": "Test 10_Part 3_38-40.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_38-40.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_38-40.mp3"
     },
     {
      "name": "Test 10_Part 3_41-43.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_41-43.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_41-43.mp3"
     },
     {
      "name": "Test 10_Part 3_44-46.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_44-46.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_44-46.mp3"
     },
     {
      "name": "Test 10_Part 3_47-49.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_47-49.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_47-49.mp3"
     },
     {
      "name": "Test 10_Part 3_50-52.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_50-52.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_50-52.mp3"
     },
     {
      "name": "Test 10_Part 3_53-55.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_53-55.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_53-55.mp3"
     },
     {
      "name": "Test 10_Part 3_56-58.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_56-58.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_56-58.mp3"
     },
     {
      "name": "Test 10_Part 3_59-61.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_59-61.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_59-61.mp3"
     },
     {
      "name": "Test 10_Part 3_62-64.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_62-64.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_62-64.mp3"
     },
     {
      "name": "Test 10_Part 3_65-67.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_65-67.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_65-67.mp3"
     },
     {
      "name": "Test 10_Part 3_68-70.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%203_68-70.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%203_68-70.mp3"
     },
     {
      "name": "Test 10_Part 4_71-73.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_71-73.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_71-73.mp3"
     },
     {
      "name": "Test 10_Part 4_74-76.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_74-76.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_74-76.mp3"
     },
     {
      "name": "Test 10_Part 4_77-79.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_77-79.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_77-79.mp3"
     },
     {
      "name": "Test 10_Part 4_80-82.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_80-82.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_80-82.mp3"
     },
     {
      "name": "Test 10_Part 4_83-85.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_83-85.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_83-85.mp3"
     },
     {
      "name": "Test 10_Part 4_86-88.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_86-88.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_86-88.mp3"
     },
     {
      "name": "Test 10_Part 4_89-91.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_89-91.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_89-91.mp3"
     },
     {
      "name": "Test 10_Part 4_92-94.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_92-94.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_92-94.mp3"
     },
     {
      "name": "Test 10_Part 4_95-97.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_95-97.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_95-97.mp3"
     },
     {
      "name": "Test 10_Part 4_98-100.mp3",
-     "url": "/exams/test-10/Listening/Test%2010_Part%204_98-100.mp3"
+     "url": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/Test%2010_Part%204_98-100.mp3"
     }
    ]
   }
