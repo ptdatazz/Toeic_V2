@@ -98,7 +98,8 @@ select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border
 .transcript-status{color:var(--mute);font-size:13px}
 @media(max-width:520px){.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1120px){.wrap{grid-template-columns:190px minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.9fr);grid-template-areas:"nav player" "pdf pdf" "quiz quiz"}}
-@media(max-width:740px){.wrap{display:flex;flex-direction:column;gap:16px;padding:12px}.card,.question-image-frame,.quiz,.question-nav{width:100%}.question-nav{max-height:260px;flex:none}.question-image{max-height:70vh}}
+@media(max-width:740px){.wrap{display:flex;flex-direction:column;gap:12px;padding:10px;overflow-y:auto}.card,.question-image-frame,.quiz,.question-nav{width:100%}.card{order:1}.question-image-frame{order:2}.quiz{order:3}.question-nav{order:4;max-height:240px;flex:none}.question-image{max-height:60vh}}
+@media(max-width:640px){.study-switcher{flex-wrap:wrap;padding:8px 10px;gap:6px}.study-brand{display:none}.study-switcher button{padding:7px 10px;font-size:13px}#nav-listening,#nav-reading{flex:1}#nav-home{order:2;margin-left:auto}#study-progress{order:3;flex-basis:100%;flex:none}}
 </style>
 </head>
 <body>

@@ -214,3 +214,46 @@ select {
 .sum-wrong .chip { padding: 5px 10px; }
 table.parts { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
 table.parts td, table.parts th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+
+/* ================= Điện thoại / máy tính bảng =================
+   Reading: một cột theo thứ tự Câu hỏi → Đoạn văn → Bảng số câu,
+   thanh trên cùng gọn vừa màn hình, không tràn/cắt cột. */
+@media (max-width: 900px) {
+  .topbar { gap: 6px; padding: 8px 10px; }
+  .brand { font-size: 14px; margin-right: 2px; }
+  .study-nav { gap: 4px; flex: 1 1 210px; min-width: 0; }
+  .study-nav button { padding: 6px 10px; font-size: 13px; }
+  .study-nav .hint { flex-basis: 100%; margin: 2px 0 0; max-width: none; font-size: 11px; }
+  .spacer { display: none; }
+  #btnHome { margin-left: auto; padding: 6px 10px; font-size: 13px; }
+  .timer { gap: 4px; margin-right: 0; }
+  #timerText { font-size: 15px; min-width: 52px; }
+  .topbar button { padding: 6px 10px; font-size: 13px; }
+  .statusbar { flex-wrap: wrap; gap: 6px; padding: 6px 10px; font-size: 12px; }
+  .progress { width: 150px; }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto;
+    overflow-y: auto;
+    padding: 0 10px 12px;
+    gap: 10px;
+  }
+  .layout.no-passage { grid-template-columns: minmax(0, 1fr) !important; }
+  .question-pane { grid-row: 1; padding: 14px; }
+  .passage-pane { grid-row: 2; max-height: 46vh; }
+  .sidebar { grid-row: 3; max-height: 240px; padding: 8px; }
+  .sidebar .grid { grid-template-columns: repeat(6, 1fr); }
+  .sidebar .chip { padding: 8px 0; font-size: 13px; }
+  .passage { font-size: 15px; padding: 12px 14px; }
+  .q-stem { font-size: 16px; }
+  .choice { font-size: 15px; padding: 11px 12px; }
+  .actions button { min-height: 40px; }
+}
+@media (max-width: 560px) {
+  .brand { display: none; }
+  .study-nav { flex: 1 1 170px; }
+  .sidebar .grid { grid-template-columns: repeat(5, 1fr); }
+  .home-view { padding: 22px 14px; place-items: start center; }
+  .home-content h1 { font-size: 25px; }
+  .recent-heading h2 { font-size: 15px; }
+}
