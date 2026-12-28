@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T12:23:46.614Z",
+ "generatedAt": "2026-12-28T13:49:10.259Z",
  "bucket": "toeic-exams",
  "tests": [
   {
@@ -481,7 +481,7 @@
    "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/LC-TEST%203.pdf",
    "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-03/Listening/LC-TEST_SCRIPTS%203.pdf",
    "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-03/reading.json",
    "readingExamId": "3cadd7aeb16185bc",
    "audioFiles": [
     {
@@ -1413,7 +1413,7 @@
    "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/LC-TEST%207.pdf",
    "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-07/Listening/LC-TEST_SCRIPTS%207.pdf",
    "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-07/reading.json",
    "readingExamId": "0dde2e5077b75990",
    "audioFiles": [
     {
@@ -1646,7 +1646,7 @@
    "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/LC-TEST%208.pdf",
    "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-08/Listening/LC-TEST_SCRIPTS%208.pdf",
    "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-08/reading.json",
    "readingExamId": "b66d76bdadbf1070",
    "audioFiles": [
     {
@@ -1879,7 +1879,7 @@
    "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/LC-TEST%209.pdf",
    "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-09/Listening/LC-TEST_SCRIPTS%209.pdf",
    "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-09/reading.json",
    "readingExamId": "a52e80df7ee93c3c",
    "audioFiles": [
     {
@@ -2112,7 +2112,7 @@
    "listeningPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/LC-TEST%2010.pdf",
    "transcriptPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-10/Listening/LC-TEST_SCRIPTS%2010.pdf",
    "answerKeyPdfUrl": "https://ptdatazz.github.io/toeic-exams/exams/shared/ANSWER%20KEY%20%5BLISTENING%5D.pdf",
-   "readingExamUrl": null,
+   "readingExamUrl": "https://ptdatazz.github.io/toeic-exams/exams/test-10/reading.json",
    "readingExamId": "7a9896f2cbfa7b41",
    "audioFiles": [
     {
