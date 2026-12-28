@@ -653,6 +653,13 @@ body {
     radial-gradient(900px 480px at 88% -12%, rgba(37, 99, 235, 0.14), rgba(37, 99, 235, 0) 60%),
     radial-gradient(760px 460px at -12% 112%, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0) 55%),
     linear-gradient(180deg, #f2f6fb 0%, #e9eff7 100%);
+  /* flex-start thay space-between: tron trang khong lam mat noi dung khi cuon */
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+@media screen and (min-width: 900px) {
+  .home-main > div:last-child { margin-top: auto; }
+  .home-layout .home-sidebar { justify-content: flex-start !important; gap: 18px; }
 }
 
 /* Sidebar: navy sâu + viền sáng trong, thẻ kính mờ */
@@ -692,7 +699,7 @@ body {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
   border-radius: 22px !important;
-  padding: 22px 26px !important;
+  padding: 16px 20px !important;
   box-shadow: 0 12px 32px rgba(15, 30, 61, 0.08) !important;
 }
 .greeting-card::before {
@@ -735,9 +742,9 @@ body {
   border: 1px solid #e2e8f0 !important;
   border-radius: 22px !important;
   background: #ffffff;
-  padding: 18px 20px !important;
+  padding: 12px 16px !important;
   box-shadow: 0 12px 32px rgba(15, 30, 61, 0.07) !important;
-  gap: 12px !important;
+  gap: 10px !important;
 }
 .study-dashboard-heading h2 {
   color: #0f1e3d !important;
@@ -745,8 +752,8 @@ body {
   letter-spacing: -0.01em;
 }
 .study-due-count {
-  min-width: 44px;
-  height: 44px;
+  min-width: 38px;
+  height: 38px;
   padding: 0 10px;
   display: grid;
   place-items: center;
@@ -796,7 +803,7 @@ body {
   border: 1px solid #e2e8f0 !important;
   border-radius: 22px !important;
   box-shadow: 0 8px 22px rgba(15, 30, 61, 0.07) !important;
-  min-height: 140px;
+  min-height: 104px;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .mode-btn:hover {
@@ -810,13 +817,13 @@ body {
   display: none !important;
 }
 .mode-btn .mode-icon-3d {
-  width: 70px;
-  height: 70px;
+  width: 56px;
+  height: 56px;
   display: grid;
   place-items: center;
-  margin: 0 auto 10px;
+  margin: 0 auto 8px;
   border-radius: 50%;
-  font-size: 34px;
+  font-size: 28px;
   filter: none;
   transform: none;
 }
@@ -914,6 +921,48 @@ body {
     width: 52px;
     height: 52px;
     font-size: 26px;
+  }
+}
+
+/* Cửa sổ desktop thấp (màn 1080p scale 100% trừ thanh trình duyệt ~900px):
+   nén chiều cao để vừa một màn hình, không cắt hàng thẻ dưới cùng */
+@media screen and (min-width: 900px) and (max-height: 1020px) {
+  .home-main {
+    gap: 8px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  .greeting-card {
+    padding: 12px 18px !important;
+  }
+  .greeting-card h1 {
+    font-size: 24px !important;
+  }
+  .kpi-bar-desktop {
+    padding: 8px 14px !important;
+  }
+  .study-dashboard-card {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+  .study-smart-cta,
+  .study-topic-btn,
+  .study-trainer-btn {
+    padding: 9px 14px !important;
+  }
+  .notebook-shortcut-card {
+    padding: 9px 10px !important;
+  }
+  .mode-btn {
+    min-height: 92px;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  .mode-btn .mode-icon-3d {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    margin-bottom: 6px;
   }
 }
 
