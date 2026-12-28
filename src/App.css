@@ -652,7 +652,7 @@ body {
   /* Nền mặc định (ảnh núi ở khung ngoài, phủ kín cover) hiện qua lớp phủ trắng
      mờ này: ảnh rõ ở khoảng trống giữa các thẻ, chữ trên thẻ vẫn đọc tốt.
      Người dùng tự đặt ảnh nền sẽ thay luôn khung ngoài bên dưới lớp phủ. */
-  background: linear-gradient(180deg, rgba(241, 245, 250, 0.52), rgba(233, 238, 246, 0.64));
+  background: linear-gradient(180deg, rgba(241, 245, 250, 0.16), rgba(233, 238, 246, 0.26));
   /* flex-start thay space-between: tron trang khong lam mat noi dung khi cuon */
   justify-content: flex-start !important;
   gap: 10px !important;
