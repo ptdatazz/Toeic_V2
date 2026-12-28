@@ -10325,7 +10325,7 @@ return (
       height: "100vh", 
       width: "100vw", 
       overflow: "hidden", 
-      background: backgroundImage ? `url(${backgroundImage})` : "url(/bg-mountain.png)",
+      background: backgroundImage ? `url(${backgroundImage})` : "url(/background.jpg)",
       backgroundSize: "cover",
       backgroundPosition: "center",
       backgroundAttachment: "fixed",
