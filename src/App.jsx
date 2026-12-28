@@ -10528,6 +10528,34 @@ return (
                   <span>Hồ sơ</span>
                 </button>
 
+                <button
+                  onClick={() => {
+                    playSound("click");
+                    setShowProfileMenu(false);
+                    try { sessionStorage.setItem('toeic-open-trainer-settings', '1'); } catch { /* bo nho khong kha dung */ }
+                    setScreen("trainer");
+                  }}
+                  style={{
+                    width: "100%",
+                    padding: "12px 16px",
+                    textAlign: "left",
+                    backgroundColor: "transparent",
+                    border: "none",
+                    cursor: "pointer",
+                    fontSize: "14px",
+                    color: "#333",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    transition: "background 0.2s"
+                  }}
+                  onMouseEnter={e => e.currentTarget.style.backgroundColor = "#f5f7fa"}
+                  onMouseLeave={e => e.currentTarget.style.backgroundColor = "transparent"}
+                >
+                  <span style={{ fontSize: "16px", width: "24px", textAlign: "center" }}>⚙️</span>
+                  <span>Cài đặt</span>
+                </button>
+
                 <button 
                   onClick={() => { 
                     playSound("click"); 
@@ -10782,6 +10810,34 @@ return (
                         >
                           <span style={{ fontSize: "16px", width: "22px", textAlign: "center" }}>👤</span>
                           <span>Hồ sơ</span>
+                        </button>
+
+                        <button
+                          onClick={() => {
+                            playSound("click");
+                            setShowProfileMenu(false);
+                            try { sessionStorage.setItem('toeic-open-trainer-settings', '1'); } catch { /* bo nho khong kha dung */ }
+                            setScreen("trainer");
+                          }}
+                          style={{
+                            width: "100%",
+                            padding: "12px",
+                            textAlign: "left",
+                            backgroundColor: "transparent",
+                            border: "none",
+                            cursor: "pointer",
+                            fontSize: "13px",
+                            color: "#333",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "10px",
+                            transition: "background 0.2s"
+                          }}
+                          onMouseOver={e => e.currentTarget.style.backgroundColor = "#f5f7fa"}
+                          onMouseOut={e => e.currentTarget.style.backgroundColor = "transparent"}
+                        >
+                          <span style={{ fontSize: "16px", width: "22px", textAlign: "center" }}>⚙️</span>
+                          <span>Cài đặt</span>
                         </button>
 
                         <button 

@@ -48,7 +48,11 @@
   const clear = (node) => {
     while (node.firstChild) node.removeChild(node.firstChild);
   };
-  const openDialog = (dlg) => (dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''));
+  const openDialog = (dlg) => {
+    if (dlg.open) return;
+    if (dlg.showModal) dlg.showModal();
+    else dlg.setAttribute('open', '');
+  };
   const closeDialog = (dlg) => (dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   const anyDialogOpen = () => document.querySelector('dialog[open]') != null;
 
@@ -479,7 +483,7 @@
 
   function setBusy(b) {
     state.busy = b;
-    for (const id of ['btnOpenFolder', 'btnOpenPdf', 'btnSavedExams', 'btnReextract', 'btnSettings']) $(id).disabled = b || (id === 'btnReextract' && !state.pdfPath);
+    for (const id of ['btnOpenFolder', 'btnOpenPdf', 'btnSavedExams', 'btnReextract']) $(id).disabled = b || (id === 'btnReextract' && !state.pdfPath);
   }
 
   function studyProgressText(status) {
@@ -929,14 +933,16 @@
   function init() {
     $('btnHome').addEventListener('click', goHome);
     // Shell (shell.html) yeu cau ve man hinh chon de khi bam "Chọn đề khác" o Listening
+    // Web chinh gui 'toeic-master:open-settings' khi bam muc Cai dat o menu tai khoan
     window.addEventListener('message', (e) => {
-      if (e.origin === window.location.origin && e.data?.type === 'toeic-trainer:go-home') goHome();
+      if (e.origin !== window.location.origin) return;
+      if (e.data?.type === 'toeic-trainer:go-home') goHome();
+      else if (e.data?.type === 'toeic-master:open-settings') openSettings();
     });
     $('btnOpenFolder').addEventListener('click', openStudyFolder);
     $('homeOpenFolder').addEventListener('click', openStudyFolder);
     $('homeOpenPdf').addEventListener('click', () => openPdf(false));
     $('homeSavedExams').addEventListener('click', openSavedExams);
-    $('homeSettings').addEventListener('click', openSettings);
     $('navListening').addEventListener('click', switchToListening);
     $('navReading').addEventListener('click', async () => {
       try {
@@ -951,7 +957,6 @@
       if (state.pdfPath && confirm('Trích xuất lại bằng Gemini sẽ tốn lượt gọi API. Tiến độ làm bài hiện có vẫn được giữ. Tiếp tục?')) openPdf(true);
     });
     $('btnResetExam').addEventListener('click', resetExam);
-    $('btnSettings').addEventListener('click', openSettings);
     $('btnSummary').addEventListener('click', summary);
     $('btnPrev').addEventListener('click', () => showQuestion(state.idx - 1));
     $('btnNext').addEventListener('click', () => showQuestion(state.idx + 1));
@@ -984,6 +989,13 @@
     });
 
     drawTimer();
+    // Vuot tu web chinh: muc "Cai dat" o menu tai khoan dat co nay roi chuyen sang Trainer
+    try {
+      if (sessionStorage.getItem('toeic-open-trainer-settings') === '1') {
+        sessionStorage.removeItem('toeic-open-trainer-settings');
+        openSettings();
+      }
+    } catch { /* book nho khong kha dung */ }
     renderSidebar();
     window.api
       .getConfig()
