@@ -975,7 +975,8 @@
           activeListeningVirtualPath = inspection.listeningEntry.virtualPath;
         }
         // Noi tiep trich xuat Reading neu trang truoc chua xong (chunk da checkpoint trong IndexedDB)
-        if (!exam && saved.readingPdfPath && !window.__trainerResumeStarted) {
+        var resumeExtraction = function () {
+          if (exam || !saved.readingPdfPath || window.__trainerResumeStarted) return;
           window.__trainerResumeStarted = true;
           loadPdfByVirtualPath(saved.readingPdfPath, false).then(function (res) {
             if (activeStudy && activeStudy.folder === saved.folder) {
@@ -985,6 +986,18 @@
           }).catch(function (e) {
             if (activeStudy && activeStudy.folder === saved.folder) {
               activeStudy.reading = { status: 'failed', error: String((e && e.message) || e) };
+            }
+          });
+        };
+        if (!exam && saved.readingPdfPath) {
+          // Phien khoi phuc (reload/mo lai shell) chua qua createBundledFolder nen chua seed
+          // reading.json tu manifest: thu seed truoc, chi trich xuat Gemini khi khong co san.
+          seedBundledReadingByFolderId(saved.folder).then(function (seeded) {
+            if (seeded && activeStudy && activeStudy.folder === saved.folder) {
+              activeStudy.reading = { status: 'ready', error: null, cached: true, title: seeded.title || saved.readingTitle, id: seeded.id };
+              persistStudy();
+            } else {
+              resumeExtraction();
             }
           });
         }
@@ -2484,6 +2497,30 @@ function getListeningGroupImage(startQuestion) {
         .catch(function (e) { examsManifestPromise = null; throw e; });
     }
     return examsManifestPromise;
+  }
+
+  // Seed reading.json (da trich xuat san tren host) vao IndexedDB theo folderId dang
+  // 'bundled:test-XX'. Dung cho restoreStudy() khi phien hoc duoc khoi phuc ma chua qua
+  // createBundledFolder(). Tra ve exam neu seed/cache thanh cong, null neu khong co san.
+  function seedBundledReadingByFolderId(folderId) {
+    if (!folderId || folderId.indexOf('bundled:') !== 0) return Promise.resolve(null);
+    var testId = folderId.slice('bundled:'.length);
+    return loadExamsManifest().then(function (m) {
+      var test = (m.tests || []).find(function (t) { return t.id === testId; });
+      if (!test || !test.readingExamUrl || !test.readingExamId) return null;
+      return idbGet('exams', test.readingExamId).then(function (cached) {
+        if (cached) return cached;
+        return fetch(test.readingExamUrl).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (exam) {
+          exam.id = test.readingExamId;
+          exam.solutionPromptVersion = 1;
+          if (!exam.title) exam.title = test.readingPdfName || test.title;
+          return idbSet('exams', test.readingExamId, exam).then(function () { return exam; });
+        });
+      });
+    }).catch(function () { return null; });
   }
 
   function createBundledFolder(test) {
