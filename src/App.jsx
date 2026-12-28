@@ -10325,10 +10325,11 @@ return (
       height: "100vh", 
       width: "100vw", 
       overflow: "hidden", 
-      background: backgroundImage ? `url(${backgroundImage})` : "linear-gradient(135deg, #f5f7fa 0%, #e8edf5 100%)",
+      background: backgroundImage ? `url(${backgroundImage})` : "url(/bg-mountain.png)",
       backgroundSize: "cover",
       backgroundPosition: "center",
       backgroundAttachment: "fixed",
+      backgroundRepeat: "no-repeat",
       fontFamily: "inherit",
       position: "relative"
     }}
