@@ -658,8 +658,23 @@ body {
   gap: 10px !important;
 }
 @media screen and (min-width: 900px) {
-  .home-main > div:last-child { margin-top: auto; }
-  .home-layout .home-sidebar { justify-content: flex-start !important; gap: 18px; }
+  /* Chia deu khoang trong thua vao giua cac khoi (margin-top:auto tu co ve 0
+     khi man hinh thap va trang phai cuon) -> can doi, khong cat noi dung */
+  .home-main > .kpi-bar-desktop,
+  .home-main > .study-dashboard-card,
+  .home-main > .notebook-shortcut-grid,
+  .home-main > div:last-child {
+    margin-top: auto;
+  }
+  .home-layout .home-sidebar {
+    justify-content: flex-start !important;
+    gap: 0;
+  }
+  .home-layout .sidebar-account,
+  .home-layout .sidebar-clock,
+  .home-layout .sidebar-music {
+    margin-top: auto;
+  }
 }
 
 /* Sidebar: navy sâu + viền sáng trong, thẻ kính mờ */
@@ -803,7 +818,7 @@ body {
   border: 1px solid #e2e8f0 !important;
   border-radius: 22px !important;
   box-shadow: 0 8px 22px rgba(15, 30, 61, 0.07) !important;
-  min-height: 104px;
+  min-height: 112px;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .mode-btn:hover {
