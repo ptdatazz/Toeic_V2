@@ -637,3 +637,296 @@ h1, h2, h3, p, span, div {
   background: rgba(255,255,255,0.18);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
 }
+
+/* ============================================================
+   🎨 HOME REDESIGN 2026 — desktop + điện thoại
+   Lớp thiết kế mới cho màn hình trang chủ. Chỉnh thị giác:
+   nền slate mềm, sidebar navy kính mờ, thẻ bo tròn bóng đổ
+   hiện đại, nút chế độ dạng thẻ trắng. Không đụng logic.
+   ============================================================ */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.home-main {
+  background:
+    radial-gradient(900px 480px at 88% -12%, rgba(37, 99, 235, 0.14), rgba(37, 99, 235, 0) 60%),
+    radial-gradient(760px 460px at -12% 112%, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0) 55%),
+    linear-gradient(180deg, #f2f6fb 0%, #e9eff7 100%);
+}
+
+/* Sidebar: navy sâu + viền sáng trong, thẻ kính mờ */
+.home-layout .home-sidebar {
+  background: linear-gradient(180deg, #0a1730 0%, #12265c 52%, #1d4ed8 135%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.09), 14px 0 36px rgba(15, 30, 61, 0.18);
+}
+.home-layout .sidebar-brand > div:first-child {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+.home-layout .sidebar-account {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px !important;
+  backdrop-filter: blur(10px);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.home-layout .sidebar-account:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  transform: translateY(-1px);
+}
+.home-layout .sidebar-clock,
+.home-layout .sidebar-music {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px !important;
+  backdrop-filter: blur(10px);
+}
+.home-layout .sidebar-music select {
+  border-radius: 10px;
+}
+
+/* Thẻ chào: trắng, viền nhấn gradient bên trái, vòng trang trí góc phải */
+.greeting-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 22px !important;
+  padding: 22px 26px !important;
+  box-shadow: 0 12px 32px rgba(15, 30, 61, 0.08) !important;
+}
+.greeting-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #f97316, #2563eb);
+}
+.greeting-card::after {
+  content: "";
+  position: absolute;
+  top: -52px; right: -34px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  border: 26px solid rgba(37, 99, 235, 0.08);
+  pointer-events: none;
+}
+.greeting-card h1 {
+  color: #0f1e3d !important;
+  letter-spacing: -0.02em;
+}
+.greeting-card p {
+  color: #64748b !important;
+}
+
+/* KPI Kỷ Luật Thép */
+.kpi-bar-desktop {
+  border-radius: 20px !important;
+  border: 1px solid #fed7aa !important;
+  box-shadow: 0 10px 26px rgba(234, 88, 12, 0.14) !important;
+}
+.kpi-bar-desktop .kpi-badge {
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+
+/* Thẻ tổng ôn tập */
+.study-dashboard-card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 22px !important;
+  background: #ffffff;
+  padding: 18px 20px !important;
+  box-shadow: 0 12px 32px rgba(15, 30, 61, 0.07) !important;
+  gap: 12px !important;
+}
+.study-dashboard-heading h2 {
+  color: #0f1e3d !important;
+  font-size: 17px !important;
+  letter-spacing: -0.01em;
+}
+.study-due-count {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff !important;
+  font-size: 20px !important;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
+}
+.study-smart-cta,
+.study-topic-btn,
+.study-trainer-btn {
+  border-radius: 16px !important;
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+.study-smart-cta:hover:not(:disabled),
+.study-topic-btn:hover,
+.study-trainer-btn:hover {
+  transform: translateY(-2px);
+}
+.study-smart-cta:active:not(:disabled),
+.study-topic-btn:active,
+.study-trainer-btn:active {
+  transform: translateY(0) scale(0.995);
+}
+.study-review-actions button {
+  border-radius: 12px !important;
+  min-height: 42px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.study-review-actions button:not(:disabled):hover {
+  background: #e0ecff;
+}
+.study-review-actions button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Thẻ sổ tay 3 ô */
+.notebook-shortcut-card {
+  border-radius: 18px !important;
+  box-shadow: 0 6px 18px rgba(15, 30, 61, 0.06) !important;
+}
+
+/* Lưới chế độ ở dưới: thẻ trắng, icon trong vòng tròn màu */
+.mode-btn {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 22px rgba(15, 30, 61, 0.07) !important;
+  min-height: 140px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.mode-btn:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 34px rgba(15, 30, 61, 0.13) !important;
+}
+.mode-btn:active {
+  transform: translateY(-1px) scale(0.99) !important;
+}
+.mode-btn .mode-btn-deco {
+  display: none !important;
+}
+.mode-btn .mode-icon-3d {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  font-size: 34px;
+  filter: none;
+  transform: none;
+}
+.mode-btn-0 .mode-icon-3d { background: #e8f5e9; }
+.mode-btn-1 .mode-icon-3d { background: #f6ebfc; }
+.mode-btn-2 .mode-icon-3d { background: #e3f0ff; }
+.mode-btn-3 .mode-icon-3d { background: #e7f8ee; }
+.mode-btn:hover .mode-icon-3d {
+  transform: scale(1.08);
+}
+.mode-btn .mode-title {
+  color: #1e293b !important;
+  mix-blend-mode: normal !important;
+  font-size: 15px !important;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Điện thoại ---------- */
+@media screen and (max-width: 899px) {
+  .home-main {
+    padding: 14px 14px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 12px !important;
+  }
+  .home-topbar {
+    background: linear-gradient(135deg, #0f1e3d, #1d4ed8) !important;
+    border-radius: 20px !important;
+    padding: 13px 16px !important;
+    box-shadow: 0 12px 26px rgba(15, 30, 61, 0.28) !important;
+  }
+  .greeting-kpi-mobile-row > div:first-child {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 18px !important;
+    padding: 12px 14px !important;
+    box-shadow: 0 8px 20px rgba(15, 30, 61, 0.07) !important;
+  }
+  .greeting-kpi-mobile-row > div:last-child {
+    border-radius: 18px !important;
+    border: 1px solid #fed7aa !important;
+    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.14) !important;
+  }
+  .study-dashboard-card {
+    border-radius: 20px !important;
+    padding: 15px !important;
+    gap: 10px !important;
+  }
+  .study-smart-cta,
+  .study-topic-btn,
+  .study-trainer-btn {
+    min-height: 60px;
+    border-radius: 16px !important;
+    padding: 13px 16px !important;
+    font-size: 15px !important;
+  }
+  .study-review-actions button {
+    min-height: 56px !important;
+    border-radius: 14px !important;
+  }
+  .notebook-shortcut-card {
+    border-radius: 16px !important;
+  }
+  .mode-btn {
+    min-height: 130px;
+    border-radius: 20px !important;
+  }
+  .mode-btn .mode-icon-3d {
+    width: 58px;
+    height: 58px;
+    font-size: 29px;
+    margin-bottom: 8px;
+  }
+  .mode-btn .mode-title {
+    font-size: 14px !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .home-main {
+    padding: 10px 10px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 10px !important;
+  }
+  .study-dashboard-card {
+    padding: 12px !important;
+  }
+  .study-smart-cta,
+  .study-topic-btn,
+  .study-trainer-btn {
+    min-height: 58px;
+    font-size: 14px !important;
+  }
+  .mode-btn {
+    min-height: 118px;
+  }
+  .mode-btn .mode-icon-3d {
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card,
+  .mode-btn,
+  .study-smart-cta,
+  .study-topic-btn,
+  .study-trainer-btn {
+    transition: none !important;
+  }
+  .home-card:hover,
+  .mode-btn:hover {
+    transform: none !important;
+  }
+}
