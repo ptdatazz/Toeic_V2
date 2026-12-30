@@ -52,11 +52,12 @@ function listFiles(dir) {
 /**
  * @returns {{ manifest: object, plan: Array<{object:string, localPath:string, contentType:string, size:number}> }}
  */
-export function buildPlan({ ebookDir = DEFAULT_EBOOK_DIR, bucket = DEFAULT_BUCKET, base, suffix, extractedDir } = {}) {
+export function buildPlan({ ebookDir = DEFAULT_EBOOK_DIR, bucket = DEFAULT_BUCKET, base, suffix, extractedDir, extractedListeningDir } = {}) {
   const def = defaultBaseAndSuffix(bucket);
   base = base || def.base;
   suffix = suffix === undefined ? def.suffix : suffix;
   extractedDir = extractedDir || join(ROOT, 'scripts', 'output', 'reading');
+  extractedListeningDir = extractedListeningDir || join(ROOT, 'scripts', 'output', 'listening');
 
   const tests = [];
   const plan = [];
@@ -105,6 +106,7 @@ export function buildPlan({ ebookDir = DEFAULT_EBOOK_DIR, bucket = DEFAULT_BUCKE
       answerKeyPdfName: answerKeyName,
       readingPdfUrl: null, listeningPdfUrl: null, transcriptPdfUrl: null, answerKeyPdfUrl: null,
       readingExamUrl: null, readingExamId: null,
+      listeningExamUrl: null, listeningExamId: null,
       audioFiles: [],
     };
 
@@ -117,8 +119,10 @@ export function buildPlan({ ebookDir = DEFAULT_EBOOK_DIR, bucket = DEFAULT_BUCKE
     }
     if (listeningName) {
       const object = `exams/${id}/Listening/${listeningName}`;
-      addToPlan(object, join(listeningDir, listeningName));
+      const lcPath = join(listeningDir, listeningName);
+      addToPlan(object, lcPath);
       entry.listeningPdfUrl = publicUrl(object, base, suffix);
+      entry.listeningExamId = sha1Hex16(readFileSync(lcPath)); // khóa cache IndexedDB 'listeningQuestions'
     }
     if (transcriptName) {
       const object = `exams/${id}/Listening/${transcriptName}`;
@@ -146,6 +150,12 @@ export function buildPlan({ ebookDir = DEFAULT_EBOOK_DIR, bucket = DEFAULT_BUCKE
       const object = `exams/${id}/reading.json`;
       addToPlan(object, extractedPath);
       entry.readingExamUrl = publicUrl(object, base, suffix);
+    }
+    const extractedListeningPath = join(extractedListeningDir, `${id}.json`);
+    if (existsSync(extractedListeningPath)) {
+      const object = `exams/${id}/listening.json`;
+      addToPlan(object, extractedListeningPath);
+      entry.listeningExamUrl = publicUrl(object, base, suffix);
     }
     tests.push(entry);
   }

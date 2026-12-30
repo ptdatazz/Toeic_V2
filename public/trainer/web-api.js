@@ -1218,7 +1218,8 @@
   function mergeListeningResults(results) {
     var best = new Map();
     results.forEach(function (data) {
-      ((data && data.questions) || []).forEach(function (raw) {
+      // Model doi khi tra mang truc tiep thay vi boc {questions:[...]} — chap nhan ca hai
+      (Array.isArray(data) ? data : (data && data.questions) || []).forEach(function (raw) {
         var number = parseInt(raw && raw.number, 10);
         if (!Number.isInteger(number) || number < 1 || number > 100) return;
         var choices = normalizeChoices(raw.choices);
@@ -1274,6 +1275,36 @@
     });
   }
 
+  // De on mac dinh: tai listening.json da trich xuat san tren host (manifest
+  // listeningExamUrl) vao cache 'listeningQuestions' theo hash PDF + folderKey,
+  // giong cach reading.json duoc seed. Co san thi khong bao gio phai goi Gemini.
+  function seedBundledListeningQuestions(folderKey) {
+    if (!folderKey || folderKey.indexOf('bundled:') !== 0) return Promise.resolve(null);
+    var testId = folderKey.slice('bundled:'.length).split('#')[0];
+    return loadExamsManifest().then(function (m) {
+      var test = (m.tests || []).find(function (t) { return t.id === testId; });
+      if (!test || !test.listeningExamUrl) return null;
+      var hashPromise = test.listeningExamId
+        ? idbGet('listeningQuestions', test.listeningExamId).catch(function () { return null; })
+        : Promise.resolve(null);
+      return hashPromise.then(function (cached) {
+        if (cached && Array.isArray(cached.questions) && cached.questions.length) return cached.questions;
+        return fetch(test.listeningExamUrl).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (data) {
+          var questions = (data && data.questions) || [];
+          if (!questions.length) return null;
+          var payload = { questions: questions, savedAt: new Date().toISOString() };
+          var writes = [];
+          if (test.listeningExamId) writes.push(idbSet('listeningQuestions', test.listeningExamId, payload).catch(function () { /* noop */ }));
+          if (folderKey) writes.push(idbSet('listeningQuestions', folderKey, payload).catch(function () { /* noop */ }));
+          return Promise.all(writes).then(function () { return questions; });
+        });
+      });
+    }).catch(function () { return null; });
+  }
+
   function ensureListeningExtraction() {
     if (listeningExtractionPromise) return listeningExtractionPromise;
     if (!activeListeningVirtualPath) return Promise.resolve(null);
@@ -1285,34 +1316,49 @@
         cachedByFolder.questions.forEach(function (q) { listeningQuestionsMap.set(q.number, q); });
         return cachedByFolder.questions;
       }
-      return getListeningBuffer()
-      .then(function (buffer) {
-        return sha1Hex16(buffer).then(function (hash) {
-          activeListeningHash = hash;
-          return idbGet('listeningQuestions', hash).catch(function () { return null; }).then(function (cached) {
-            if (cached && Array.isArray(cached.questions) && cached.questions.length) {
-              cached.questions.forEach(function (q) { listeningQuestionsMap.set(q.number, q); });
-              if (activeListeningFolderKey) idbSet('listeningQuestions', activeListeningFolderKey, cached).catch(function () { /* noop */ });
-              return cached.questions;
-            }
-            return extractListeningQuestions(buffer, hash).then(function (questions) {
-              questions.forEach(function (q) { listeningQuestionsMap.set(q.number, q); });
-              var payload = { questions: questions, savedAt: new Date().toISOString() };
-              return idbSet('listeningQuestions', hash, payload)
-                .then(function () { if (activeListeningFolderKey) return idbSet('listeningQuestions', activeListeningFolderKey, payload); })
-                .then(function () {
-                  var cleanup = Promise.resolve();
-                  for (var ci = 0; ci < 60; ci++) {
-                    (function (n) { cleanup = cleanup.then(function () { return idbDel('chunks', 'lc:' + hash + ':' + n); }); })(ci);
-                  }
-                  return cleanup.then(function () { return questions; });
-                });
+      // Chua co cache: thu tai listening.json trich xuat san truoc, chi goi Gemini khi khong co.
+      return seedBundledListeningQuestions(activeListeningFolderKey).then(function (seeded) {
+        if (seeded && seeded.length) {
+          seeded.forEach(function (q) { listeningQuestionsMap.set(q.number, q); });
+          return seeded;
+        }
+        // Vua het quota gan day: dung loi goi AI lien tuc (spam 429 + dot quota)
+        try {
+          if (Number(sessionStorage.getItem('toeic-lc-ai-skip-until') || 0) > Date.now()) return null;
+        } catch (ignored) { /* noop */ }
+        return getListeningBuffer()
+        .then(function (buffer) {
+          return sha1Hex16(buffer).then(function (hash) {
+            activeListeningHash = hash;
+            return idbGet('listeningQuestions', hash).catch(function () { return null; }).then(function (cached) {
+              if (cached && Array.isArray(cached.questions) && cached.questions.length) {
+                cached.questions.forEach(function (q) { listeningQuestionsMap.set(q.number, q); });
+                if (activeListeningFolderKey) idbSet('listeningQuestions', activeListeningFolderKey, cached).catch(function () { /* noop */ });
+                return cached.questions;
+              }
+              return extractListeningQuestions(buffer, hash).then(function (questions) {
+                questions.forEach(function (q) { listeningQuestionsMap.set(q.number, q); });
+                var payload = { questions: questions, savedAt: new Date().toISOString() };
+                return idbSet('listeningQuestions', hash, payload)
+                  .then(function () { if (activeListeningFolderKey) return idbSet('listeningQuestions', activeListeningFolderKey, payload); })
+                  .then(function () {
+                    var cleanup = Promise.resolve();
+                    for (var ci = 0; ci < 60; ci++) {
+                      (function (n) { cleanup = cleanup.then(function () { return idbDel('chunks', 'lc:' + hash + ':' + n); }); })(ci);
+                    }
+                    return cleanup.then(function () { return questions; });
+                  });
+              });
             });
           });
         });
-      })})
+      });
+    })
       .catch(function (e) {
         listeningExtractionPromise = null;
+        if (/QUOTA|429/.test(String((e && e.message) || e))) {
+          try { sessionStorage.setItem('toeic-lc-ai-skip-until', String(Date.now() + 10 * 60 * 1000)); } catch (ignored) { /* noop */ }
+        }
         try { window.__trainerLastError = String((e && e.message) || e); } catch (ignored) { /* noop */ }
         console.warn('[trainer] AI trich xuat Listening that bai:', e);
         var st = document.getElementById('pdf-status');
