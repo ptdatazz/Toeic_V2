@@ -10,6 +10,7 @@ import {
   MOISTURE_START, HEALTH_START, tickMoisture, waterMoisture,
   getMoistureGrowthMult, tickHealth, isWithered, getQualityTier, getMarketMultiplier,
 } from "./farmRealism";
+import { loadCropSprites, getCropModelUrl } from "./cropModels";
 
 const DEFAULT_PLOT_COUNT = 3; // Bắt đầu với 3 ô
 const MAX_PLOT_COUNT = 30;     // Tối đa 30 ô
@@ -519,6 +520,15 @@ export default function FarmGame({ onBack, vocabData = [], updateGlobal, onSaveW
   
   // ===== STATE UI =====
   const [selectedCrop, setSelectedCrop] = useState(CROP_TYPES[0]);
+  // Sprite 3D chụp từ model GLB (xem cropModels.js); chưa tải xong thì dùng emoji như cũ
+  const [cropSprites, setCropSprites] = useState({});
+  useEffect(() => {
+    let alive = true;
+    loadCropSprites().then((sprites) => { if (alive && sprites) setCropSprites(sprites); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const cropSpriteFor = (cropId, stage) =>
+    (getCropModelUrl(cropId, stage) ? cropSprites[`${cropId}-${stage}`] : null);
   const [activePanel, setActivePanel] = useState("farm");
   // Tab cua hang: "items" (vat pham) | "crops" (rau cu) | "meat" (thit & vat nuoi)
   const shopTabStorageKey = `farm_shop_tab_${currentUser?.uid || "guest"}`;
@@ -3862,9 +3872,25 @@ const killPest = (plotId) => {
                   )}
                   {isEmpty ? <div style={S.emptyPlotIcon}>🌱</div> : (
                     <>
-                      <span className={isReady ? "farm-crop-ready" : "farm-crop-sway"} style={{ ...S.plotIcon, fontSize: plot.stage === 3 ? "29px" : plot.stage === 2 ? "23px" : "19px", letterSpacing: "2px" }}>
-                        {plot.hasPest || withered ? emojiChar : Array.from({ length: plot.stage === 1 ? 2 : 3 }).fill(emojiChar).join(" ")}
-                      </span>
+                      {(() => {
+                        const sprite = (!plot.hasPest && !withered) ? cropSpriteFor(plot.crop, plot.stage) : null;
+                        if (sprite) {
+                          return (
+                            <img
+                              src={sprite}
+                              alt={crop ? crop.name : ""}
+                              draggable={false}
+                              className={isReady ? "farm-crop-ready" : "farm-crop-sway"}
+                              style={{ height: plot.stage === 3 ? "82px" : plot.stage === 2 ? "62px" : "46px", width: "auto", maxWidth: "110px", objectFit: "contain", pointerEvents: "none", userSelect: "none" }}
+                            />
+                          );
+                        }
+                        return (
+                          <span className={isReady ? "farm-crop-ready" : "farm-crop-sway"} style={{ ...S.plotIcon, fontSize: plot.stage === 3 ? "29px" : plot.stage === 2 ? "23px" : "19px", letterSpacing: "2px" }}>
+                            {plot.hasPest || withered ? emojiChar : Array.from({ length: plot.stage === 1 ? 2 : 3 }).fill(emojiChar).join(" ")}
+                          </span>
+                        );
+                      })()}
                       <div aria-hidden="true" style={{ width: plot.stage === 3 ? "92px" : plot.stage === 2 ? "64px" : "40px", height: "10px", borderRadius: "50%", background: "rgba(0,0,0,0.28)", filter: "blur(3px)", marginTop: "-5px" }} />
                     </>
                   )}
@@ -6224,7 +6250,9 @@ const killPest = (plotId) => {
                     fontFamily: "inherit", textAlign: "left",
                     transition: "all 0.12s",
                   }}>
-                    <span style={{ fontSize: "28px", lineHeight: 1 }}>{crop.emoji}</span>
+                    {cropSpriteFor(crop.id, 3)
+                      ? <img src={cropSpriteFor(crop.id, 3)} alt={crop.name} draggable={false} style={{ height: "44px", width: "auto", maxWidth: "56px", objectFit: "contain", pointerEvents: "none", flexShrink: 0 }} />
+                      : <span style={{ fontSize: "28px", lineHeight: 1 }}>{crop.emoji}</span>}
                     <div style={{ flex: 1 }}>
                       <div style={{ fontWeight: "800", fontSize: "13px", color: disabled ? "#9ca3af" : "#1f2937" }}>
                         {crop.name}

@@ -995,3 +995,424 @@ body {
     transform: none !important;
   }
 }
+
+/* ============================================================
+   🎨 HOME CLAY REFRESH 2026 — thẻ mềm clay, nút màu chế độ
+   bo 24px, bóng đôi (trong + ngoài), stagger vào trang,
+   tô màu riêng nút chế độ. Chỉ thị giác, không đổi logic.
+   ============================================================ */
+.greeting-card {
+  border: 3px solid #fff !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset -2px -3px 8px rgba(79, 70, 229, 0.07),
+    inset 2px 3px 8px rgba(255, 255, 255, 0.7),
+    0 14px 34px rgba(15, 30, 61, 0.10) !important;
+}
+.greeting-card h1 {
+  background: linear-gradient(90deg, #1e1b4b, #4f46e5 55%, #ea580c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.greeting-card::before {
+  width: 8px;
+  background: linear-gradient(180deg, #ea580c, #f59e0b 55%, #4f46e5);
+}
+.greeting-card::after {
+  border-width: 30px;
+  border-color: rgba(79, 70, 229, 0.09);
+}
+
+.kpi-bar-desktop {
+  border: 3px solid #fff !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset -2px -3px 8px rgba(234, 88, 12, 0.08),
+    inset 2px 3px 8px rgba(255, 255, 255, 0.6),
+    0 12px 28px rgba(234, 88, 12, 0.16) !important;
+}
+.kpi-bar-desktop:hover {
+  box-shadow:
+    inset -2px -3px 8px rgba(234, 88, 12, 0.08),
+    inset 2px 3px 8px rgba(255, 255, 255, 0.6),
+    0 18px 34px rgba(234, 88, 12, 0.22) !important;
+}
+
+.study-dashboard-card {
+  border: 3px solid #fff !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset -2px -3px 8px rgba(79, 70, 229, 0.06),
+    inset 2px 3px 8px rgba(255, 255, 255, 0.65),
+    0 14px 34px rgba(15, 30, 61, 0.09) !important;
+}
+.study-due-count {
+  min-width: 46px;
+  height: 46px;
+  font-size: 22px !important;
+  background: linear-gradient(135deg, #4f46e5, #818cf8);
+  box-shadow:
+    inset -2px -2px 6px rgba(255, 255, 255, 0.35),
+    0 8px 18px rgba(79, 70, 229, 0.38);
+}
+.study-smart-cta {
+  background: linear-gradient(135deg, #ea580c, #f97316);
+  border-radius: 18px !important;
+  box-shadow:
+    inset -2px -3px 7px rgba(0, 0, 0, 0.14),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.35),
+    0 10px 22px rgba(234, 88, 12, 0.32);
+}
+.study-topic-btn {
+  border-radius: 18px !important;
+  box-shadow:
+    inset -2px -3px 7px rgba(46, 125, 50, 0.08),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.55),
+    0 8px 18px rgba(46, 125, 50, 0.14);
+}
+.study-trainer-btn {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border-radius: 18px !important;
+  box-shadow:
+    inset -2px -3px 7px rgba(0, 0, 0, 0.16),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.3),
+    0 10px 22px rgba(79, 70, 229, 0.34);
+}
+.study-review-actions button {
+  border-radius: 14px !important;
+  box-shadow:
+    inset -1px -2px 5px rgba(21, 101, 192, 0.08),
+    inset 1px 2px 5px rgba(255, 255, 255, 0.7);
+}
+
+/* Thẻ sổ tay 3 ô: nền pastel mềm, viền trắng dày, bóng clay */
+.notebook-shortcut-card {
+  border: 3px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset -2px -3px 7px rgba(15, 30, 61, 0.06),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.55),
+    0 10px 22px rgba(15, 30, 61, 0.09) !important;
+}
+.notebook-shortcut-card .card-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset -1px -2px 5px rgba(15, 30, 61, 0.08),
+    inset 1px 2px 5px rgba(255, 255, 255, 0.8),
+    0 4px 10px rgba(15, 30, 61, 0.10);
+  font-size: 18px !important;
+  margin-bottom: 6px !important;
+}
+.notebook-shortcut-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset -2px -3px 7px rgba(15, 30, 61, 0.06),
+    inset 2px 3px 7px rgba(255, 255, 255, 0.55),
+    0 16px 30px rgba(15, 30, 61, 0.14) !important;
+}
+
+/* Nút chế độ: gradient màu riêng từng chế độ, icon trong đĩa trắng */
+.mode-btn {
+  border-radius: 24px !important;
+  border: 3px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    inset -3px -4px 10px rgba(0, 0, 0, 0.14),
+    inset 2px 3px 10px rgba(255, 255, 255, 0.35),
+    0 12px 26px rgba(15, 30, 61, 0.18) !important;
+  animation: modeRise 0.45s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+.mode-btn:hover {
+  transform: translateY(-5px) scale(1.015) !important;
+  box-shadow:
+    inset -3px -4px 10px rgba(0, 0, 0, 0.14),
+    inset 2px 3px 10px rgba(255, 255, 255, 0.35),
+    0 20px 36px rgba(15, 30, 61, 0.26) !important;
+}
+.mode-btn:active {
+  transform: translateY(-1px) scale(0.99) !important;
+}
+.mode-btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+.mode-btn .mode-icon-3d {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset -2px -3px 6px rgba(0, 0, 0, 0.10),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.8),
+    0 6px 14px rgba(0, 0, 0, 0.18) !important;
+}
+.mode-btn .mode-title {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-size: 15px !important;
+}
+.mode-btn .mode-count {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+@keyframes modeRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.mode-btn-0:hover .mode-icon-3d { background: #e8f5e9 !important; }
+.mode-btn-1:hover .mode-icon-3d { background: #f6ebfc !important; }
+.mode-btn-2:hover .mode-icon-3d { background: #e3f0ff !important; }
+.mode-btn-3:hover .mode-icon-3d { background: #e7f8ee !important; }
+
+/* Sidebar: logo trong đĩa phát sáng + chữ Master nhấn cam */
+.sidebar-brand-mark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset -2px -3px 8px rgba(0, 0, 0, 0.18),
+    inset 2px 3px 8px rgba(255, 255, 255, 0.18),
+    0 10px 22px rgba(0, 0, 0, 0.30);
+}
+.sidebar-brand-accent {
+  background: linear-gradient(90deg, #fbbf24, #fb923c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-layout .sidebar-account {
+  border-radius: 20px !important;
+  box-shadow:
+    inset -1px -2px 6px rgba(0, 0, 0, 0.16),
+    inset 1px 2px 6px rgba(255, 255, 255, 0.10);
+}
+.home-layout .sidebar-clock,
+.home-layout .sidebar-music {
+  border-radius: 20px !important;
+  box-shadow:
+    inset -1px -2px 6px rgba(0, 0, 0, 0.16),
+    inset 1px 2px 6px rgba(255, 255, 255, 0.08),
+    0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* Vào trang: stagger nhẹ từng khối (thay fadeSlideUp cũ) */
+.home-reveal {
+  animation: homeRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.home-reveal-1 { animation-delay: 0s; }
+.home-reveal-2 { animation-delay: 0.07s; }
+.home-reveal-3 { animation-delay: 0.14s; }
+.home-reveal-4 { animation-delay: 0.21s; }
+.home-reveal-5 { animation-delay: 0.28s; }
+@keyframes homeRise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Nút bấm toàn trang: con trỏ + focus rõ ràng */
+.greeting-kpi-mobile-row > div:last-child,
+.notebook-shortcut-card {
+  cursor: pointer;
+}
+.mode-btn:focus-visible,
+.study-smart-cta:focus-visible,
+.study-topic-btn:focus-visible,
+.study-trainer-btn:focus-visible,
+.study-review-actions button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Điện thoại: giữ clay nhưng bo gọn hơn để vừa màn hẹp */
+@media screen and (max-width: 899px) {
+  .greeting-card { border-radius: 20px !important; }
+  .kpi-bar-desktop { border-radius: 20px !important; }
+  .study-dashboard-card { border-radius: 20px !important; }
+  .mode-btn { border-radius: 20px !important; }
+  .notebook-shortcut-card { border-radius: 18px !important; }
+  .greeting-kpi-mobile-row > div:first-child {
+    border: 3px solid #fff !important;
+    border-radius: 20px !important;
+    box-shadow:
+      inset -2px -3px 8px rgba(79, 70, 229, 0.07),
+      inset 2px 3px 8px rgba(255, 255, 255, 0.7),
+      0 12px 28px rgba(15, 30, 61, 0.10) !important;
+  }
+  .greeting-kpi-mobile-row > div:last-child {
+    border: 3px solid #fff !important;
+    border-radius: 20px !important;
+    box-shadow:
+      inset -2px -3px 8px rgba(234, 88, 12, 0.08),
+      inset 2px 3px 8px rgba(255, 255, 255, 0.6),
+      0 12px 28px rgba(234, 88, 12, 0.16) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal,
+  .mode-btn {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   🏠 HOME COHESIVE PANEL — gom mọi khối vào 1 panel kính duy nhất,
+   bỏ dàn đều theo chiều dọc (margin-top:auto) gây rời rạc,
+   sửa nút chế độ trắng-trên-trắng thành gradient đọc rõ.
+   Lớp cuối cùng, ghi đè các lớp trước. Chỉ thị giác.
+   ============================================================ */
+.home-main {
+  background: linear-gradient(180deg, rgba(241, 245, 250, 0.20), rgba(233, 238, 246, 0.34)) !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 20px 22px !important;
+}
+.home-main > * {
+  width: min(1160px, 100%) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: 0 !important;
+}
+.home-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 18px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.70));
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 24px 60px rgba(15, 30, 61, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* Trong panel: thẻ con phẳng hơn, cùng bo góc & bóng nhẹ để liền mạch */
+.home-panel .greeting-card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(15, 30, 61, 0.06) !important;
+}
+.home-panel .greeting-card::after { display: none; }
+.home-panel .kpi-bar-desktop {
+  border: 1px solid #fed7aa !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.10) !important;
+}
+.home-panel .study-dashboard-card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  padding: 16px !important;
+  box-shadow: 0 6px 18px rgba(15, 30, 61, 0.06) !important;
+}
+.home-panel .notebook-shortcut-card {
+  border-radius: 18px !important;
+  box-shadow: 0 6px 16px rgba(15, 30, 61, 0.07) !important;
+}
+.home-panel .study-progress-grid { gap: 8px !important; }
+.home-panel .study-progress-grid > div {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+/* Nút chế độ: gradient màu riêng (ghi đè nền trắng !important của lớp cũ) */
+.mode-btn {
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 20px !important;
+  min-height: 104px;
+  box-shadow: 0 10px 22px rgba(15, 30, 61, 0.16) !important;
+}
+.mode-btn-0 { background: linear-gradient(135deg, #43a047, #66bb6a) !important; }
+.mode-btn-1 { background: linear-gradient(135deg, #8e24aa, #ba68c8) !important; }
+.mode-btn-2 { background: linear-gradient(135deg, #1e88e5, #64b5f6) !important; }
+.mode-btn-3 { background: linear-gradient(135deg, #65a30d, #84cc16) !important; }
+.mode-btn .mode-title {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+.mode-btn .mode-count {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+.mode-btn .mode-icon-3d { background: rgba(255, 255, 255, 0.94) !important; }
+
+@media screen and (min-width: 900px) {
+  /* Panel tự căn giữa theo chiều dọc khi thừa chỗ, cuộn xuống khi thiếu */
+  .home-panel { margin-top: auto !important; margin-bottom: auto !important; }
+  /* Bỏ dàn đều cũ: sidebar xếp liền nhau, chỉ neo khối nhạc xuống đáy */
+  .home-main > .kpi-bar-desktop,
+  .home-main > .study-dashboard-card,
+  .home-main > .notebook-shortcut-grid,
+  .home-main > div:last-child { margin-top: 0 !important; }
+  .home-layout .home-sidebar {
+    justify-content: flex-start !important;
+    gap: 14px !important;
+  }
+  .home-layout .home-sidebar > * { margin-bottom: 0 !important; }
+  .home-layout .sidebar-account,
+  .home-layout .sidebar-clock { margin-top: 0 !important; }
+  .home-layout .sidebar-music { margin-top: auto !important; }
+}
+
+/* Desktop thấp: ép panel gọn hơn để vừa một màn hình */
+@media screen and (min-width: 900px) and (max-height: 1020px) {
+  .home-main { padding-top: 12px !important; padding-bottom: 12px !important; gap: 10px !important; }
+  .home-panel { padding: 14px; gap: 10px; border-radius: 24px; }
+  .mode-btn { min-height: 92px; }
+}
+
+@media screen and (max-width: 899px) {
+  .home-main { padding: 12px !important; gap: 10px !important; }
+  .home-panel { padding: 12px; gap: 10px; border-radius: 22px; margin-top: 0 !important; margin-bottom: 0 !important; }
+  .home-panel .study-dashboard-card { padding: 13px !important; }
+}
+@media screen and (max-width: 480px) {
+  .home-main { padding: 10px !important; }
+  .home-panel { padding: 10px; gap: 8px; }
+}
+
+/* ============================================================
+   ✨ HOME POLISH PASS 2 — panel rộng hơn, thẻ sổ tay hết trống,
+   thanh tiến độ đúng dữ liệu, hàng thống kê tách khỏi hàng nút ôn.
+   ============================================================ */
+.home-main > *,
+.home-panel { width: min(1320px, 100%) !important; }
+
+/* Thẻ sổ tay: cột dọc, thanh tiến độ neo đáy, số liệu dạng pill */
+.notebook-shortcut-card {
+  display: flex;
+  flex-direction: column;
+}
+.notebook-shortcut-card .stat-row { padding: 2px 0; }
+.notebook-shortcut-card .stat-row > span:first-child { color: #475569; font-weight: 600; }
+.notebook-shortcut-card .stat-row > span:last-child {
+  min-width: 26px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 2px rgba(15, 30, 61, 0.08);
+  text-align: center;
+}
+
+/* Hàng thống kê dưới cùng: phẳng, không lặp lại kiểu chip của hàng nút ôn */
+.home-panel .study-progress-grid > div {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  padding: 4px 2px;
+}
+.home-panel .study-progress-grid { border-top: 1px solid #e2e8f0; padding-top: 6px; }
+
+/* Nút ôn thông minh khi chưa có thẻ: chữ đậm hơn trên nền xám để đọc rõ */
+.study-smart-cta:disabled { color: #475569 !important; }
+.study-smart-cta:disabled span { color: #64748b; opacity: 1; }

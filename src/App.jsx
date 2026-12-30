@@ -5920,12 +5920,13 @@ function ModeSelectionScreen({ onModeSelect, onNotebookClick, globalStats = {} }
                     <div key={m.screen}
                         onClick={() => onModeSelect(m.screen)}
                         className={`mode-btn mode-btn-${idx}`}
-                         style={{ background: "transparent", border: "none", borderRadius: "16px", color: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "16px 8px", height: "100%", boxShadow: "none", userSelect: "none", position: "relative", overflow: "hidden" }}
+                         style={{ background: m.bg, border: "none", borderRadius: "16px", color: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "16px 8px", height: "100%", boxShadow: "none", userSelect: "none", position: "relative", overflow: "hidden", animationDelay: `${idx * 0.07}s` }}
                     >
                         <div className="mode-btn-deco" />
                         {m.illustration}
                         <span className="mode-icon-3d" style={{ position: "relative", zIndex: 1 }}>{m.icon}</span>
-                        <span className="mode-title" style={{ fontSize: "14px", fontWeight: "bold", textAlign: "center", color: "white", mixBlendMode: "difference", position: "relative", zIndex: 1 }}>{m.title}</span>
+                        <span className="mode-title" style={{ fontSize: "14px", fontWeight: "bold", textAlign: "center", color: "white", position: "relative", zIndex: 1 }}>{m.title}</span>
+                        <span className="mode-count" style={{ position: "relative", zIndex: 1, marginTop: "6px", padding: "3px 12px", borderRadius: "999px", background: "rgba(255,255,255,0.22)", color: "#fff", fontSize: "11px", fontWeight: "700" }}>{m.count} {m.label}</span>
                     </div>
                 ))}
             </div>
@@ -10443,8 +10444,8 @@ return (
         <div className="home-sidebar">
           {/* Logo */}
           <div className="sidebar-brand" style={{ marginBottom: "28px", textAlign: "center" }}>
-            <div style={{ fontSize: "34px", marginBottom: "6px" }}>🚀</div>
-            <div style={{ color: "white", fontWeight: "900", fontSize: "22px", letterSpacing: "1px" }}>TOEIC Master</div>
+            <div className="sidebar-brand-mark" style={{ fontSize: "34px", marginBottom: "6px" }}>🚀</div>
+            <div style={{ color: "white", fontWeight: "900", fontSize: "22px", letterSpacing: "1px" }}>TOEIC <span className="sidebar-brand-accent">Master</span></div>
             <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "12px", marginTop: "3px" }}>Luyện thi thông minh</div>
           </div>
 
@@ -10463,7 +10464,7 @@ return (
               </div>
               <div style={{ color: "rgba(255,255,255,0.55)", fontSize: "11px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{currentUser.email}</div>
             </div>
-            <span style={{ color: "rgba(255,255,255,0.5)", fontSize: "11px" }}>▼</span>
+            <span style={{ color: "rgba(255,255,255,0.65)", fontSize: "11px", transition: "transform 0.2s" }}>▼</span>
 
             {/* Dropdown */}
             {showProfileMenu && (
@@ -10957,7 +10958,8 @@ return (
           </div>
 
           {/* GREETING + KPI — desktop: 2 block riêng | mobile: gộp 1 row ngang */}
-          <div className="greeting-kpi-wrapper" style={{ animation: "fadeSlideUp 0.4s ease-out", flexShrink: 0 }}>
+          <div className="home-panel">
+          <div className="greeting-kpi-wrapper home-reveal home-reveal-1" style={{ flexShrink: 0 }}>
 
             {/* Desktop: Greeting đầy đủ */}
             <div className="greeting-card greeting-desktop" style={{ 
@@ -11000,8 +11002,8 @@ return (
           </div>
 
           {/* KỶ LUẬT THÉP — desktop only */}
-          <div className="kpi-bar-desktop home-card kpi-bar" onClick={() => { playSound("click"); setShowPlanModal(true); }}
-            style={{ background: "linear-gradient(135deg,#fff8f0,#fff3e0)", padding: "11px 16px", borderRadius: "16px", border: "2px solid #ffe0b2", cursor: "pointer", boxShadow: "0 4px 16px rgba(255,152,0,0.1)", animation: "fadeSlideUp 0.45s ease-out", flexShrink: 0 }}>
+          <div className="kpi-bar-desktop home-card kpi-bar home-reveal home-reveal-2" onClick={() => { playSound("click"); setShowPlanModal(true); }}
+            style={{ background: "linear-gradient(135deg,#fff8f0,#fff3e0)", padding: "11px 16px", borderRadius: "16px", border: "2px solid #ffe0b2", cursor: "pointer", boxShadow: "0 4px 16px rgba(255,152,0,0.1)", flexShrink: 0 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
               <div>
                 <div className="kpi-title" style={{ fontWeight: "800", color: "#e65100", fontSize: "15px" }}>🔥 Kỷ Luật Thép</div>
@@ -11016,7 +11018,7 @@ return (
             </div>
           </div>
 
-          <section className="study-dashboard-card" aria-labelledby="study-dashboard-title">
+          <section className="study-dashboard-card home-reveal home-reveal-3" aria-labelledby="study-dashboard-title">
             <div className="study-dashboard-heading">
               <div>
                 <h2 id="study-dashboard-title">Ôn tập đến hạn</h2>
@@ -11097,46 +11099,51 @@ return (
           </section>
 
           {/* SHORTCUT SỔ TAY 3 Ô */}
-          <div className="notebook-shortcut-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", animation: "fadeSlideUp 0.5s ease-out", flexShrink: 0 }}>
+          <div className="notebook-shortcut-grid home-reveal home-reveal-4" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", flexShrink: 0 }}>
             {[
               { icon: "📚", label: "Từ Vựng", tab: "vocab", saved: (globalStats.vocab.savedWords||[]).length, wrong: (globalStats.vocab.wrongWords||[]).length, mastered: (globalStats.vocab.masteredWords||[]).length, color: "#2e7d32", bg: "linear-gradient(135deg,#e8f5e9,#f1f8f1)", border: "#c8e6c9", bar: "#4CAF50" },
               { icon: "🔗", label: "Colloc.", tab: "collocation", saved: (globalStats.collocation.savedWords||[]).length, wrong: (globalStats.collocation.wrongWords||[]).length, mastered: (globalStats.collocation.masteredWords||[]).length, color: "#6a1b9a", bg: "linear-gradient(135deg,#f3e5f5,#f9f2fb)", border: "#e1bee7", bar: "#9C27B0" },
               { icon: "🤖", label: "Ngữ Pháp", tab: "grammar", saved: (globalStats.grammar.savedWords||[]).length, wrong: (globalStats.grammar.wrongWords||[]).length, mastered: (globalStats.grammar.masteredWords||[]).length, color: "#1565c0", bg: "linear-gradient(135deg,#e3f2fd,#f0f7ff)", border: "#bbdefb", bar: "#2196F3" },
-            ].map(c => (
+            ].map(c => {
+              const statTotal = c.saved + c.wrong + c.mastered;
+              const pct = statTotal > 0 ? Math.round((c.mastered / statTotal) * 100) : 0;
+              return (
               <div key={c.label} className="home-card notebook-shortcut-card" onClick={() => { playSound("click"); setNotebookTab(c.tab); setScreen("notebook"); }}
                 style={{ background: c.bg, padding: "12px 10px", borderRadius: "14px", border: `1.5px solid ${c.border}`, boxShadow: "0 2px 10px rgba(0,0,0,0.05)", textAlign: "left", cursor: "pointer" }}>
                 <div className="card-icon" style={{ fontSize: "20px", marginBottom: "4px" }}>{c.icon}</div>
                 <div className="card-label" style={{ fontWeight: "800", color: c.color, fontSize: "11px", marginBottom: "7px" }}>{c.label}</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "2px", marginBottom: "7px" }}>
-                  <div className="stat-row" style={{ display: "flex", justifyContent: "space-between", fontSize: "10px" }}>
-                    <span style={{ color: "#FF9800" }}>⭐</span>
+                  <div className="stat-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "11px" }}>
+                    <span><span style={{ color: "#FF9800" }}>⭐</span> Đã lưu</span>
                     <span style={{ fontWeight: "bold", color: "#555" }}>{c.saved}</span>
                   </div>
-                  <div className="stat-row" style={{ display: "flex", justifyContent: "space-between", fontSize: "10px" }}>
-                    <span style={{ color: "#f44336" }}>❌</span>
+                  <div className="stat-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "11px" }}>
+                    <span><span style={{ color: "#f44336" }}>❌</span> Đã sai</span>
                     <span style={{ fontWeight: "bold", color: "#555" }}>{c.wrong}</span>
                   </div>
-                  <div className="stat-row" style={{ display: "flex", justifyContent: "space-between", fontSize: "10px" }}>
-                    <span style={{ color: "#4CAF50" }}>✅</span>
+                  <div className="stat-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "11px" }}>
+                    <span><span style={{ color: "#4CAF50" }}>✅</span> Đã thuộc</span>
                     <span style={{ fontWeight: "bold", color: "#555" }}>{c.mastered}</span>
                   </div>
                 </div>
-                <div style={{ height: "3px", backgroundColor: c.border, borderRadius: "2px" }}>
-                  <div style={{ width: `${c.pct}%`, height: "100%", backgroundColor: c.bar, borderRadius: "2px" }}/>
+                <div style={{ height: "5px", backgroundColor: c.border, borderRadius: "3px", marginTop: "auto" }}>
+                  <div style={{ width: `${pct}%`, height: "100%", backgroundColor: c.bar, borderRadius: "3px", transition: "width 0.4s ease" }}/>
                 </div>
-                <div style={{ marginTop: "5px", fontSize: "9px", color: c.color, fontWeight: "bold", textAlign: "right" }}>Sổ tay →</div>
+                <div style={{ marginTop: "6px", fontSize: "10px", color: c.color, fontWeight: "bold", textAlign: "right" }}>Sổ tay →</div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* MENU CHÍNH */}
-          <div style={{ animation: "fadeSlideUp 0.55s ease-out", flex: "0 0 auto", paddingBottom: "8px" }}>
+          <div className="home-reveal home-reveal-5" style={{ flex: "0 0 auto", paddingBottom: "8px" }}>
             <ModeSelectionScreen 
               onModeSelect={(targetScreen) => { playSound("click"); setScreen(targetScreen); }}
               onNotebookClick={() => { playSound("click"); setScreen("notebook"); }}
               globalStats={globalStats}
             />
           </div>
+          </div>{/* end home-panel */}
 
         </div>{/* end home-main */}
       </div>{/* end home-layout */}
